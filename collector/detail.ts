@@ -77,9 +77,9 @@ export async function runDetails(details: Detail[], force = false): Promise<numb
  * page that changed since its last upload (the free plan allows 1,000 writes a day).
  * Call markUploaded() once the upload worked.
  */
-export function writeKvBulk(tilesJson: string, names: string[]): { file: string; keys: string[] } {
+export function writeKvBulk(tilesJson: string, names: string[], extra: { key: string; value: string }[] = []): { file: string; keys: string[] } {
   const state = readState();
-  const entries = [{ key: "tiles", value: tilesJson }];
+  const entries = [{ key: "tiles", value: tilesJson }, ...extra];
   for (const n of names) {
     const f = detailFile(n);
     if (!existsSync(f)) continue;

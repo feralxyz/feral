@@ -47,6 +47,7 @@ jobs:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
           COLLECTOR_CONTACT: ${{ secrets.COLLECTOR_CONTACT }}
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }} # optional
 
       # The tiles plus each detail page whose data changed (list made by collector/run.ts).
       - name: Store results in Cloudflare KV

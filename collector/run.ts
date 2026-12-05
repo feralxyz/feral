@@ -4,6 +4,7 @@
 // A source that fails keeps its last good figures, with their own date.
 
 import { readFileSync } from "node:fs";
+import { collectCryptoLive } from "./crypto/collect-live";
 import { runDetails, writeKvBulk, type Detail } from "./detail";
 import { attentionDetail } from "./details/attention";
 import { positioningDetail } from "./details/positioning";
@@ -27,12 +28,13 @@ import { ships } from "./sources/ships";
 const SOURCES: Source[] = [ships, orbit, jets, attention, predictions, positioning, insiders, power];
 const DETAILS: Detail[] = [powerDetail, attentionDetail, positioningDetail, predictionsDetail, orbitDetail, jetsDetail, insidersDetail, shipsDetail];
 
-// "power" runs that tile; "detail:power" rebuilds that page's data now.
+// "power" runs that tile; "detail:power" rebuilds that page's data now; "crypto" the coin pages' live figures.
 const wanted = process.argv.slice(2);
 const run = wanted.length ? SOURCES.filter((s) => wanted.includes(s.name)) : SOURCES;
 const forced = DETAILS.filter((d) => wanted.includes(`detail:${d.name}`));
-if (wanted.length && run.length + forced.length !== wanted.length) {
-  console.error(`unknown name(s); available: ${SOURCES.map((s) => s.name).join(", ")}, ${DETAILS.map((d) => `detail:${d.name}`).join(", ")}`);
+const crypto = !wanted.length || wanted.includes("crypto");
+if (wanted.length && run.length + forced.length + (crypto ? 1 : 0) !== wanted.length) {
+  console.error(`unknown name(s); available: ${SOURCES.map((s) => s.name).join(", ")}, ${DETAILS.map((d) => `detail:${d.name}`).join(", ")}, crypto`);
   process.exit(1);
 }
 
@@ -60,6 +62,19 @@ console.log(`hedge-fund-data/index.html: ${written.length ? written.join(", ") :
 
 // Detail pages: all of them (each on its own schedule) on a full run, else only the forced ones.
 failed += await runDetails(wanted.length ? forced : DETAILS, forced.length > 0);
-const bulk = writeKvBulk(readFileSync(TILES_FILE, "utf8"), DETAILS.map((d) => d.name));
+// Coin pages: the live market figures.
+const extra: { key: string; value: string }[] = [];
+if (crypto) {
+  const t0 = performance.now();
+  try {
+    extra.push({ key: "crypto:live", value: await collectCryptoLive() });
+    console.log(`ok    crypto:live (${Math.round(performance.now() - t0)} ms)`);
+  } catch (err) {
+    failed++;
+    console.warn(`FAIL  crypto:live ${(err as Error).message}`);
+  }
+}
+
+const bulk = writeKvBulk(readFileSync(TILES_FILE, "utf8"), DETAILS.map((d) => d.name), extra);
 console.log(`kv upload list: ${bulk.keys.join(", ")}`);
 process.exit(failed ? 1 : 0);

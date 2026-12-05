@@ -1,0 +1,548 @@
+{
+ "aave": {
+  "name": "Aave",
+  "cm": "aave",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ]
+ },
+ "algorand": {
+  "name": "Algorand",
+  "cm": "algo",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ]
+ },
+ "arbitrum": {
+  "name": "Arbitrum",
+  "cm": "arb"
+ },
+ "aster-2": {
+  "name": "Aster",
+  "cm": "aster"
+ },
+ "avalanche-2": {
+  "name": "Avalanche",
+  "cm": "avax"
+ },
+ "beldex": {
+  "name": "Beldex"
+ },
+ "bfusd": {
+  "name": "BFUSD",
+  "cm": "bfusd",
+  "stable": true
+ },
+ "bianrensheng": {
+  "name": "币安人生 (BinanceLife)"
+ },
+ "binancecoin": {
+  "name": "BNB",
+  "cm": "bnb",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "exchanges": true
+ },
+ "bitcoin-cash": {
+  "name": "Bitcoin Cash",
+  "cm": "bch",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "exchanges": true
+ },
+ "bitget-token": {
+  "name": "Bitget Token"
+ },
+ "bittensor": {
+  "name": "Bittensor"
+ },
+ "bitway": {
+  "name": "Bitway",
+  "exchanges": true
+ },
+ "blackrock-usd-institutional-digital-liquidity-fund": {
+  "name": "BlackRock USD Institutional Digital Liquidity Fund",
+  "stable": true
+ },
+ "canton-network": {
+  "name": "Canton",
+  "cm": "cc"
+ },
+ "cardano": {
+  "name": "Cardano",
+  "cm": "ada",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "exchanges": true
+ },
+ "chainlink": {
+  "name": "Chainlink",
+  "cm": "link",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "exchanges": true
+ },
+ "cosmos": {
+  "name": "Cosmos Hub",
+  "cm": "atom"
+ },
+ "crypto-com-chain": {
+  "name": "Cronos",
+  "cm": "cro",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ]
+ },
+ "dai": {
+  "name": "Dai",
+  "cm": "dai",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "stable": true,
+  "exchanges": true
+ },
+ "dogecoin": {
+  "name": "Dogecoin",
+  "cm": "doge",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "exchanges": true
+ },
+ "ethena": {
+  "name": "Ethena",
+  "cm": "ena"
+ },
+ "ethena-usde": {
+  "name": "Ethena USDe",
+  "cm": "usde",
+  "stable": true,
+  "exchanges": true
+ },
+ "ether-fi": {
+  "name": "Ether.fi",
+  "cm": "ethfi"
+ },
+ "ethereum": {
+  "name": "Ethereum",
+  "cm": "eth",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "exchanges": true
+ },
+ "ethereum-classic": {
+  "name": "Ethereum Classic",
+  "cm": "etc",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ]
+ },
+ "euro-coin": {
+  "name": "EURC",
+  "cm": "eurc",
+  "stable": true
+ },
+ "eutbl": {
+  "name": "Spiko EU T-Bills Money Market Fund"
+ },
+ "falcon-finance": {
+  "name": "Falcon USD",
+  "cm": "usdf",
+  "stable": true
+ },
+ "figure-heloc": {
+  "name": "Figure Heloc",
+  "exchanges": true
+ },
+ "gatechain-token": {
+  "name": "Gate",
+  "cm": "gt"
+ },
+ "gho": {
+  "name": "GHO",
+  "cm": "gho",
+  "stable": true
+ },
+ "global-dollar": {
+  "name": "Global Dollar",
+  "cm": "usdg",
+  "stable": true
+ },
+ "hashnote-usyc": {
+  "name": "Circle USYC",
+  "stable": true
+ },
+ "hedera-hashgraph": {
+  "name": "Hedera",
+  "cm": "hbar"
+ },
+ "htx-dao": {
+  "name": "HTX DAO",
+  "cm": "htx"
+ },
+ "hyperliquid": {
+  "name": "Hyperliquid",
+  "cm": "hype",
+  "exchanges": true
+ },
+ "injective-protocol": {
+  "name": "Injective",
+  "cm": "inj"
+ },
+ "internet-computer": {
+  "name": "Internet Computer",
+  "cm": "icp",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ]
+ },
+ "janus-henderson-anemoy-aaa-clo-fund": {
+  "name": "Janus Henderson Anemoy AAA CLO Fund",
+  "stable": true
+ },
+ "jupiter-exchange-solana": {
+  "name": "Jupiter",
+  "cm": "jup"
+ },
+ "just": {
+  "name": "JUST",
+  "cm": "jst"
+ },
+ "kaspa": {
+  "name": "Kaspa",
+  "cm": "kas"
+ },
+ "kucoin-shares": {
+  "name": "KuCoin"
+ },
+ "leo-token": {
+  "name": "LEO Token",
+  "cm": "leo",
+  "exchanges": true
+ },
+ "lighter": {
+  "name": "Lighter"
+ },
+ "litecoin": {
+  "name": "Litecoin",
+  "cm": "ltc",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ]
+ },
+ "mantle": {
+  "name": "Mantle",
+  "cm": "mnt"
+ },
+ "memecore": {
+  "name": "MemeCore"
+ },
+ "midnight-3": {
+  "name": "Midnight"
+ },
+ "monero": {
+  "name": "Monero",
+  "cm": "xmr",
+  "onchain": [
+   "TxCnt",
+   "SplyCur"
+  ],
+  "exchanges": true
+ },
+ "morpho": {
+  "name": "Morpho",
+  "cm": "morpho"
+ },
+ "near": {
+  "name": "NEAR Protocol",
+  "cm": "near",
+  "exchanges": true
+ },
+ "nexo": {
+  "name": "NEXO",
+  "cm": "nexo"
+ },
+ "okb": {
+  "name": "OKB",
+  "cm": "okb"
+ },
+ "ondo-finance": {
+  "name": "Ondo",
+  "cm": "ondo"
+ },
+ "ondo-us-dollar-yield": {
+  "name": "Ondo US Dollar Yield",
+  "cm": "usdy",
+  "stable": true
+ },
+ "open-usd": {
+  "name": "Open USD"
+ },
+ "pancakeswap-token": {
+  "name": "PancakeSwap",
+  "cm": "cake"
+ },
+ "pax-gold": {
+  "name": "PAX Gold",
+  "cm": "paxg",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "stable": true
+ },
+ "paypal-usd": {
+  "name": "PayPal USD",
+  "cm": "pyusd",
+  "stable": true
+ },
+ "pearl-2": {
+  "name": "Pearl"
+ },
+ "pepe": {
+  "name": "Pepe",
+  "cm": "pepe"
+ },
+ "pi-network": {
+  "name": "Pi Network"
+ },
+ "pieverse": {
+  "name": "Pieverse",
+  "cm": "pieverse"
+ },
+ "polkadot": {
+  "name": "Polkadot",
+  "cm": "dot",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ]
+ },
+ "polygon-ecosystem-token": {
+  "name": "POL (ex-MATIC)",
+  "cm": "pol"
+ },
+ "pump-fun": {
+  "name": "Pump.fun",
+  "cm": "pump"
+ },
+ "quant-network": {
+  "name": "Quant",
+  "cm": "qnt",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ]
+ },
+ "rain": {
+  "name": "Rain",
+  "cm": "rain"
+ },
+ "render-token": {
+  "name": "Render",
+  "cm": "render"
+ },
+ "ripple": {
+  "name": "XRP",
+  "cm": "xrp",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "exchanges": true
+ },
+ "ripple-usd": {
+  "name": "Ripple USD",
+  "cm": "rlusd",
+  "stable": true
+ },
+ "shiba-inu": {
+  "name": "Shiba Inu",
+  "cm": "shib"
+ },
+ "sky": {
+  "name": "Sky"
+ },
+ "sofiusd": {
+  "name": "SoFiUSD"
+ },
+ "solana": {
+  "name": "Solana",
+  "cm": "sol",
+  "exchanges": true
+ },
+ "spiko-amundi-overnight-swap-fund-eur": {
+  "name": "Spiko Amundi Overnight Swap Fund (EUR)"
+ },
+ "stellar": {
+  "name": "Stellar",
+  "cm": "xlm",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "exchanges": true
+ },
+ "sui": {
+  "name": "Sui",
+  "cm": "sui"
+ },
+ "superstate-short-duration-us-government-securities-fund-ustb": {
+  "name": "Invesco Short Duration US Government Securities Fund"
+ },
+ "tether": {
+  "name": "Tether",
+  "cm": "usdt",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "stable": true,
+  "exchanges": true
+ },
+ "tether-gold": {
+  "name": "Tether Gold",
+  "cm": "xaut",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "stable": true,
+  "exchanges": true
+ },
+ "the-open-network": {
+  "name": "Gram (prev. Toncoin)",
+  "cm": "gram"
+ },
+ "tron": {
+  "name": "TRON",
+  "cm": "trx",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt"
+  ],
+  "exchanges": true
+ },
+ "true-usd": {
+  "name": "TrueUSD",
+  "cm": "tusd",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "stable": true
+ },
+ "uniswap": {
+  "name": "Uniswap",
+  "cm": "uni",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ]
+ },
+ "united-stables": {
+  "name": "United Stables"
+ },
+ "usd-coin": {
+  "name": "USDC",
+  "cm": "usdc",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "stable": true,
+  "exchanges": true
+ },
+ "usd1-wlfi": {
+  "name": "USD1",
+  "cm": "usd1",
+  "stable": true
+ },
+ "usdd": {
+  "name": "USDD",
+  "cm": "usdd",
+  "stable": true
+ },
+ "usdgo": {
+  "name": "USDGO"
+ },
+ "usds": {
+  "name": "USDS",
+  "cm": "usds",
+  "stable": true,
+  "exchanges": true
+ },
+ "usual-usd": {
+  "name": "Usual USD",
+  "cm": "usd0",
+  "stable": true
+ },
+ "venice-token": {
+  "name": "Venice Token",
+  "cm": "vvv"
+ },
+ "whitebit": {
+  "name": "WhiteBIT Coin",
+  "exchanges": true
+ },
+ "worldcoin-wld": {
+  "name": "Worldcoin",
+  "cm": "wld"
+ },
+ "xdce-crowd-sale": {
+  "name": "XDC Network",
+  "cm": "xdc"
+ },
+ "zcash": {
+  "name": "Zcash",
+  "cm": "zec",
+  "onchain": [
+   "AdrActCnt",
+   "TxCnt",
+   "SplyCur"
+  ],
+  "exchanges": true
+ }
+}

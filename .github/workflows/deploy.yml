@@ -8,6 +8,9 @@ name: Deploy site
 on:
   push:
     branches: [main]
+  # Daily, once Coin Metrics has published yesterday's closes: rebuilds the coin pages' history.
+  schedule:
+    - cron: "15 5 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -17,11 +20,18 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      # Coin pages from fresh data (CoinGecko's free API is slow, so this takes a while).
+      # A failure keeps the pages as committed; their live figures still come from KV.
+      - name: Rebuild coin pages
+        run: bun collector/crypto/build.ts || echo "::warning::some coin pages were not rebuilt, see the log above"
+        timeout-minutes: 30
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }} # optional
       - name: Build
         run: bunx vite build --outDir dist
       - name: Publish to Cloudflare Pages

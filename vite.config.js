@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { defineConfig } from "vite";
 import { handle } from "./api/handler.ts";
+import { applyLive } from "./collector/crypto/live.ts";
 
 const root = import.meta.dirname;
 const skip = new Set(["node_modules", "dist", "public", "src", "scripts", "api", "collector", "functions", ".same", ".claude"]);
@@ -46,7 +47,20 @@ function feralApi() {
       res.end(`window.HFDATA=${readFileSync(file, "utf8")};\n`);
     });
   };
-  return { name: "feral-api", configureServer: mount, configurePreviewServer: mount };
+  // Coin pages with the collector's last live figures (collector/data/crypto-live.json), as
+  // functions/crypto/_middleware.ts does online. Dev server only: the build keeps the pages as they are.
+  const coinsFile = join(root, "collector", "crypto", "coins.json");
+  const liveFile = join(root, "collector", "data", "crypto-live.json");
+  const transformIndexHtml = {
+    order: "pre",
+    handler(html, ctx) {
+      const m = ctx.server && ctx.path.match(/^\/crypto\/([a-z0-9-]+)\/(index\.html)?$/);
+      if (!m || !existsSync(liveFile)) return html;
+      const coin = JSON.parse(readFileSync(coinsFile, "utf8"))[m[1]];
+      return coin ? applyLive(html, m[1], JSON.parse(readFileSync(liveFile, "utf8")), !!coin.stable) : html;
+    },
+  };
+  return { name: "feral-api", configureServer: mount, configurePreviewServer: mount, transformIndexHtml };
 }
 
 export default defineConfig({

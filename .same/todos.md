@@ -117,6 +117,15 @@ Each hedge-fund-data/<x>/ page's data.js (window.HFDATA) is rebuilt by `collecto
 
 Later: live-markets `cx.js` built from the same data.
 
+### Crypto coin pages (2026-12-05)
+
+The 99 `crypto/<slug>/` coin pages (list and per-coin settings: `collector/crypto/coins.json`) are kept current in two layers:
+
+- **Daily** (`bun collector/crypto/build.ts [slug ...]`, run by deploy.yml at 05:15 UTC and on every deploy): rewrites each page's history sections and chart data in place. 75 coins from Coin Metrics Community daily closes (PriceUSD, from the page's own start; network charts AdrActCnt/TxCnt/SplyCur for 26), 24 from a CoinGecko year; Bitcoin from Coin Metrics since 2010. Exchanges (24 pages) and the comparison with the hundred largest from CoinGecko. Closes kept to 5 significant figures, as the old pages did. Rules matched to the old pages: see comments in `collector/crypto/history.ts`.
+- **Every 30 minutes** (collector run, 2 CoinGecko calls): quote, opening line, key figures, supply and today's chart point. Stored as KV `crypto:live`, applied by `functions/crypto/_middleware.ts` as pages are served (`collector/crypto/live.ts`); locally by the dev server from `collector/data/crypto-live.json`.
+
+Not yet: the Bitcoin page (own template) and the section pages (prices, exchanges, derivatives, network, stablecoins). The monthly-buying figures in "If you had put in $1,000" are approximate (evenly spaced buys).
+
 ### Phase 5: decide later
 - account/ (sign in) and anything that needs a server or logins: not cloned so far
 - Pages that pull live data from the live site's own servers need checking one by one
