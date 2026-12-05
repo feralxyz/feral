@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction markets: Feral</title>
+<meta name="description" content="What Polymarket and Kalshi price for the Fed, inflation, recession, elections and the markets, by money traded.">
+<meta name="theme-color" content="#000000">
+<script>(function(){var t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#000000'})();try{if(localStorage.getItem('feral-session'))document.documentElement.classList.add('signed')}catch(e){}try{var c=JSON.parse(localStorage.getItem('feral-consent'));if(c&&c.tv&&Date.now()-c.at<31536e6)document.documentElement.classList.add('ck-tv')}catch(e){}</script>
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="canonical" href="https://feral.markets/hedge-fund-data/predictions/">
+<meta property="og:url" content="https://feral.markets/hedge-fund-data/predictions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Feral">
+<meta property="og:title" content="Prediction markets: Feral">
+<meta property="og:description" content="What Polymarket and Kalshi price for the Fed, inflation, recession, elections and the markets, by money traded.">
+<meta property="og:image" content="https://feral.markets/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Feral engraved horse beside the line Markets, on the record.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/hf/predictions.css"><link rel="stylesheet" href="/assets/css/connections.css">
+<script src="data.js?v=8f84ae3b20" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Feral" href="https://feral.markets/feed.xml">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"a[href$=\".pdf\"], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body data-base="../../" data-ga="G-WCE2TNGWQR">
+
+<a class="skip" href="#main">Skip to content</a>
+
+
+
+<div id="main" role="main" class="desk">
+  <div class="cmd">
+    <a class="fn" href="../../">Feral</a><div class="ttl" role="heading" aria-level="1">Prediction markets</div>
+    <div class="kv live"><i></i><span>As of</span><b id="s-age"></b></div>
+    <div class="kv opt c2"><span>Contracts</span><b id="s-n"></b></div>
+    <div class="kv opt"><span>Traded, 24 h</span><b id="s-vol"></b></div>
+    <div class="kv opt"><span>Rising / falling</span><b id="s-ad"></b></div>
+    <div class="grow"></div>
+    <div><input id="q" type="search" placeholder="Filter: fed, cpi, taiwan" aria-label="Filter contracts" autocomplete="off"></div>
+    <div class="seg" role="group" aria-label="Venue"><button data-v="" aria-pressed="true">Both</button><button data-v="Polymarket" aria-pressed="false">Polymarket</button><button data-v="Kalshi" aria-pressed="false">Kalshi</button></div>
+  </div>
+  <div class="tape" aria-hidden="true"><div id="tape"></div></div>
+  <div class="grid">
+    <section class="pane blot" aria-label="Blotter">
+      <div class="ph">Blotter <span id="b-n"></span></div>
+      <div class="cats" id="cats" role="group" aria-label="Sector"></div>
+      <div class="scroll" id="blot"></div>
+    </section>
+    <section class="pane" aria-label="Market map and contract">
+      <div class="ph">Market map <span>size: traded in 24 h &nbsp;&middot;&nbsp; colour: the day's move</span></div>
+      <div class="map" id="map"></div>
+      <div class="ph">Contract <span>every outcome</span></div>
+      <div class="scroll" id="ticket"></div>
+    </section>
+    <section class="pane" aria-label="Implied and movers">
+      <div class="ph">Implied by the market <span>probability, %</span></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="ph">Largest moves today <span>points</span></div>
+      <div class="scroll" id="movers"></div>
+    </section>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+
+
+
+
+<script src="/assets/js/consent.js" defer></script><script src="/assets/js/hf/predictions.js" defer></script><script src="/assets/js/connections.js" defer></script>
+</body>
+</html>

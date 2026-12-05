@@ -1,0 +1,11 @@
+# Cloudflare Pages project for the online site (free plan).
+#   Pages: the built site in dist/ (vite build)
+#   Functions: functions/ (/api company data, Hedge Fund Data tiles)
+#   KV store TILES: the latest tiles, written by .github/workflows/collect.yml every 30 minutes
+name = "feral"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "TILES"
+id = "e987b028ebe1405cb63dcfb131590aeb"

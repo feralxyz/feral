@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in: Feral</title>
+<meta name="description" content="Sign in to your Feral account, or create one.">
+<meta name="theme-color" content="#000000">
+<script>(function(){var t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#000000'})();try{if(localStorage.getItem('feral-session'))document.documentElement.classList.add('signed')}catch(e){}try{var c=JSON.parse(localStorage.getItem('feral-consent'));if(c&&c.tv&&Date.now()-c.at<31536e6)document.documentElement.classList.add('ck-tv')}catch(e){}</script>
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://feral.markets/account/">
+<meta property="og:url" content="https://feral.markets/account/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Feral">
+<meta property="og:title" content="Sign in: Feral">
+<meta property="og:description" content="Sign in to your Feral account, or create one.">
+<meta property="og:image" content="https://feral.markets/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Feral engraved horse beside the line Markets, on the record.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/home.css"><link rel="stylesheet" href="/assets/css/account.css">
+<link rel="alternate" type="application/rss+xml" title="Feral" href="https://feral.markets/feed.xml">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"a[href$=\".pdf\"], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body data-base="../" data-ga="G-WCE2TNGWQR">
+
+<a class="skip" href="#main">Skip to content</a>
+
+
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<header class="bar"><a class="brand" href="../" aria-label="Feral, home"><img src="/assets/feral-mark-dark.png" alt="" width="140" height="160"><span>Feral</span></a>
+<nav class="nav" aria-label="Sections"><a href="../#markets">Markets</a><a href="../#research">Research</a><a href="../#hedge-fund-data">Hedge Fund Data</a><a href="../#tools">Tools</a><a href="../#crypto">Crypto</a><a href="../#careers">Careers</a><a href="../contact/">Contact</a><a href="./" aria-current="page"><span class="acct-out">Sign in</span><span class="acct-in">Account</span></a></nav><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="../#markets">Markets</a><a href="../#research">Research</a><a href="../#hedge-fund-data">Hedge Fund Data</a><a href="../#tools">Tools</a><a href="../#crypto">Crypto</a><a href="../#careers">Careers</a><a href="../contact/">Contact us</a><a href="./"><span class="acct-out">Sign in</span><span class="acct-in">Account</span></a></nav>
+<main id="main">
+<section class="sec sec--hero"><div class="sec__in acct" id="acct" data-api="https://dykflnzntjqfrkiickfl.supabase.co" data-key="sb_publishable_kztY8CEl3PeBheWcl-69Gw_AqJYFYvk">
+<h1 tabindex="-1">Sign in.</h1>
+<div data-view="signin"><form class="acct-form" data-form="signin" novalidate>
+<input class="acct-field" type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<input class="acct-field" type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+<button class="go" type="submit">Sign in<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></button></form>
+<p class="acct-note" role="status"></p>
+<p class="acct-row"><button class="acct-quiet" type="button" data-go="create">Create an account</button><button class="acct-quiet" type="button" data-go="forgot">Forgot your password?</button></p>
+<noscript><p class="acct-note">Signing in needs JavaScript.</p></noscript></div>
+<div data-view="create" hidden><form class="acct-form" data-form="create" novalidate>
+<input class="acct-field" type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<input class="acct-field" type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="new-password" minlength="8" required>
+<button class="go" type="submit">Create account<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></button></form>
+<p class="acct-note" role="status">At least 8 characters.</p>
+<p class="acct-note acct-note--law">Your email is used only for your account. <a href="../privacy/#account">Privacy and cookies</a></p>
+<p class="acct-row"><button class="acct-quiet" type="button" data-go="signin">I already have an account</button></p></div>
+<div data-view="forgot" hidden><form class="acct-form" data-form="forgot" novalidate>
+<input class="acct-field" type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<button class="go" type="submit">Send the link<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></button></form>
+<p class="acct-note" role="status">We email you a link to choose a new one.</p>
+<p class="acct-row"><button class="acct-quiet" type="button" data-go="signin">Back to sign in</button></p></div>
+<div data-view="sent" hidden><p class="acct-copy">We sent a link to <span data-email></span>. <span data-why></span></p>
+<button class="go" type="button" data-act="again">Send it again<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+<p class="acct-note" role="status"></p>
+<p class="acct-row"><button class="acct-quiet" type="button" data-go="signin">Back to sign in</button></p></div>
+<div data-view="newpw" hidden><form class="acct-form" data-form="newpw" novalidate>
+<input class="acct-field" type="password" name="password" placeholder="New password" aria-label="New password" autocomplete="new-password" minlength="8" required>
+<button class="go" type="submit">Save it<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></button></form>
+<p class="acct-note" role="status">At least 8 characters.</p></div>
+<div data-view="account" hidden><p class="acct-copy" data-email></p>
+<ul class="acct-links"><li><a href="../application-tracker/">Application tracker</a></li><li><a href="../simulators/your-fund/">Your fund</a></li><li><a href="../simulators/trading-simulator/">Trading Simulator</a></li><li><a href="../interview-simulator/">Interview simulator</a></li></ul>
+<button class="go" type="button" data-act="out">Sign out<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></button></div>
+<div data-view="delete" hidden><p class="acct-copy">Your account and its email address are removed for good. What you keep in this browser stays here.</p>
+<button class="go" type="button" data-act="delete">Delete it<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+<p class="acct-note" role="status"></p>
+<p class="acct-row"><button class="acct-quiet" type="button" data-go="account">Keep it</button></p></div>
+</div>
+<footer class="foot"><span>&copy; 2026 Feral</span><span><button type="button" id="acct-del" hidden>Delete my account &middot;&nbsp;</button><a href="../privacy/">Privacy and cookies</a> &middot; <a href="../privacy/#storage" data-ck-open>Cookie settings</a></span></footer></section>
+</main>
+
+
+
+<script src="/assets/js/consent.js" defer></script><script src="/assets/js/space.js" defer></script><script src="/assets/js/horizon.js" defer></script><script src="/assets/js/account.js" defer></script>
+</body>
+</html>

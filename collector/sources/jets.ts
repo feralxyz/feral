@@ -1,0 +1,126 @@
+// Business jets in the air right now, from OpenSky Network's live state vectors (no account).
+// OpenSky's feed has no aircraft type, so a list of business-jet transponder codes (icao24) is
+// built from OpenSky's aircraft database and refreshed every 30 days (collector/data/bizjets.json).
+
+import { existsSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { DATA_DIR, getJson, type Source } from "../lib";
+
+const DB_URL = "https://opensky-network.org/datasets/metadata/aircraftDatabase.csv";
+const LIST = join(DATA_DIR, "bizjets.json");
+const MAX_AGE_DAYS = 30;
+
+/** ICAO type designators of business jets. */
+const TYPES = new Set([
+  // Gulfstream
+  "GLF2", "GLF3", "GLF4", "GLF5", "GLF6", "GA5C", "GA6C", "GA7C", "GA8C", "G150", "G280", "GALX", "ASTR",
+  // Bombardier
+  "GL5T", "GLEX", "GL7T", "GL8T", "CL30", "CL35", "CL60", "LJ31", "LJ35", "LJ40", "LJ45", "LJ55", "LJ60", "LJ70", "LJ75",
+  // Cessna Citation
+  "C500", "C501", "C510", "C525", "C25A", "C25B", "C25C", "C25M", "C550", "C551", "C55B", "C560", "C56X", "C650",
+  "C680", "C68A", "C700", "C750",
+  // Dassault Falcon
+  "FA10", "FA20", "F2TH", "FA50", "F900", "FA7X", "FA8X", "FA6X",
+  // Embraer, Hawker, Pilatus, HondaJet, others
+  "E50P", "E55P", "E545", "E550", "LEGA", "H25A", "H25B", "H25C", "HA4T", "PRM1", "BE40", "PC24", "HDJT", "SF50", "EA50",
+  "GLEX", "BCS1",
+]);
+
+/** Bounding boxes, checked in order: [name, west, south, east, north]. */
+const REGIONS: [string, number, number, number, number][] = [
+  ["North America", -170, 15, -50, 75],
+  ["Europe", -25, 35, 45, 72],
+  ["Middle East", 25, 12, 63, 42],
+  ["Asia", 63, -10, 150, 60],
+  ["Latin America", -120, -56, -30, 15],
+  ["Africa", -20, -36, 52, 35],
+  ["Oceania", 110, -50, 180, -10],
+];
+
+/** Split one CSV line with quoted fields. */
+function cells(line: string): string[] {
+  const out: string[] = [];
+  let cur = "";
+  let q = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (q) {
+      if (c === '"' && line[i + 1] === '"') (cur += '"'), i++;
+      else if (c === '"') q = false;
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") out.push(cur), (cur = "");
+    else cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+
+async function bizjetCodes(): Promise<Set<string>> {
+  const fresh = existsSync(LIST) && Date.now() - statSync(LIST).mtimeMs < MAX_AGE_DAYS * 864e5;
+  if (!fresh) {
+    try {
+      console.log("  jets: downloading OpenSky aircraft database (~95 MB)...");
+      const res = await fetch(DB_URL, { headers: { "User-Agent": "feral-local-collector/0.1" }, signal: AbortSignal.timeout(600_000) });
+      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+      const lines = (await res.text()).split("\n");
+      const head = cells(lines[0]);
+      const iIcao = head.indexOf("icao24");
+      const iType = head.indexOf("typecode");
+      if (iIcao < 0 || iType < 0) throw new Error("aircraft database: columns icao24/typecode not found");
+      const codes: string[] = [];
+      for (let i = 1; i < lines.length; i++) {
+        const line = lines[i];
+        if (!line) continue;
+        const c = cells(line);
+        if (TYPES.has(c[iType]?.trim().toUpperCase()) && c[iIcao]) codes.push(c[iIcao].trim().toLowerCase());
+      }
+      if (codes.length < 5000) throw new Error(`aircraft database: only ${codes.length} business jets found`);
+      mkdirSync(DATA_DIR, { recursive: true });
+      writeFileSync(LIST, JSON.stringify(codes));
+      console.log(`  jets: ${codes.length} business jets listed`);
+    } catch (err) {
+      if (!existsSync(LIST)) throw err;
+      console.warn(`  jets: could not refresh the business-jet list (${(err as Error).message}); using the old one`);
+    }
+  }
+  return new Set(JSON.parse(readFileSync(LIST, "utf8")) as string[]);
+}
+
+export const jets: Source = {
+  name: "jets",
+  async collect() {
+    const codes = await bizjetCodes();
+    const r = await getJson<{ time: number; states: (string | number | boolean | null)[][] | null }>(
+      "https://opensky-network.org/api/states/all",
+    );
+    const states = r.states ?? [];
+    if (states.length < 1000) throw new Error(`OpenSky: only ${states.length} aircraft in the feed`);
+
+    const byRegion = new Map<string, number>(REGIONS.map(([n]) => [n, 0]));
+    let other = 0;
+    let total = 0;
+    for (const s of states) {
+      const icao = String(s[0] ?? "").toLowerCase();
+      const lon = s[5] as number | null;
+      const lat = s[6] as number | null;
+      if (!codes.has(icao) || s[8] === true || lon == null || lat == null) continue;
+      total++;
+      const reg = REGIONS.find(([, w, so, e, n]) => lon >= w && lon <= e && lat >= so && lat <= n);
+      if (reg) byRegion.set(reg[0], (byRegion.get(reg[0]) ?? 0) + 1);
+      else other++;
+    }
+    const regions = [...byRegion].sort((a, b) => b[1] - a[1]);
+
+    return {
+      asof: new Date(r.time * 1000).toISOString(),
+      tile: {
+        value: total.toLocaleString("en-US"),
+        caption: "business jets heard now",
+        title: `Business jets airborne by region, now: ${regions.map(([n, c]) => `${n} ${c}`).join(", ")}`,
+        chart: ["bars", regions.map(([, c]) => c)],
+      },
+      detail: { aircraftInFeed: states.length, listed: codes.size, regions: Object.fromEntries(regions), other },
+    };
+  },
+};

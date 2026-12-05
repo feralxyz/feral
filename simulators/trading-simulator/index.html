@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Simulator: Feral Simulators</title>
+<meta name="description" content="Day-trade one real session of the US market, hidden, in five-minute bars from the opening bell to the close: $100,000 of paper money, indices, gold, oil, the euro and bitcoin, long or short with margin, limit, stop and trailing orders. A daily challenge, the same session for everyone, or any session on record.">
+<meta name="theme-color" content="#000000">
+<script>(function(){var t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#000000'})();try{if(localStorage.getItem('feral-session'))document.documentElement.classList.add('signed')}catch(e){}try{var c=JSON.parse(localStorage.getItem('feral-consent'));if(c&&c.tv&&Date.now()-c.at<31536e6)document.documentElement.classList.add('ck-tv')}catch(e){}</script>
+<script>(function(){try{var a=+sessionStorage.getItem('feral-arrive');sessionStorage.removeItem('feral-arrive');if(a&&Date.now()-a<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('arrive')}catch(e){}})();addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.types.add('enter');var n=null;try{n=JSON.parse(sessionStorage.getItem('feral-move'));sessionStorage.removeItem('feral-move')}catch(x){}if(!n||!(Date.now()-n.at<8000))return;if(n.back)v.types.add('back');var h=n.menu&&document.querySelector('main .page__title');if(h&&h.offsetHeight&&h.offsetHeight<parseFloat(getComputedStyle(h).fontSize)*1.5)v.types.add('menu')});</script>
+<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto;types:section}}</style>
+<link rel="expect" href="#main" blocking="render">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="canonical" href="https://feral.markets/simulators/trading-simulator/">
+<meta property="og:url" content="https://feral.markets/simulators/trading-simulator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Feral">
+<meta property="og:title" content="Trading Simulator: Feral Simulators">
+<meta property="og:description" content="Day-trade one real session of the US market, hidden, in five-minute bars from the opening bell to the close: $100,000 of paper money, indices, gold, oil, the euro and bitcoin, long or short with margin, limit, stop and trailing orders. A daily challenge, the same session for everyone, or any session on record.">
+<meta property="og:image" content="https://feral.markets/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Feral engraved horse beside the line Markets, on the record.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css">
+<link rel="stylesheet" href="/assets/css/terminal.css">
+<link rel="alternate" type="application/rss+xml" title="Feral" href="https://feral.markets/feed.xml">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"a[href$=\".pdf\"], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body data-base="../../" data-ga="G-WCE2TNGWQR" class="has-scene">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-link" viewBox="0 0 256 256"><path d="M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z"/></symbol><symbol id="i-pause" viewBox="0 0 256 256"><path d="M72,40h32a8,8,0,0,1,8,8V208a8,8,0,0,1-8,8H72a8,8,0,0,1-8-8V48A8,8,0,0,1,72,40Zm80,0h32a8,8,0,0,1,8,8V208a8,8,0,0,1-8,8H152a8,8,0,0,1-8-8V48A8,8,0,0,1,152,40Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256"><path d="M72,39.9V216.1a8,8,0,0,0,12.2,6.8l141-88.1a8,8,0,0,0,0-13.6l-141-88.1A8,8,0,0,0,72,39.9Z"/></symbol><symbol id="i-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="i-linkedin-logo" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></symbol><symbol id="i-tiktok-logo" viewBox="0 0 256 256"><path d="M224,72a48.05,48.05,0,0,1-48-48,8,8,0,0,0-8-8H128a8,8,0,0,0-8,8V156a20,20,0,1,1-28.57-18.08A8,8,0,0,0,96,130.69V88a8,8,0,0,0-9.4-7.88C50.91,86.48,24,119.1,24,156a76,76,0,0,0,152,0V116.29A103.25,103.25,0,0,0,224,128a8,8,0,0,0,8-8V80A8,8,0,0,0,224,72Zm-8,39.64a87.19,87.19,0,0,1-43.33-16.15A8,8,0,0,0,160,102v54a60,60,0,0,1-120,0c0-25.9,16.64-49.13,40-57.6v27.67A36,36,0,1,0,136,156V32h24.5A64.14,64.14,0,0,0,216,87.5Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand__mark"><img class="brand__mark--light" src="/assets/feral-mark-light.png" alt="" width="140" height="160" loading="lazy"><img class="brand__mark--dark" src="/assets/feral-mark-dark.png" alt="" width="140" height="160"></span>
+      <a class="brand__name" href="../../" aria-label="Feral, home">Feral</a>
+    </div>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <div class="nav__group"><a class="nav__btn" href="../../markets/">Markets</a></div>
+      <div class="nav__group"><a class="nav__btn" href="../../research-map/">Research</a></div>
+      <div class="nav__group"><a class="nav__btn" href="../../hedge-fund-data/">Hedge Fund Data</a></div>
+      <div class="nav__group"><a class="nav__btn" href="../../tools-map/">Tools</a></div>
+      <div class="nav__group"><a class="nav__btn" href="../../crypto/">Crypto</a></div>
+      <div class="nav__group"><a class="nav__btn" href="../../careers/">Careers</a></div>
+    </nav>
+    <button class="search-btn" type="button" aria-haspopup="dialog" aria-label="Search Feral" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-magnifying-glass"/></svg><span>Search</span>
+    </button>
+    
+    <a class="btn btn--sm btn--ghost contact-btn" href="../../contact/">Contact us</a>
+    <a class="btn btn--sm btn--ghost contact-btn" href="../../account/"><span class="acct-out">Sign in</span><span class="acct-in">Account</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Menu</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="term-page" data-base="../../" data-league-api="https://dykflnzntjqfrkiickfl.supabase.co" data-league-key="sb_publishable_kztY8CEl3PeBheWcl-69Gw_AqJYFYvk">
+<div class="term" id="term" data-game="intra">
+  <header class="top">
+    <div class="tbrand"><h1>Trading Simulator</h1><em data-t="tag"></em></div>
+    <div class="ttape"><div class="ttape__in" data-t="tape"></div></div>
+    <div class="clock" data-t="clock"><i class="tdot"></i><span data-t="clk">Pre-market</span></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Speed"><button type="button" data-sp="0.0033333" aria-pressed="false" title="A five-minute candle every five minutes, as in the market: the session lasts six and a half hours">Real time</button><button type="button" data-sp="0.05" aria-pressed="false" title="A bar every 20 seconds">20s</button><button type="button" data-sp="0.2" aria-pressed="false" title="A bar every 5 seconds">5s</button><button type="button" data-sp="0.3333" aria-pressed="false" title="A bar every 3 seconds">3s</button><button type="button" data-sp="0.5" aria-pressed="false" title="A bar every 2 seconds">2s</button><button type="button" data-sp="2" aria-pressed="true" title="2 bars a second">2/s</button><button type="button" data-sp="6" aria-pressed="false" title="6 bars a second">6/s</button><button type="button" data-sp="25" aria-pressed="false" title="25 bars a second">25/s</button></div>
+      <button type="button" class="kbtn" data-t="step" title="Advance one bar (right arrow)">Step</button>
+      <button type="button" class="kbtn" data-t="pause" title="Pause or resume (Space)">Pause</button>
+      <button type="button" class="kbtn" data-t="ap" aria-pressed="false" title="Pause when a working order, a stop or a target fills, or an alert goes off">Auto-pause</button>
+      <button type="button" class="kbtn" data-t="snd" aria-pressed="true" title="Sound on fills and alerts">Sound</button>
+    </div>
+  </header>
+  <div class="cmd"><label for="term-cmd">AM&gt;</label><input id="term-cmd" data-t="cmd" autocomplete="off" spellcheck="false" placeholder="buy 20 · sell 10 lmt 1012.50 · short 5 ndx · stop 990 · trail 2 · alert 1005 · close · flat · xau    then Enter"><span data-t="cmdMsg">Press / to type a command, ? for every key</span></div>
+  <aside class="left">
+    <section class="pn"><div class="phd">Watchlist <span>one hidden session</span></div><table class="wl"><tbody data-t="wl"></tbody></table></section>
+    <section class="pn"><div class="phd">Quote <span data-t="qSym"></span></div><dl class="kv" data-t="quote"></dl><div class="rng" title="Where the price sits in the session's range"><i data-t="rng"></i></div></section>
+    <section class="pn"><div class="phd">Account <span>paper · 2× margin</span></div><div class="big" data-t="eq"></div><dl class="kv" data-t="acct"></dl><div class="lev" data-t="levBar" title="Leverage used, of 2×"><i data-t="lev"></i></div></section>
+  </aside>
+  <div class="mid">
+    <div class="tools">
+      <span class="sy" data-t="chSym"></span>
+      <div class="tb" role="group" aria-label="Chart type"><button type="button" data-type="candle" aria-pressed="true">Candles</button><button type="button" data-type="line" aria-pressed="false">Line</button></div>
+      <span class="sep"></span>
+      <div class="tb" role="group" aria-label="Candle length" data-t="tfSeg"><button type="button" data-tf="0" aria-pressed="true" title="Candle length follows the zoom">Auto</button><button type="button" data-tf="0.2" data-inv hidden aria-pressed="false">1m</button><button type="button" data-tf="1" aria-pressed="false">5m</button><button type="button" data-tf="3" aria-pressed="false">15m</button><button type="button" data-tf="12" aria-pressed="false">1h</button></div>
+      <span class="sep"></span>
+      <div class="tb" role="group" aria-label="Range"><button type="button" data-range="12">1H</button><button type="button" data-range="24">2H</button><button type="button" data-range="39">Half</button><button type="button" data-range="0" aria-pressed="true">Day</button><button type="button" data-t="live" aria-pressed="true" title="Follow the latest bar (double-click the chart)">Live</button></div>
+      <span class="sep"></span>
+      <div class="ind"><div class="tb"><button type="button" data-t="indBtn" aria-expanded="false">Indicators <span data-t="indN"></span></button></div>
+        <div class="ind__pop" data-t="indPop" hidden><p class="ind__h">On the price</p><div data-t="indOvl"></div><p class="ind__h">Below the chart</p><div data-t="indOsc"></div>
+          <div class="ind__foot"><button type="button" data-t="indNone">Hide all</button><button type="button" data-t="indDef">Volume only</button></div></div>
+      </div>
+      <select data-t="cmpSel" aria-label="Compare with another market"></select>
+      <span class="grow"></span>
+      <div class="tb lay" role="group" aria-label="Charts on screen"><button type="button" data-lay="1" aria-pressed="true" title="One chart">1</button><button type="button" data-lay="2" aria-pressed="false" title="Two charts">2</button><button type="button" data-lay="4" aria-pressed="false" title="Four charts">4</button></div>
+      <div class="tb"><button type="button" data-t="lightBtn" aria-pressed="true" title="A light chart or a dark one">Light</button></div>
+      <div class="tb"><button type="button" data-t="max" aria-pressed="false" title="Give the chart the whole terminal (X)">Big</button></div>
+    </div>
+    <div class="chartrow">
+      <div class="dt" role="group" aria-label="Drawing tools"><button type="button" data-tool="cursor" aria-pressed="true" title="Cursor: drag to move the chart, wheel to zoom, drag an order line to change it" aria-label="Cursor"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l9 5-4 1.5L6.5 13z"/></svg></button><button type="button" data-tool="trend" aria-pressed="false" title="Trend line: two clicks" aria-label="Trend line"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13L14 3"/><circle cx="2.5" cy="12.5" r="1.3"/><circle cx="13.5" cy="3.5" r="1.3"/></svg></button><button type="button" data-tool="hline" aria-pressed="false" title="Horizontal line: one click" aria-label="Horizontal line"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14"/><circle cx="8" cy="8" r="1.3"/></svg></button><button type="button" data-tool="chan" aria-pressed="false" title="Channel: two clicks for the line, a third for its width" aria-label="Channel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 11L11 2M5 14L15 5"/></svg></button><button type="button" data-tool="fib" aria-pressed="false" title="Fibonacci retracement: two clicks" aria-label="Fibonacci retracement"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 6.5h14M1 9h14M1 13h14"/></svg></button><button type="button" data-tool="rect" aria-pressed="false" title="Rectangle: two clicks" aria-label="Rectangle"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="8"/></svg></button><button type="button" data-tool="ruler" aria-pressed="false" title="Ruler: two clicks, or M: the move in points, percent, bars and time" aria-label="Ruler"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11L11 2l3 3-9 9z"/><path d="M5 8l1.5 1.5M7 6l1 1M9 4l1.5 1.5"/></svg></button><button type="button" data-tool="text" aria-pressed="false" title="Text: click, type, Enter" aria-label="Text"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4V3h10v1M8 3v10M6 13h4"/></svg></button><hr><button type="button" data-tool="alert" aria-pressed="false" title="Price alert: one click" aria-label="Price alert"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7a4 4 0 018 0v4l1 1.5H3zM6.5 14h3"/></svg></button><hr><button type="button" data-t="hideDraw" aria-pressed="false" title="Hide the drawings, or show them again" aria-label="Hide drawings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></svg></button><button type="button" data-t="delDraw" title="Delete the selected drawing (Delete), or all of this market's drawings" aria-label="Delete drawing"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5"/></svg></button></div>
+      <div class="charts" data-t="charts" data-n="1">
+        <div class="cell">
+          <div class="plot" data-t="plot">
+            <canvas data-t="cv" role="img" aria-label="Price chart of the selected market"></canvas>
+            <div class="vals" data-t="vals"></div>
+            <input data-t="txtIn" hidden maxlength="40" placeholder="Text, then Enter" autocomplete="off" aria-label="Text for the chart">
+            <div class="ov" data-t="start"><div>
+              <p class="eb">Paper trading terminal</p>
+              <h2>$100,000. One real session. Five minutes a bar.</h2>
+              <p>A hidden day of the US market, from the opening bell to the close. Indices, gold, oil, the euro and bitcoin, long or short with up to 2× margin. Everything is closed at the bell: can you end the day ahead of simply holding the S&amp;P 500?</p>
+              <div class="seg" role="group" aria-label="Game" data-t="modes"><button type="button" data-mode="daily" aria-pressed="true">Today's challenge</button><button type="button" data-mode="random" aria-pressed="false">Random session</button><button type="button" data-mode="invented" aria-pressed="false" hidden>Invented session</button><button type="button" data-mode="league" aria-pressed="false" hidden>League session</button></div>
+              <p class="len" data-t="lenNote"></p>
+              <button type="button" class="start" data-t="go">Open the market</button>
+            </div></div>
+            <div class="ov" data-t="end" hidden><div>
+              <p class="eb">Closing bell</p>
+              <div class="res" data-t="endRes" id="term-end" tabindex="-1"></div>
+              <p data-t="endSum"></p>
+              <div class="guess" data-t="guess"><p data-t="guessQ"></p><div class="seg" data-t="guessOpts"></div><button type="button" class="gskip" data-t="guessSkip">Just tell me</button></div>
+              <div data-t="endMore" hidden><p data-t="endTxt"></p>
+              <button type="button" class="start" data-t="again">New session</button><button type="button" class="start" data-t="toRev">Read the review</button></div>
+            </div></div>
+          </div>
+          <div class="subs" data-t="subs" hidden><canvas data-t="cv2" aria-hidden="true"></canvas></div>
+        </div>
+        <div class="cell mini" data-mini="0"><div class="mhd"></div><div class="mc"><canvas aria-hidden="true"></canvas></div></div>
+        <div class="cell mini" data-mini="1"><div class="mhd"></div><div class="mc"><canvas aria-hidden="true"></canvas></div></div>
+        <div class="cell mini" data-mini="2"><div class="mhd"></div><div class="mc"><canvas aria-hidden="true"></canvas></div></div>
+      </div>
+    </div>
+    <div class="blot">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="pos">Positions<span class="cnt" data-t="nPos"></span></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="ord">Orders<span class="cnt" data-t="nOrd"></span></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="fil">Fills<span class="cnt" data-t="nFil"></span></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="trd">Trades &amp; journal<span class="cnt" data-t="nTrd"></span></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="acc">Account</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="cal" data-t="calTab" hidden>Calendar</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="opt" data-t="optTab" hidden>Options</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="fut" data-t="futTab" hidden>Futures</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="rev" data-t="revTab" hidden>Review</button>
+        <span class="grow"></span>
+        <button type="button" class="act" data-t="csv" title="Download your trades and fills as a CSV file">Export CSV</button>
+        <button type="button" class="act" data-t="flat" title="Close every position and cancel every order (X)">Flatten all</button>
+      </div>
+      <div class="tp" data-tp="pos"></div><div class="tp" data-tp="ord" hidden></div><div class="tp" data-tp="fil" hidden></div><div class="tp" data-tp="trd" hidden></div>
+      <div class="tp" data-tp="acc" hidden><div class="acct"><div class="mc"><canvas data-t="cvA" role="img" aria-label="Your account against the benchmark"></canvas></div><dl class="kv" data-t="accKv"></dl></div></div>
+      <div class="tp" data-tp="cal" hidden></div><div class="tp" data-tp="opt" hidden></div><div class="tp" data-tp="fut" hidden></div><div class="tp" data-tp="rev" hidden></div>
+    </div>
+  </div>
+  <aside class="book">
+    <section class="pn dom"><div class="phd">Depth <span>simulated</span></div><div data-t="dom"></div></section>
+    <section class="pn pn--fill"><div class="phd">Time &amp; sales <span>simulated</span></div><div class="tsl" data-t="ts"></div></section>
+  </aside>
+  <aside class="tick">
+    <section class="pn"><div class="phd">Order ticket <span data-t="tkSym"></span></div>
+      <div class="ba"><button type="button" class="sell" data-t="bSell" aria-pressed="false"><small>SELL · BID</small><b data-t="bid"></b></button><button type="button" class="buy" data-t="bBuy" aria-pressed="true"><small>BUY · ASK</small><b data-t="ask"></b></button></div>
+      <div class="form">
+        <div class="types" role="group" aria-label="Order type"><button type="button" data-ot="MKT" aria-pressed="true" title="Market">MKT</button><button type="button" data-ot="LMT" aria-pressed="false" title="Limit">LMT</button><button type="button" data-ot="STP" aria-pressed="false" title="Stop">STP</button><button type="button" data-ot="STL" aria-pressed="false" title="Stop-limit">STP-L</button><button type="button" data-ot="TRL" aria-pressed="false" title="Trailing stop">TRAIL</button></div>
+        <label class="fl"><span>Quantity</span><input data-t="qty" inputmode="decimal" value="20"></label>
+        <div class="qk"><button type="button" data-q="25">25%</button><button type="button" data-q="50">50%</button><button type="button" data-q="100">100%</button><button type="button" data-q="200">200%</button></div>
+        <label class="fl"><span data-t="pxLab">Price</span><input data-t="opx" inputmode="decimal" disabled placeholder="market"></label>
+        <label class="fl" data-t="olmRow" hidden><span>Limit price</span><input data-t="olm" inputmode="decimal"></label>
+        <label class="fl"><span>Stop loss</span><input data-t="osl" inputmode="decimal" placeholder="none"></label>
+        <label class="fl"><span>First target</span><span class="fl2"><input data-t="otp1" inputmode="decimal" placeholder="none" aria-label="First target price"><select data-t="otp1p" aria-label="Part closed at the first target"><option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option></select></span></label>
+        <label class="fl"><span>Take profit</span><input data-t="otp" inputmode="decimal" placeholder="none"></label>
+        <div class="opts">
+          <div class="seg" role="group" aria-label="Time in force"><button type="button" data-tif="GTC" aria-pressed="true" title="Good till cancelled">GTC</button><button type="button" data-tif="DAY" aria-pressed="false" title="Cancelled at the session's close">DAY</button></div>
+          <label title="When this order fills, cancel your other OCO orders in this market"><input type="checkbox" data-t="oco">OCO</label>
+          <label title="Send orders without the confirmation window"><input type="checkbox" data-t="one">One-click</label>
+        </div>
+        <button type="button" class="kbtn be" data-t="beBtn" title="Move the stop of this market's position to its entry price (E)">Stop to breakeven <kbd>E</kbd></button>
+        <dl class="sum" data-t="sum"></dl>
+        <div class="err" data-t="err" role="status"></div>
+        <button type="button" class="go buy" data-t="send">Buy</button>
+      </div>
+    </section>
+    <p class="tnote">Paper money: a simulator, not a broker and not a recommendation. Depth and prints are made up around the day's real range. Costs: a 2 basis point spread, 0.02% commission ($1 minimum), 0.03% slippage on stops, 2% a year on cash and margin, 1% a year to borrow for shorts.</p>
+  </aside>
+  <footer class="stat"><span data-t="stAcc">Paper account AM-DEMO</span><span>Equity <b data-t="stEq"></b></span><span>Day <b data-t="stDay"></b></span><span>Open <b data-t="stOpen"></b></span><span><span data-t="stBmLab">vs S&amp;P 500 held</span> <b data-t="stBm"></b></span><span class="grow"></span><span class="keys"><kbd>Space</kbd>pause <kbd>→</kbd>step <kbd>B</kbd>buy <kbd>S</kbd>sell <kbd>X</kbd>close all <kbd>E</kbd>breakeven <kbd>Z</kbd>big <kbd>/</kbd>command <button type="button" class="kq" data-t="keysBtn"><kbd>?</kbd>all keys</button></span></footer>
+  <div class="keysov" data-t="keysOv" hidden role="dialog" aria-modal="true" aria-label="Keyboard">
+    <div class="kbox"><div class="ph">KEYBOARD <span class="mut">Esc or ? to close</span><span class="grow"></span><button type="button" class="kbtn" data-t="keysX">Close</button></div>
+      <div class="kcols">
+        <div><h3>TRADE</h3><p><span>Buy at market</span><kbd>B</kbd></p><p><span>Sell at market</span><kbd>S</kbd></p><p><span>Close everything</span><kbd>X</kbd></p><p><span>Cancel all orders</span><kbd>C</kbd></p><p><span>Stop to breakeven</span><kbd>E</kbd></p><p><span>Reverse the position</span><kbd>R</kbd></p><p><span>Quantity up, down</span><span><kbd>↑</kbd> <kbd>↓</kbd></span></p><p><span>Send the ticket</span><kbd>Enter</kbd></p></div>
+        <div><h3>DRAW</h3><p><span>Trend line</span><kbd>T</kbd></p><p><span>Horizontal line</span><kbd>H</kbd></p><p><span>Fibonacci</span><kbd>F</kbd></p><p><span>Ruler</span><kbd>M</kbd></p><p><span>Rectangle</span><kbd>G</kbd></p><p><span>Undo the last drawing</span><kbd>Ctrl Z</kbd></p><p><span>Delete the drawing chosen</span><kbd>Del</kbd></p><p><span>Back to the cursor</span><kbd>Esc</kbd></p></div>
+        <div><h3>SESSION</h3><p><span>Pause, play</span><kbd>Space</kbd></p><p><span>One candle forward</span><kbd>→</kbd></p><p><span>Speed, slow to fast</span><span><kbd>1</kbd> … <kbd>8</kbd></span></p><p><span>Light or dark chart</span><kbd>L</kbd></p><p><span>Next market</span><kbd>N</kbd></p><p><span>Full screen chart</span><kbd>Z</kbd></p><p><span>Command line</span><kbd>/</kbd></p><p><span>This list</span><kbd>?</kbd></p></div>
+      </div></div></div>
+  <div class="toast" data-t="toast" role="status"></div>
+  <div class="dlg" data-t="dlg" hidden><div class="dlg__box" role="dialog" aria-modal="true" aria-labelledby="term-dlg-t">
+    <div class="phd">Confirm order <span>paper</span></div>
+    <div class="dlg__t" id="term-dlg-t" data-t="dlgT"></div>
+    <dl class="sum" data-t="dlgSum"></dl>
+    <label class="fl"><span>Journal: why this trade? (optional)</span><input data-t="dlgNote" maxlength="120" autocomplete="off"></label>
+    <div class="dlg__b"><button type="button" data-t="dlgNo">Cancel</button><button type="button" class="ok" data-t="dlgOk">Confirm</button></div>
+  </div></div>
+</div>
+<div class="wrap term-below">
+  <p class="dd__crumbs"><a href="../../tools-map/#market-replays">Market replays</a> <span aria-hidden="true">/</span> Trading Simulator</p>
+  <details class="sim-more"><summary>How it works</summary><div><p>You get $100,000 of paper money at the opening bell of one real session of the US market, 9:30 to 16:00 New York time, without being told which day it is. The chart moves in five-minute bars, 78 to the session. Every market with bars that day is on the watchlist: the S&amp;P 500, the Nasdaq, the Dow, the Russell 2000, gold, crude oil, the euro and bitcoin. Prices are rebased, each market to the same level every game, so the day does not give itself away. Today's challenge is the same session for everyone.</p><p>Buy or sell any market, long or short, up to twice your equity. Orders: market, limit, stop, stop-limit and trailing stop, with a stop loss and a take profit, and OCO. Lines for your orders, stops, targets and alerts sit on the chart and can be dragged. If your equity falls under 25% of your positions, a margin call closes everything. At the closing bell every position is closed at the last price.</p><p>Each bar runs from its open through its low and high to its close, in the order that fits the bar; orders fill when that path reaches them. The depth of market and the time and sales are made up around the price and say so. The sessions are the ones Yahoo Finance still serves in five-minute bars, the last sixty days when the simulator began, and every update of the site adds the new ones: older days have no free record at this detail. Days when the market closed early are left out.</p><p>Costs: a spread of 2 basis points, 0.02% commission with a $1 minimum, 0.03% slippage on stops. At the close you are asked which day it was; then a review sets your session against holding the S&amp;P 500 from the open, a 200-bar rule, every market in equal parts and 1,000 random traders who take your trades again at random times: beat 900 of them and it was skill.</p><p>Keys: press ? for the full list. Space pauses, the right arrow steps one bar, B buys and S sells at market, X closes everything, C cancels every order, E moves the stop to breakeven, T, H, F, M and G draw, Z gives the chart the screen, / opens the command line, 1 to 8 set the speed.  With Auto-pause on, the clock stops whenever a working order, a stop or a target fills or an alert goes off. To trade years of history a day at a time, see Trade the History. For information and education only. Not investment advice.</p></div></details>
+  <p class="term-src">Yahoo Finance five-minute bars of the US session, 62 whole sessions from 8 Sep 2026 to 4 Dec 2026; a few more with every update. Calculated in your browser; your sessions stay on your device.</p>
+  <noscript><p class="dd__pending">This simulator runs in your browser and needs JavaScript.</p></noscript>
+</div>
+<script type="application/json" id="term-config">{"game":"intra","markets":[{"key":"sp500","sym":"SPX","name":"S&P 500","group":"Indices","base":1000,"dp":2,"file":"simdata-intra-sp500.js?v=1df08f6149","set":"intra-sp500","first":"2026-09-08","last":"2026-12-04"},{"key":"nasdaq","sym":"NDX","name":"Nasdaq Composite","group":"Indices","base":2500,"dp":2,"file":"simdata-intra-nasdaq.js?v=840267f42c","set":"intra-nasdaq","first":"2026-09-08","last":"2026-12-04"},{"key":"dow","sym":"DJI","name":"Dow Jones Industrial Average","group":"Indices","base":5000,"dp":2,"file":"simdata-intra-dow.js?v=fa2452412d","set":"intra-dow","first":"2026-09-08","last":"2026-12-04"},{"key":"russell","sym":"RUT","name":"Russell 2000","group":"Indices","base":800,"dp":2,"file":"simdata-intra-russell.js?v=24fea068a5","set":"intra-russell","first":"2026-09-08","last":"2026-12-04"},{"key":"gold","sym":"XAU","name":"Gold","group":"Commodities","base":1500,"dp":2,"file":"simdata-intra-gold.js?v=1723beb49e","set":"intra-gold","first":"2026-09-23","last":"2026-12-04"},{"key":"oil","sym":"WTI","name":"Crude oil","group":"Commodities","base":60,"dp":2,"file":"simdata-intra-oil.js?v=5432032f71","set":"intra-oil","first":"2026-09-23","last":"2026-12-04"},{"key":"eurusd","sym":"EURUSD","name":"Euro / US dollar","group":"Currencies","base":1.1,"dp":4,"file":"simdata-intra-eurusd.js?v=65a30f133a","set":"intra-eurusd","first":"2026-09-10","last":"2026-12-04"},{"key":"bitcoin","sym":"BTC","name":"Bitcoin","group":"Crypto","base":30000,"dp":2,"file":"simdata-intra-bitcoin.js?v=04ae106e18","set":"intra-bitcoin","first":"2026-10-05","last":"2026-12-04"}],"episodes":{},"panic":[],"src":"Yahoo Finance five-minute bars of the US session, 62 whole sessions from 8 Sep 2026 to 4 Dec 2026; a few more with every update"}</script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="foot__brand">
+      <a class="brand" href="../../" aria-label="Feral, home">
+        <span class="brand__mark"><img class="brand__mark--light" src="/assets/feral-mark-light.png" alt="" width="140" height="160" loading="lazy"><img class="brand__mark--dark" src="/assets/feral-mark-dark.png" alt="" width="140" height="160" loading="lazy"></span>
+        <span class="brand__name">Feral</span>
+      </a>
+      <p>Research on US and global markets.</p>
+      <a class="btn btn--sm btn--ghost foot__contact" href="../../contact/">Contact us</a>
+      <a class="btn btn--sm btn--ghost foot__contact" href="../../account/"><span class="acct-out">Sign in</span><span class="acct-in">Account</span></a>
+    </div>
+    <nav class="foot__nav foot__nav--groups" aria-label="Footer">
+      <div class="foot__group"><p class="foot__gt">Markets</p><a href="../../markets/">All markets</a></div>
+      <div class="foot__group"><p class="foot__gt">Research</p><a href="../../research-map/">All research</a></div>
+      <div class="foot__group"><p class="foot__gt">Hedge Fund Data</p><a href="../../hedge-fund-data/">All eight screens</a></div>
+      <div class="foot__group"><p class="foot__gt">Tools</p><a href="../../tools-map/">All tools</a></div>
+      <div class="foot__group"><p class="foot__gt">Crypto</p><a href="../../crypto/exchanges/">Where it trades</a><a href="../../crypto/prices/">Prices</a><a href="../../crypto/bitcoin/">Bitcoin</a><a href="../../crypto/derivatives/">Derivatives</a><a href="../../crypto/network/">Network</a><a href="../../crypto/stablecoins/">Stablecoins &amp; DeFi</a></div>
+      <div class="foot__group"><p class="foot__gt">Careers</p><a href="../../careers/">All of Careers</a></div>
+      <div class="foot__group"><p class="foot__gt">Feral</p><a href="../../methodology/">Methodology</a><a href="../../sources/">Data sources</a><a href="../../legal/">Legal notice</a><a href="../../privacy/">Privacy and cookies</a><a href="../../privacy/#storage" data-ck-open>Cookie settings</a></div>
+    </nav>
+    <ul class="foot__social" aria-label="Feral on social media">
+      </ul>
+    <div class="foot__legal">
+      <span>&copy; 2026 Feral</span>
+      <span><a href="../../legal/">For information only. Not investment advice.</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/consent.js" defer></script><script src="/assets/js/site.js" defer></script><script src="/assets/js/space.js" defer></script><script src="/assets/js/league-api.js" defer></script><script src="/assets/js/session-gen.js" defer></script><script src="/assets/js/terminal.js" defer></script>
+</body>
+</html>
