@@ -41,6 +41,10 @@ jobs:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
           COLLECTOR_CONTACT: ${{ secrets.COLLECTOR_CONTACT }}
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }} # optional
+      # The company pages' prices, returns, risk and valuation multiples (Yahoo Finance, ~15 minutes).
+      - name: Refresh company pages
+        run: bun collector/companies/build.ts || echo "::warning::some company pages kept their committed figures, see the log above"
+        timeout-minutes: 45
       - name: Build
         run: bunx vite build --outDir dist
       - name: Publish to Cloudflare Pages
