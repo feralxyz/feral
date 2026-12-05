@@ -3,4 +3,5 @@
 export const PAGE_KEYS: string[] = ["crypto/prices", "crypto/exchanges", "crypto/derivatives", "crypto/network", "crypto/stablecoins", "crypto/bitcoin", "fx", "fed-rates", "recession-watch", "central-banks",
   "dashboards/fx-majors", "dashboards/global-indices", "dashboards/sector-heatmap", "dashboards/commodities", "dashboards/credit-spreads",
   "dashboards/volatility-term-structure", "dashboards/cross-asset-correlation", "dashboards/inflation-and-labour",
+  "market-history", "market-history/2024-ai-boom-and-the-tariff-shock",
 ];

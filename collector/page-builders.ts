@@ -10,6 +10,7 @@ import { centralBanksPage } from "./fed/central-banks";
 import { fedRatesPage } from "./fed/fed-rates";
 import { recessionPage } from "./fed/recession-watch";
 import { fxPage } from "./fx/fx";
+import { episodePage, historyIndex } from "./history/market-history";
 import type { PageBuilder } from "./pages";
 
-export const PAGE_BUILDERS: PageBuilder[] = [pricesPage, exchangesPage, derivativesPage, networkPage, stablecoinsPage, bitcoinPage, fxPage, fedRatesPage, recessionPage, centralBanksPage, ...DASHBOARDS];
+export const PAGE_BUILDERS: PageBuilder[] = [pricesPage, exchangesPage, derivativesPage, networkPage, stablecoinsPage, bitcoinPage, fxPage, fedRatesPage, recessionPage, centralBanksPage, ...DASHBOARDS, historyIndex, episodePage];
