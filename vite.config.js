@@ -3,6 +3,8 @@ import { join, relative } from "node:path";
 import { defineConfig } from "vite";
 import { handle } from "./api/handler.ts";
 import { applyLive } from "./collector/crypto/live.ts";
+import { PAGE_KEYS } from "./collector/page-keys.ts";
+import { applyParts, pageKey } from "./collector/patch.ts";
 
 const root = import.meta.dirname;
 const skip = new Set(["node_modules", "dist", "public", "src", "scripts", "api", "collector", "functions", ".same", ".claude"]);
@@ -54,7 +56,14 @@ function feralApi() {
   const transformIndexHtml = {
     order: "pre",
     handler(html, ctx) {
-      const m = ctx.server && ctx.path.match(/^\/crypto\/([a-z0-9-]+)\/(index\.html)?$/);
+      if (!ctx.server) return html;
+      // Pages with fresh parts from the collector (collector/data/pages), like functions/_middleware.ts.
+      const key = pageKey(ctx.path);
+      if (PAGE_KEYS.includes(key)) {
+        const f = join(root, "collector", "data", "pages", `${key.replace(/\//g, "__")}.json`);
+        return existsSync(f) ? applyParts(html, JSON.parse(readFileSync(f, "utf8"))) : html;
+      }
+      const m = ctx.path.match(/^\/crypto\/([a-z0-9-]+)\/(index\.html)?$/);
       if (!m || !existsSync(liveFile)) return html;
       const coin = JSON.parse(readFileSync(coinsFile, "utf8"))[m[1]];
       return coin ? applyLive(html, m[1], JSON.parse(readFileSync(liveFile, "utf8")), !!coin.stable) : html;

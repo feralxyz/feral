@@ -5,6 +5,8 @@
 
 import { readFileSync } from "node:fs";
 import { collectCryptoLive } from "./crypto/collect-live";
+import { PAGE_BUILDERS } from "./page-builders";
+import { pageKvEntries, runPages } from "./pages";
 import { runDetails, writeKvBulk, type Detail } from "./detail";
 import { attentionDetail } from "./details/attention";
 import { positioningDetail } from "./details/positioning";
@@ -32,9 +34,10 @@ const DETAILS: Detail[] = [powerDetail, attentionDetail, positioningDetail, pred
 const wanted = process.argv.slice(2);
 const run = wanted.length ? SOURCES.filter((s) => wanted.includes(s.name)) : SOURCES;
 const forced = DETAILS.filter((d) => wanted.includes(`detail:${d.name}`));
+const forcedPages = PAGE_BUILDERS.filter((b) => wanted.includes(`page:${b.key}`));
 const crypto = !wanted.length || wanted.includes("crypto");
-if (wanted.length && run.length + forced.length + (crypto ? 1 : 0) !== wanted.length) {
-  console.error(`unknown name(s); available: ${SOURCES.map((s) => s.name).join(", ")}, ${DETAILS.map((d) => `detail:${d.name}`).join(", ")}, crypto`);
+if (wanted.length && run.length + forced.length + forcedPages.length + (crypto ? 1 : 0) !== wanted.length) {
+  console.error(`unknown name(s); available: ${SOURCES.map((s) => s.name).join(", ")}, ${DETAILS.map((d) => `detail:${d.name}`).join(", ")}, ${PAGE_BUILDERS.map((b) => `page:${b.key}`).join(", ")}, crypto`);
   process.exit(1);
 }
 
@@ -74,6 +77,10 @@ if (crypto) {
     console.warn(`FAIL  crypto:live ${(err as Error).message}`);
   }
 }
+
+// Pages patched with fresh parts (each on its own schedule on a full run).
+failed += await runPages(wanted.length ? forcedPages : PAGE_BUILDERS, forcedPages.length > 0);
+extra.push(...pageKvEntries(PAGE_BUILDERS));
 
 const bulk = writeKvBulk(readFileSync(TILES_FILE, "utf8"), DETAILS.map((d) => d.name), extra);
 console.log(`kv upload list: ${bulk.keys.join(", ")}`);

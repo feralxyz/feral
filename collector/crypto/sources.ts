@@ -63,17 +63,31 @@ export interface Market {
   price_change_percentage_7d_in_currency?: number;
   price_change_percentage_30d_in_currency?: number;
   price_change_percentage_1y_in_currency?: number;
+  sparkline_in_7d?: { price: number[] };
 }
 
 const MARKET_Q = "vs_currency=usd&price_change_percentage=24h,7d,30d,1y";
 
-/** The 100 largest coins, plus any of `ids` outside them. */
-export async function markets(ids: string[]): Promise<{ top: Market[]; byId: Map<string, Market>; total: number }> {
-  const top = await coingecko<Market[]>(`/coins/markets?${MARKET_Q}&order=market_cap_desc&per_page=100&page=1`);
-  const byId = new Map(top.map((m) => [m.id, m]));
+/** The 100 largest coins, plus any of `ids` outside them; with `sparkline`, the 250 largest and their last 7 days. */
+export async function markets(ids: string[], sparkline = false): Promise<{ top: Market[]; byId: Map<string, Market>; total: number }> {
+  // One fetch serves every user in the same run (the live figures and the Prices page).
+  const memoKey = `${sparkline}|${ids.join(",")}`;
+  const hit = memo.get(memoKey);
+  if (hit && Date.now() - hit.at < 10 * 60_000) return hit.r;
+  const r = await fetchMarkets(ids, sparkline);
+  memo.set(memoKey, { at: Date.now(), r });
+  return r;
+}
+type MarketsResult = { top: Market[]; byId: Map<string, Market>; total: number };
+const memo = new Map<string, { at: number; r: MarketsResult }>();
+
+async function fetchMarkets(ids: string[], sparkline: boolean): Promise<MarketsResult> {
+  const all = await coingecko<Market[]>(`/coins/markets?${MARKET_Q}&order=market_cap_desc&per_page=${sparkline ? 250 : 100}&page=1&sparkline=${sparkline}`);
+  const top = all.slice(0, 100);
+  const byId = new Map(all.map((m) => [m.id, m]));
   const rest = ids.filter((id) => !byId.has(id));
   for (let i = 0; i < rest.length; i += 100) {
-    const more = await coingecko<Market[]>(`/coins/markets?${MARKET_Q}&ids=${rest.slice(i, i + 100).join(",")}&per_page=100`);
+    const more = await coingecko<Market[]>(`/coins/markets?${MARKET_Q}&ids=${rest.slice(i, i + 100).join(",")}&per_page=100&sparkline=${sparkline}`);
     for (const m of more) byId.set(m.id, m);
   }
   const g = await coingecko<{ data: { total_market_cap: { usd: number } } }>("/global");
@@ -134,4 +148,12 @@ export async function cmPricedAssets(): Promise<Set<string>> {
   const r = await getJson<{ data: { asset: string; metrics: { metric: string }[] }[] }>(`${CM}/catalog-v2/asset-metrics?metrics=PriceUSD&page_size=10000`)
     .catch(() => getJson<{ data: { asset: string }[] }>(`${CM}/catalog/assets?metrics=PriceUSD`));
   return new Set((r.data ?? []).map((a) => a.asset));
+}
+
+/** Market value of all stablecoins (CoinGecko's stablecoin category). */
+export async function stablecoinCap(): Promise<number> {
+  const cats = await coingecko<{ id: string; market_cap: number }[]>("/coins/categories");
+  const c = cats.find((x) => x.id === "stablecoins");
+  if (!c) throw new Error("no stablecoin category");
+  return c.market_cap;
 }

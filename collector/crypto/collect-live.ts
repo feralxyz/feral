@@ -13,7 +13,7 @@ export const CRYPTO_LIVE_FILE = join(DATA_DIR, "crypto-live.json");
 export async function collectCryptoLive(): Promise<string> {
   const coins = JSON.parse(readFileSync(join(import.meta.dir, "coins.json"), "utf8"));
   const t = Date.now();
-  const { byId, total } = await markets(Object.keys(coins));
+  const { byId, total } = await markets(Object.keys(coins), true);
   const btc = byId.get("bitcoin");
   if (!btc) throw new Error("no Bitcoin in the market data");
   const m: Live["m"] = {};

@@ -32,6 +32,15 @@ jobs:
         timeout-minutes: 30
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }} # optional
+      # Every other page with fresh parts (collector/page-builders.ts).
+      - name: Refresh data pages
+        run: bun collector/build-pages.ts || echo "::warning::some pages kept their committed figures, see the log above"
+        timeout-minutes: 30
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          COLLECTOR_CONTACT: ${{ secrets.COLLECTOR_CONTACT }}
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }} # optional
       - name: Build
         run: bunx vite build --outDir dist
       - name: Publish to Cloudflare Pages
