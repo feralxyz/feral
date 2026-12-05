@@ -143,7 +143,9 @@ Each builder returns the changing parts of one page (`collector/page-builders.ts
 | market-history (index + since-2024 episode) | Yahoo ^GSPC | 6 h | the 35 past episodes are fixed |
 | world | Yahoo (50 indices + currencies) | 2 h | bond yields, GDP, inflation, unemployment held in `collector/world/meta.json` (not refreshed yet: OECD/World Bank/IMF); Yahoo stopped updating ^MERV on 16 Oct 2026, so Argentina keeps its last figures |
 
-Not done yet: calendar (about 20 official schedules + earnings for ~3,000 companies), company pages (2,096; to be rebuilt daily at deploy like the coin pages, prices from Yahoo's chart API).
+Company pages (2,094): `bun collector/companies/build.ts [slug ...]`, run by deploy.yml daily, rewrites the price-linked parts in place from Yahoo's chart API (~15 min): quote, market value, P/E, price to book, yield, 52-week range, chart, returns vs sector and benchmark, risk, peers' P/E and yield. Multiples move with the price from `collector/companies/base.json` (the pages as copied, 4 Dec 2026), so they do not drift. Report figures (revenue, EPS, dividends a share, balance sheet) are not refreshed: they need Yahoo's signed-in endpoints. Yahoo has only one CSI 300 point, so the 211 China A-share pages show n/a for their benchmark (as before). JPL.NS has too little history and keeps its page.
+
+Not done yet: calendar (about 20 official schedules + earnings for ~3,000 companies).
 
 ### Phase 5: decide later
 - account/ (sign in) and anything that needs a server or logins: not cloned so far
