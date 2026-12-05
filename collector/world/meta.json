@@ -1,0 +1,3157 @@
+{
+ "axes": [
+  {
+   "k": "ret1m",
+   "label": "Index return, 1 month",
+   "short": "1M return",
+   "unit": "%",
+   "move": true
+  },
+  {
+   "k": "ytd",
+   "label": "Index return, year to date",
+   "short": "YTD return",
+   "unit": "%",
+   "move": true
+  },
+  {
+   "k": "vol3m",
+   "label": "Volatility, 3 months",
+   "short": "Volatility",
+   "unit": "%",
+   "move": false
+  },
+  {
+   "k": "fx",
+   "label": "Currency against the dollar",
+   "short": "Currency",
+   "unit": "%",
+   "move": true
+  },
+  {
+   "k": "y10",
+   "label": "10-year government bond yield",
+   "short": "10Y yield",
+   "unit": "%",
+   "move": false
+  },
+  {
+   "k": "gdp",
+   "label": "GDP growth",
+   "short": "GDP growth",
+   "unit": "%",
+   "move": false
+  },
+  {
+   "k": "cpi",
+   "label": "Inflation",
+   "short": "Inflation",
+   "unit": "%",
+   "move": false
+  },
+  {
+   "k": "unemp",
+   "label": "Unemployment",
+   "short": "Unemployment",
+   "unit": "%",
+   "move": false
+  }
+ ],
+ "start": [
+  "USA",
+  "DEU",
+  "JPN"
+ ],
+ "globe": {
+  "links": [
+   [
+    0,
+    1,
+    71
+   ],
+   [
+    0,
+    6,
+    68
+   ],
+   [
+    0,
+    17,
+    54
+   ],
+   [
+    0,
+    19,
+    63
+   ],
+   [
+    0,
+    21,
+    74
+   ],
+   [
+    1,
+    5,
+    76
+   ],
+   [
+    1,
+    6,
+    78
+   ],
+   [
+    1,
+    15,
+    77
+   ],
+   [
+    1,
+    24,
+    74
+   ],
+   [
+    1,
+    49,
+    75
+   ],
+   [
+    2,
+    15,
+    70
+   ],
+   [
+    2,
+    48,
+    63
+   ],
+   [
+    2,
+    49,
+    70
+   ],
+   [
+    5,
+    7,
+    84
+   ],
+   [
+    5,
+    10,
+    75
+   ],
+   [
+    5,
+    11,
+    87
+   ],
+   [
+    5,
+    12,
+    84
+   ],
+   [
+    5,
+    27,
+    75
+   ],
+   [
+    5,
+    28,
+    74
+   ],
+   [
+    5,
+    31,
+    75
+   ],
+   [
+    5,
+    41,
+    49
+   ],
+   [
+    6,
+    7,
+    89
+   ],
+   [
+    6,
+    8,
+    81
+   ],
+   [
+    6,
+    10,
+    77
+   ],
+   [
+    6,
+    12,
+    91
+   ],
+   [
+    6,
+    26,
+    60
+   ],
+   [
+    6,
+    27,
+    78
+   ],
+   [
+    7,
+    8,
+    87
+   ],
+   [
+    7,
+    9,
+    87
+   ],
+   [
+    7,
+    11,
+    80
+   ],
+   [
+    7,
+    12,
+    88
+   ],
+   [
+    7,
+    15,
+    76
+   ],
+   [
+    7,
+    24,
+    72
+   ],
+   [
+    7,
+    28,
+    73
+   ],
+   [
+    7,
+    29,
+    77
+   ],
+   [
+    7,
+    47,
+    64
+   ],
+   [
+    8,
+    9,
+    86
+   ],
+   [
+    8,
+    13,
+    54
+   ],
+   [
+    8,
+    29,
+    87
+   ],
+   [
+    8,
+    30,
+    75
+   ],
+   [
+    8,
+    32,
+    76
+   ],
+   [
+    8,
+    38,
+    79
+   ],
+   [
+    8,
+    46,
+    55
+   ],
+   [
+    9,
+    13,
+    52
+   ],
+   [
+    9,
+    29,
+    81
+   ],
+   [
+    9,
+    30,
+    79
+   ],
+   [
+    9,
+    38,
+    74
+   ],
+   [
+    10,
+    12,
+    77
+   ],
+   [
+    10,
+    35,
+    54
+   ],
+   [
+    11,
+    26,
+    56
+   ],
+   [
+    11,
+    28,
+    75
+   ],
+   [
+    12,
+    27,
+    79
+   ],
+   [
+    12,
+    31,
+    64
+   ],
+   [
+    12,
+    32,
+    73
+   ],
+   [
+    13,
+    29,
+    53
+   ],
+   [
+    13,
+    45,
+    50
+   ],
+   [
+    15,
+    18,
+    54
+   ],
+   [
+    15,
+    24,
+    75
+   ],
+   [
+    15,
+    44,
+    65
+   ],
+   [
+    15,
+    46,
+    55
+   ],
+   [
+    15,
+    47,
+    69
+   ],
+   [
+    15,
+    48,
+    75
+   ],
+   [
+    15,
+    49,
+    82
+   ],
+   [
+    16,
+    30,
+    46
+   ],
+   [
+    16,
+    44,
+    47
+   ],
+   [
+    16,
+    45,
+    49
+   ],
+   [
+    17,
+    19,
+    50
+   ],
+   [
+    17,
+    21,
+    52
+   ],
+   [
+    17,
+    42,
+    48
+   ],
+   [
+    18,
+    24,
+    45
+   ],
+   [
+    18,
+    47,
+    54
+   ],
+   [
+    19,
+    20,
+    78
+   ],
+   [
+    19,
+    21,
+    88
+   ],
+   [
+    20,
+    21,
+    71
+   ],
+   [
+    21,
+    23,
+    47
+   ],
+   [
+    22,
+    44,
+    47
+   ],
+   [
+    22,
+    48,
+    51
+   ],
+   [
+    22,
+    49,
+    47
+   ],
+   [
+    23,
+    29,
+    51
+   ],
+   [
+    23,
+    38,
+    48
+   ],
+   [
+    25,
+    27,
+    52
+   ],
+   [
+    25,
+    31,
+    47
+   ],
+   [
+    26,
+    28,
+    62
+   ],
+   [
+    27,
+    31,
+    69
+   ],
+   [
+    29,
+    30,
+    76
+   ],
+   [
+    29,
+    32,
+    77
+   ],
+   [
+    29,
+    38,
+    74
+   ],
+   [
+    29,
+    43,
+    50
+   ],
+   [
+    30,
+    37,
+    46
+   ],
+   [
+    35,
+    39,
+    45
+   ],
+   [
+    40,
+    48,
+    54
+   ],
+   [
+    40,
+    49,
+    52
+   ],
+   [
+    41,
+    47,
+    47
+   ],
+   [
+    43,
+    45,
+    50
+   ],
+   [
+    43,
+    48,
+    58
+   ],
+   [
+    44,
+    45,
+    54
+   ],
+   [
+    44,
+    48,
+    72
+   ],
+   [
+    44,
+    49,
+    65
+   ],
+   [
+    45,
+    46,
+    59
+   ],
+   [
+    47,
+    49,
+    65
+   ],
+   [
+    48,
+    49,
+    85
+   ]
+  ],
+  "hours": true,
+  "pick": ".wm-pick [data-m=\"{id}\"]",
+  "hint": "Point at a country; a click adds it to the comparison below.",
+  "tex": {
+   "day": "earth-day.jpg?v=48b3051107",
+   "night": "earth-night.jpg?v=8d6d2bbdaa",
+   "topo": "earth-relief.jpg?v=81e1172b38"
+  }
+ },
+ "markets": [
+  {
+   "iso": "USA",
+   "name": "United States",
+   "index": "S&P 500",
+   "lon": -74,
+   "lat": 40.7,
+   "sym": "^GSPC"
+  },
+  {
+   "iso": "CAN",
+   "name": "Canada",
+   "index": "S&P/TSX Composite",
+   "lon": -79.4,
+   "lat": 43.7,
+   "sym": "^GSPTSE",
+   "cur": "CAD"
+  },
+  {
+   "iso": "MEX",
+   "name": "Mexico",
+   "index": "S&P/BMV IPC",
+   "lon": -99.1,
+   "lat": 19.4,
+   "sym": "^MXX",
+   "cur": "MXN"
+  },
+  {
+   "iso": "BRA",
+   "name": "Brazil",
+   "index": "Bovespa",
+   "lon": -46.6,
+   "lat": -23.6,
+   "sym": "^BVSP",
+   "cur": "BRL"
+  },
+  {
+   "iso": "ARG",
+   "name": "Argentina",
+   "index": "S&P Merval",
+   "lon": -58.4,
+   "lat": -34.6,
+   "sym": "^MERV",
+   "cur": "ARS"
+  },
+  {
+   "iso": "GBR",
+   "name": "United Kingdom",
+   "index": "FTSE 100",
+   "lon": -0.1,
+   "lat": 51.5,
+   "sym": "^FTSE",
+   "cur": "GBP"
+  },
+  {
+   "iso": "DEU",
+   "name": "Germany",
+   "index": "DAX 40",
+   "lon": 8.7,
+   "lat": 50.1,
+   "sym": "^GDAXI",
+   "cur": "EUR"
+  },
+  {
+   "iso": "FRA",
+   "name": "France",
+   "index": "CAC 40",
+   "lon": 2.35,
+   "lat": 48.86,
+   "sym": "^FCHI",
+   "cur": "EUR"
+  },
+  {
+   "iso": "ITA",
+   "name": "Italy",
+   "index": "FTSE MIB",
+   "lon": 9.19,
+   "lat": 45.46,
+   "sym": "FTSEMIB.MI",
+   "cur": "EUR"
+  },
+  {
+   "iso": "ESP",
+   "name": "Spain",
+   "index": "IBEX 35",
+   "lon": -3.7,
+   "lat": 40.4,
+   "sym": "^IBEX",
+   "cur": "EUR"
+  },
+  {
+   "iso": "NLD",
+   "name": "Netherlands",
+   "index": "AEX",
+   "lon": 4.9,
+   "lat": 52.4,
+   "sym": "^AEX",
+   "cur": "EUR"
+  },
+  {
+   "iso": "CHE",
+   "name": "Switzerland",
+   "index": "SMI",
+   "lon": 8.54,
+   "lat": 47.37,
+   "sym": "^SSMI",
+   "cur": "CHF"
+  },
+  {
+   "iso": "SWE",
+   "name": "Sweden",
+   "index": "OMX Stockholm 30",
+   "lon": 18.07,
+   "lat": 59.33,
+   "sym": "^OMX",
+   "cur": "SEK"
+  },
+  {
+   "iso": "TUR",
+   "name": "Turkey",
+   "index": "BIST 100",
+   "lon": 28.98,
+   "lat": 41.01,
+   "sym": "XU100.IS",
+   "cur": "TRY"
+  },
+  {
+   "iso": "ISR",
+   "name": "Israel",
+   "index": "TA-125",
+   "lon": 34.78,
+   "lat": 32.08,
+   "sym": "^TA125.TA",
+   "cur": "ILS"
+  },
+  {
+   "iso": "ZAF",
+   "name": "South Africa",
+   "index": "FTSE/JSE All Share",
+   "lon": 28.05,
+   "lat": -26.2,
+   "sym": "^J203.JO",
+   "cur": "ZAR"
+  },
+  {
+   "iso": "IND",
+   "name": "India",
+   "index": "Nifty 50",
+   "lon": 72.88,
+   "lat": 19.08,
+   "sym": "^NSEI",
+   "cur": "INR"
+  },
+  {
+   "iso": "CHN",
+   "name": "China",
+   "index": "Shanghai Composite",
+   "lon": 121.47,
+   "lat": 31.23,
+   "sym": "000001.SS",
+   "cur": "CNY"
+  },
+  {
+   "iso": "HKG",
+   "name": "Hong Kong",
+   "index": "Hang Seng",
+   "lon": 114.17,
+   "lat": 22.32,
+   "sym": "^HSI",
+   "cur": "HKD"
+  },
+  {
+   "iso": "JPN",
+   "name": "Japan",
+   "index": "Nikkei 225",
+   "lon": 139.69,
+   "lat": 35.69,
+   "sym": "^N225",
+   "cur": "JPY"
+  },
+  {
+   "iso": "KOR",
+   "name": "South Korea",
+   "index": "KOSPI",
+   "lon": 126.98,
+   "lat": 37.57,
+   "sym": "^KS11",
+   "cur": "KRW"
+  },
+  {
+   "iso": "TWN",
+   "name": "Taiwan",
+   "index": "TAIEX",
+   "lon": 121.56,
+   "lat": 25.03,
+   "sym": "^TWII",
+   "cur": "TWD"
+  },
+  {
+   "iso": "IDN",
+   "name": "Indonesia",
+   "index": "IDX Composite",
+   "lon": 106.85,
+   "lat": -6.21,
+   "sym": "^JKSE",
+   "cur": "IDR"
+  },
+  {
+   "iso": "SGP",
+   "name": "Singapore",
+   "index": "Straits Times",
+   "lon": 103.82,
+   "lat": 1.35,
+   "sym": "^STI",
+   "cur": "SGD"
+  },
+  {
+   "iso": "AUS",
+   "name": "Australia",
+   "index": "S&P/ASX 200",
+   "lon": 151.21,
+   "lat": -33.87,
+   "sym": "^AXJO",
+   "cur": "AUD"
+  },
+  {
+   "iso": "NOR",
+   "name": "Norway",
+   "index": "Oslo Børs Benchmark",
+   "lon": 10.75,
+   "lat": 59.91,
+   "sym": "OSEBX.OL",
+   "cur": "NOK"
+  },
+  {
+   "iso": "DNK",
+   "name": "Denmark",
+   "index": "OMX Copenhagen 25",
+   "lon": 12.57,
+   "lat": 55.68,
+   "sym": "^OMXC25",
+   "cur": "DKK"
+  },
+  {
+   "iso": "FIN",
+   "name": "Finland",
+   "index": "OMX Helsinki 25",
+   "lon": 24.94,
+   "lat": 60.17,
+   "sym": "^OMXH25",
+   "cur": "EUR"
+  },
+  {
+   "iso": "BEL",
+   "name": "Belgium",
+   "index": "BEL 20",
+   "lon": 4.35,
+   "lat": 50.85,
+   "sym": "^BFX",
+   "cur": "EUR"
+  },
+  {
+   "iso": "AUT",
+   "name": "Austria",
+   "index": "ATX",
+   "lon": 16.37,
+   "lat": 48.21,
+   "sym": "^ATX",
+   "cur": "EUR"
+  },
+  {
+   "iso": "IRL",
+   "name": "Ireland",
+   "index": "ISEQ All Share",
+   "lon": -6.26,
+   "lat": 53.35,
+   "sym": "^ISEQ",
+   "cur": "EUR"
+  },
+  {
+   "iso": "PRT",
+   "name": "Portugal",
+   "index": "PSI",
+   "lon": -9.14,
+   "lat": 38.72,
+   "sym": "PSI20.LS",
+   "cur": "EUR"
+  },
+  {
+   "iso": "GRC",
+   "name": "Greece",
+   "index": "Athens General",
+   "lon": 23.73,
+   "lat": 37.98,
+   "sym": "GD.AT",
+   "cur": "EUR"
+  },
+  {
+   "iso": "EST",
+   "name": "Estonia",
+   "index": "OMX Tallinn",
+   "lon": 24.75,
+   "lat": 59.44,
+   "sym": "^OMXTGI",
+   "cur": "EUR"
+  },
+  {
+   "iso": "LVA",
+   "name": "Latvia",
+   "index": "OMX Riga",
+   "lon": 24.11,
+   "lat": 56.95,
+   "sym": "^OMXRGI",
+   "cur": "EUR"
+  },
+  {
+   "iso": "LTU",
+   "name": "Lithuania",
+   "index": "OMX Vilnius",
+   "lon": 25.28,
+   "lat": 54.69,
+   "sym": "^OMXVGI",
+   "cur": "EUR"
+  },
+  {
+   "iso": "MYS",
+   "name": "Malaysia",
+   "index": "FTSE Bursa Malaysia KLCI",
+   "lon": 101.69,
+   "lat": 3.14,
+   "sym": "^KLSE",
+   "cur": "MYR"
+  },
+  {
+   "iso": "NZL",
+   "name": "New Zealand",
+   "index": "S&P/NZX 50",
+   "lon": 174.78,
+   "lat": -41.29,
+   "sym": "^NZ50",
+   "cur": "NZD"
+  },
+  {
+   "iso": "POL",
+   "name": "Poland",
+   "index": "WIG20 TR (Beta ETF)",
+   "lon": 21.01,
+   "lat": 52.23,
+   "sym": "ETFBW20TR.WA",
+   "cur": "PLN"
+  },
+  {
+   "iso": "ROU",
+   "name": "Romania",
+   "index": "BET (ETF BET Tradeville)",
+   "lon": 26.1,
+   "lat": 44.43,
+   "sym": "TVBETETF.RO",
+   "cur": "RON"
+  },
+  {
+   "iso": "COL",
+   "name": "Colombia",
+   "index": "MSCI COLCAP (iShares fund)",
+   "lon": -74.07,
+   "lat": 4.71,
+   "sym": "ICOLCAP.CL",
+   "cur": "COP"
+  },
+  {
+   "iso": "THA",
+   "name": "Thailand",
+   "index": "SET50 (ThaiDEX fund)",
+   "lon": 100.5,
+   "lat": 13.75,
+   "sym": "TDEX.BK",
+   "cur": "THB"
+  },
+  {
+   "iso": "VNM",
+   "name": "Vietnam",
+   "index": "VN30 (DCVFM fund)",
+   "lon": 106.63,
+   "lat": 10.82,
+   "sym": "E1VFVN30.VN",
+   "cur": "VND"
+  },
+  {
+   "iso": "SAU",
+   "name": "Saudi Arabia",
+   "index": "MSCI Saudi Arabia fund, in dollars",
+   "lon": 46.68,
+   "lat": 24.71,
+   "sym": "KSA",
+   "cur": "SAR"
+  },
+  {
+   "iso": "ARE",
+   "name": "United Arab Emirates",
+   "index": "MSCI UAE fund, in dollars",
+   "lon": 55.27,
+   "lat": 25.2,
+   "sym": "UAE",
+   "cur": "AED"
+  },
+  {
+   "iso": "QAT",
+   "name": "Qatar",
+   "index": "MSCI Qatar fund, in dollars",
+   "lon": 51.53,
+   "lat": 25.29,
+   "sym": "QAT",
+   "cur": "QAR"
+  },
+  {
+   "iso": "KWT",
+   "name": "Kuwait",
+   "index": "MSCI Kuwait fund, in dollars",
+   "lon": 47.98,
+   "lat": 29.38,
+   "sym": "KWT",
+   "cur": "KWD"
+  },
+  {
+   "iso": "PHL",
+   "name": "Philippines",
+   "index": "MSCI Philippines fund, in dollars",
+   "lon": 120.98,
+   "lat": 14.6,
+   "sym": "EPHE",
+   "cur": "PHP"
+  },
+  {
+   "iso": "CHL",
+   "name": "Chile",
+   "index": "MSCI Chile fund, in dollars",
+   "lon": -70.65,
+   "lat": -33.45,
+   "sym": "ECH",
+   "cur": "CLP"
+  },
+  {
+   "iso": "PER",
+   "name": "Peru",
+   "index": "MSCI Peru fund, in dollars",
+   "lon": -77.04,
+   "lat": -12.05,
+   "sym": "EPU",
+   "cur": "PEN"
+  }
+ ],
+ "slow": {
+  "USA": {
+   "y10": {
+    "v": 4.97,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 2.16,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.74,
+    "when": "Sep 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 4.1,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "CAN": {
+   "y10": {
+    "v": 3.72,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.74,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.09,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 6.7,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "MEX": {
+   "y10": {
+    "v": 9.28,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 0.56,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.81,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 2.89,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "BRA": {
+   "y10": {
+    "v": 9.29,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 2.29,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 4.63,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 5.83,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  },
+  "ARG": {
+   "gdp": {
+    "v": 4.37,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 33.13,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 7.38,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  },
+  "GBR": {
+   "y10": {
+    "v": 5.2,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.39,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.7,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 4.6,
+    "when": "Aug 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "DEU": {
+   "y10": {
+    "v": 3.3,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 0.24,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 2.85,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 4.1,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "FRA": {
+   "y10": {
+    "v": 4.82,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 0.84,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 0.94,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 8.3,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "ITA": {
+   "y10": {
+    "v": 4.68,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 0.54,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 1.53,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 6.5,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "ESP": {
+   "y10": {
+    "v": 3.89,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 2.82,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 2.67,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 10.3,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "NLD": {
+   "y10": {
+    "v": 3.54,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.78,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.2,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 4,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "CHE": {
+   "y10": {
+    "v": 0.51,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.3,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 0.15,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 4.84,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  },
+  "SWE": {
+   "y10": {
+    "v": 3.03,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.54,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 0.68,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 8.2,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "TUR": {
+   "gdp": {
+    "v": 3.6,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 34.88,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 8.3,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "ISR": {
+   "y10": {
+    "v": 4.25,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 2.93,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 1.06,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 3.06,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "ZAF": {
+   "y10": {
+    "v": 8.76,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.11,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.21,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   }
+  },
+  "IND": {
+   "y10": {
+    "v": 7.28,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 7.57,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 6.09,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 4.51,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  },
+  "CHN": {
+   "y10": {
+    "v": 1.65,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 4.96,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 0.7,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   }
+  },
+  "HKG": {
+   "gdp": {
+    "v": 3.49,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 1.44,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 3.65,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  },
+  "JPN": {
+   "y10": {
+    "v": 2.64,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.19,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.17,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 2.4,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "KOR": {
+   "y10": {
+    "v": 3.9,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.01,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 2.82,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 2.5,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "TWN": {
+   "gdp": {
+    "v": 8.8,
+    "when": "2025",
+    "src": "IMF, World Economic Outlook"
+   },
+   "cpi": {
+    "v": 1.7,
+    "when": "2025",
+    "src": "IMF, World Economic Outlook"
+   },
+   "unemp": {
+    "v": 3.4,
+    "when": "2025",
+    "src": "IMF, World Economic Outlook"
+   }
+  },
+  "IDN": {
+   "gdp": {
+    "v": 5.11,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.23,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   }
+  },
+  "SGP": {
+   "gdp": {
+    "v": 5.03,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 0.9,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 3.25,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  },
+  "AUS": {
+   "y10": {
+    "v": 5.02,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.35,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 4.92,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 4.86,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "NOR": {
+   "y10": {
+    "v": 4.17,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.09,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.04,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 4.6,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "DNK": {
+   "y10": {
+    "v": 3.23,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 2.93,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 1.89,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 6.6,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "FIN": {
+   "y10": {
+    "v": 3.7,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 0.17,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 0.33,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 10.6,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "BEL": {
+   "y10": {
+    "v": 4.34,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 0.98,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 2.47,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 6.6,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "AUT": {
+   "y10": {
+    "v": 3.69,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 0.62,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.53,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 6.6,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "IRL": {
+   "y10": {
+    "v": 3.55,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 12.34,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 2.21,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 4.8,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "PRT": {
+   "y10": {
+    "v": 3.92,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 1.86,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 2.34,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 5.7,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "GRC": {
+   "y10": {
+    "v": 4.19,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 2.07,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 2.48,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 7.7,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "EST": {
+   "y10": {
+    "v": 4.27,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 0.58,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 4.83,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 8.2,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "LVA": {
+   "y10": {
+    "v": 4.28,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 2.14,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.75,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 6.8,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "LTU": {
+   "y10": {
+    "v": 2.88,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 2.92,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.79,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 6.6,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "MYS": {
+   "gdp": {
+    "v": 5.17,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 1.38,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   }
+  },
+  "NZL": {
+   "y10": {
+    "v": 4.78,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 0.46,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 2.84,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 5.26,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  },
+  "POL": {
+   "y10": {
+    "v": 6.18,
+    "when": "Nov 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 3.57,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.81,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 3.6,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "ROU": {
+   "y10": {
+    "v": 6.77,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 0.68,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 7.19,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 6.3,
+    "when": "Oct 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "COL": {
+   "y10": {
+    "v": 13.25,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 2.64,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 6.3,
+    "when": "Oct 2026",
+    "src": "OECD, consumer prices"
+   },
+   "unemp": {
+    "v": 8.5,
+    "when": "Sep 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "THA": {
+   "gdp": {
+    "v": 2.44,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": -0.13,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 0.6,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  },
+  "VNM": {
+   "gdp": {
+    "v": 8.02,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 3.31,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   }
+  },
+  "SAU": {
+   "gdp": {
+    "v": 4.5,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 2.04,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 3.24,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  },
+  "ARE": {
+   "cpi": {
+    "v": 1.25,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 1.74,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  },
+  "QAT": {
+   "gdp": {
+    "v": 2.9,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   }
+  },
+  "KWT": {
+   "gdp": {
+    "v": 2.73,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 2.36,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   }
+  },
+  "PHL": {
+   "gdp": {
+    "v": 4.4,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 1.66,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   }
+  },
+  "CHL": {
+   "y10": {
+    "v": 6.05,
+    "when": "Oct 2026",
+    "src": "OECD, long-term interest rates"
+   },
+   "gdp": {
+    "v": 2.46,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 4.21,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 9.86,
+    "when": "Sep 2026",
+    "src": "OECD, monthly unemployment rate"
+   }
+  },
+  "PER": {
+   "gdp": {
+    "v": 3.43,
+    "when": "2025",
+    "src": "World Bank, real GDP growth"
+   },
+   "cpi": {
+    "v": 1.53,
+    "when": "2025",
+    "src": "World Bank, consumer price inflation"
+   },
+   "unemp": {
+    "v": 4.32,
+    "when": "2025",
+    "src": "World Bank, unemployment (national estimate)"
+   }
+  }
+ },
+ "last": {
+  "USA": {
+   "ret1m": {
+    "v": -5.09,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 6.6,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 20.06,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -1.47
+  },
+  "CAN": {
+   "ret1m": {
+    "v": -2.43,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 11.81,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 16.64,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -4.05,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.04
+  },
+  "MEX": {
+   "ret1m": {
+    "v": 1.04,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 11.27,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 14.17,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -8.75,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.25
+  },
+  "BRA": {
+   "ret1m": {
+    "v": 1.62,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 5.69,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 39.93,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -3.22,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.24
+  },
+  "ARG": {
+   "ret1m": {
+    "v": -5.94,
+    "when": "16 Oct 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -6.64,
+    "when": "16 Oct 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 23.62,
+    "when": "16 Oct 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -10.26,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.35
+  },
+  "GBR": {
+   "ret1m": {
+    "v": 1.36,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 10.52,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 12.58,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -3.72,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.46
+  },
+  "DEU": {
+   "ret1m": {
+    "v": -1.97,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 5.83,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 16.76,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.4
+  },
+  "FRA": {
+   "ret1m": {
+    "v": 2.07,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 2.43,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 14.06,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.22
+  },
+  "ITA": {
+   "ret1m": {
+    "v": -2.23,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 11.01,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 18.86,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.4
+  },
+  "ESP": {
+   "ret1m": {
+    "v": 0.49,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 12.47,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 17.74,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.63
+  },
+  "NLD": {
+   "ret1m": {
+    "v": -1.58,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 17.57,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 13.62,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.11
+  },
+  "CHE": {
+   "ret1m": {
+    "v": 1.02,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 14.38,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 12.84,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.17,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.31
+  },
+  "SWE": {
+   "ret1m": {
+    "v": 1.44,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 16.52,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 16.56,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -11.23,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.1
+  },
+  "TUR": {
+   "ret1m": {
+    "v": -4.84,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -3.01,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 28.92,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -15.75,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.32
+  },
+  "ISR": {
+   "ret1m": {
+    "v": 7.05,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 12.74,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 21.49,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -2.5,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0
+  },
+  "ZAF": {
+   "ret1m": {
+    "v": 0.51,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -5.18,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 18.75,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -4.52,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.14
+  },
+  "IND": {
+   "ret1m": {
+    "v": 7.25,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -1.65,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 15.89,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -2.69,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.2
+  },
+  "CHN": {
+   "ret1m": {
+    "v": -1.83,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -8.82,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 15.57,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": 5.05,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -1.24
+  },
+  "HKG": {
+   "ret1m": {
+    "v": -6.89,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -13.1,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 18.07,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -0.68,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -1.17
+  },
+  "JPN": {
+   "ret1m": {
+    "v": -3.61,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 19.08,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 31.62,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -2.81,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -2.7
+  },
+  "KOR": {
+   "ret1m": {
+    "v": -7.78,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 24.38,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 51.61,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": 9.23,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -5.01
+  },
+  "TWN": {
+   "ret1m": {
+    "v": -4.62,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 41.43,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 41.36,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -5.09,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -2.57
+  },
+  "IDN": {
+   "ret1m": {
+    "v": 9.98,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -37.43,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 33.91,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.28,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.05
+  },
+  "SGP": {
+   "ret1m": {
+    "v": -4.94,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 7.8,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 12.94,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -0.79,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.13
+  },
+  "AUS": {
+   "ret1m": {
+    "v": 3.71,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 5.14,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 12.44,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -1.16,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.44
+  },
+  "NOR": {
+   "ret1m": {
+    "v": 1.19,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 26.04,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 11.43,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": 1.9,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.09
+  },
+  "DNK": {
+   "ret1m": {
+    "v": 0.94,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 12.15,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 15.5,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -8,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.26
+  },
+  "FIN": {
+   "ret1m": {
+    "v": -1.24,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 8.91,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 16.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.35
+  },
+  "BEL": {
+   "ret1m": {
+    "v": 5.23,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 23.89,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 15.67,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.6
+  },
+  "AUT": {
+   "ret1m": {
+    "v": -3.57,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 18.02,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 22.47,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -1.73
+  },
+  "IRL": {
+   "ret1m": {
+    "v": -1.8,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 11.34,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 18.55,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.37
+  },
+  "PRT": {
+   "ret1m": {
+    "v": 2.48,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 16.47,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 13.05,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.23
+  },
+  "GRC": {
+   "ret1m": {
+    "v": -1.89,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 23.17,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 20,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.41
+  },
+  "EST": {
+   "ret1m": {
+    "v": -1.08,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 7.96,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 6.43,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.44
+  },
+  "LVA": {
+   "ret1m": {
+    "v": 2.42,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 10.1,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.19
+  },
+  "LTU": {
+   "ret1m": {
+    "v": 0.52,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 12.1,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 5.18,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -7.95,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.3
+  },
+  "MYS": {
+   "ret1m": {
+    "v": -2.11,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -5.82,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 9.99,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -2.93,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.85
+  },
+  "NZL": {
+   "ret1m": {
+    "v": 1.09,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 4.26,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 9.34,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -6.94,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.28
+  },
+  "POL": {
+   "ret1m": {
+    "v": -0.06,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 37.18,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 20.98,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -12.41,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.52
+  },
+  "ROU": {
+   "ret1m": {
+    "v": -1.7,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 43.54,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 21.23,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -12.33,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.36
+  },
+  "COL": {
+   "ret1m": {
+    "v": -6.96,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 15,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 19.86,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": 5.82,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.88
+  },
+  "THA": {
+   "ret1m": {
+    "v": -2.26,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 20.31,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 12.56,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -6.99,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.7
+  },
+  "VNM": {
+   "ret1m": {
+    "v": -5.46,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -11.67,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 14.46,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -0.24,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.25
+  },
+  "SAU": {
+   "ret1m": {
+    "v": 1.59,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -2.03,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 13.45,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": 3.03,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.31
+  },
+  "ARE": {
+   "ret1m": {
+    "v": 13.08,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 19.4,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 20.09,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -0.04,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.7
+  },
+  "QAT": {
+   "ret1m": {
+    "v": 3.76,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -3.66,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 18.97,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -0.15,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.11
+  },
+  "KWT": {
+   "ret1m": {
+    "v": -2.08,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -6.63,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 14.5,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -1.07,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.19
+  },
+  "PHL": {
+   "ret1m": {
+    "v": -5.76,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -13.92,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 19.83,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -8.12,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -1.02
+  },
+  "CHL": {
+   "ret1m": {
+    "v": -4.76,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": -13.74,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 24.56,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -12.58,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": -0.94
+  },
+  "PER": {
+   "ret1m": {
+    "v": -6.19,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "ytd": {
+    "v": 7.26,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "vol3m": {
+    "v": 29.26,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "fx": {
+    "v": -3.22,
+    "when": "4 Dec 2026",
+    "src": "Yahoo Finance"
+   },
+   "d1": 0.48
+  }
+ }
+}
