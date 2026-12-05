@@ -1,7 +1,8 @@
 // Every page builder (see collector/pages.ts). Add a page here and its key to collector/page-keys.ts.
 import { derivativesPage } from "./crypto/derivatives";
 import { exchangesPage } from "./crypto/exchanges";
+import { networkPage } from "./crypto/network";
 import { pricesPage } from "./crypto/prices";
 import type { PageBuilder } from "./pages";
 
-export const PAGE_BUILDERS: PageBuilder[] = [pricesPage, exchangesPage, derivativesPage];
+export const PAGE_BUILDERS: PageBuilder[] = [pricesPage, exchangesPage, derivativesPage, networkPage];
