@@ -3,8 +3,18 @@
 //   bun run collect positioning     only the named sources
 // A source that fails keeps its last good figures, with their own date.
 
+import { readFileSync } from "node:fs";
+import { runDetails, writeKvBulk, type Detail } from "./detail";
+import { attentionDetail } from "./details/attention";
+import { positioningDetail } from "./details/positioning";
+import { insidersDetail } from "./details/insiders";
+import { jetsDetail } from "./details/jets";
+import { orbitDetail } from "./details/orbit";
+import { powerDetail } from "./details/power";
+import { predictionsDetail } from "./details/predictions";
+import { shipsDetail } from "./details/ships";
 import { load, save, type Saved, type Source } from "./lib";
-import { renderHf } from "./render-hf";
+import { renderHf, TILES_FILE } from "./render-hf";
 import { attention } from "./sources/attention";
 import { insiders } from "./sources/insiders";
 import { jets } from "./sources/jets";
@@ -15,11 +25,14 @@ import { predictions } from "./sources/predictions";
 import { ships } from "./sources/ships";
 
 const SOURCES: Source[] = [ships, orbit, jets, attention, predictions, positioning, insiders, power];
+const DETAILS: Detail[] = [powerDetail, attentionDetail, positioningDetail, predictionsDetail, orbitDetail, jetsDetail, insidersDetail, shipsDetail];
 
+// "power" runs that tile; "detail:power" rebuilds that page's data now.
 const wanted = process.argv.slice(2);
 const run = wanted.length ? SOURCES.filter((s) => wanted.includes(s.name)) : SOURCES;
-if (wanted.length && run.length !== wanted.length) {
-  console.error(`unknown source(s); available: ${SOURCES.map((s) => s.name).join(", ")}`);
+const forced = DETAILS.filter((d) => wanted.includes(`detail:${d.name}`));
+if (wanted.length && run.length + forced.length !== wanted.length) {
+  console.error(`unknown name(s); available: ${SOURCES.map((s) => s.name).join(", ")}, ${DETAILS.map((d) => `detail:${d.name}`).join(", ")}`);
   process.exit(1);
 }
 
@@ -44,4 +57,9 @@ for (const src of SOURCES) {
 }
 const written = renderHf(saved);
 console.log(`hedge-fund-data/index.html: ${written.length ? written.join(", ") : "nothing"} updated`);
+
+// Detail pages: all of them (each on its own schedule) on a full run, else only the forced ones.
+failed += await runDetails(wanted.length ? forced : DETAILS, forced.length > 0);
+const bulk = writeKvBulk(readFileSync(TILES_FILE, "utf8"), DETAILS.map((d) => d.name));
+console.log(`kv upload list: ${bulk.keys.join(", ")}`);
 process.exit(failed ? 1 : 0);

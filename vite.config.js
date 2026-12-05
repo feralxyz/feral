@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { defineConfig } from "vite";
 import { handle } from "./api/handler.ts";
@@ -35,6 +35,15 @@ function feralApi() {
         res.setHeader("Content-Type", "application/json");
         res.end(JSON.stringify({ error: { code: "upstream", message: String(err) } }));
       }
+    });
+    // Detail pages' data as the collector last built it (collector/data/details), like online.
+    server.middlewares.use((req, res, next) => {
+      const m = req.url?.match(/^\/hedge-fund-data\/([a-z]+)\/data\.js(\?|$)/);
+      const file = m && join(root, "collector", "data", "details", `${m[1]}.json`);
+      if (!file || !existsSync(file)) return next();
+      res.setHeader("Content-Type", "text/javascript; charset=utf-8");
+      res.setHeader("Cache-Control", "no-cache");
+      res.end(`window.HFDATA=${readFileSync(file, "utf8")};\n`);
     });
   };
   return { name: "feral-api", configureServer: mount, configurePreviewServer: mount };

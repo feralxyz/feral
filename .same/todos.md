@@ -71,7 +71,7 @@
 - Page-folder files (logo.png per company/coin, data.js per hedge-fund-data detail page) live in public/<page>/
 - Tested in the browser: one page of every template, no failed loads or script errors
 - Build: `vite build` handles all pages (~12 s for 1,300)
-- Still from the live site: hedge-fund-data/<x>/data.js detail snapshots (dated 2026-12-05), company/profile data via the live workers.dev API, leagues sign-in (Supabase): Phase 5
+- Still from the live site: leagues sign-in (Supabase): Phase 5. (hedge-fund-data detail pages and company data now come from our own collectors and /api.)
 
 ### Own data pipeline (Option C, chosen 2026-12-05)
 
@@ -88,18 +88,34 @@ Goal: our own collectors replace the live site's daily snapshots, so nothing dep
 | Positioning | CFTC Commitments of Traders (publicreporting.cftc.gov) | no | [x] managed money net % of OI, 10 commodities, percentile vs 3 years |
 | Attention | Wikimedia pageviews | no | [x] 52 articles, latest day ÷ median of prior 60 days (normal ≥ 300/day); 400 ms pacing + one retry on 429 |
 | Predictions | Polymarket gamma API + Kalshi | no | [x] top economy event by 24h volume; Kalshi Economics/Financials fallback |
-| Jets | OpenSky Network | no (account raises limits) | [x] airborne business jets by region; icao24 list from aircraftDatabase.csv, refreshed every 30 days (`collector/data/bizjets.json`) |
+| Jets | OpenSky Network | no (account raises limits) | [x] airborne business jets by region; icao24 to type list from the OpenSky and ADS-B Exchange aircraft databases, refreshed every 30 days (`collector/data/bizjet-types.json`) |
 | Ships | IMF PortWatch Daily_Ports_Data + Daily_Chokepoints_Data | no | [x] cargo unloaded a day, 2,071 ports (Mt), 60 days; detail has loaded, port calls, tanker/container/dry bulk, chokepoint transits. ~1 week lag. (aisstream.io dropped 2026-12-05: sign-ups closed) |
-| Insiders | SEC EDGAR Form 4 + USAspending | no, but SEC wants a contact in the User-Agent | [ ] |
+| Insiders | SEC EDGAR Form 4 + USAspending | no, but SEC wants a contact in the User-Agent | [x] net open-market P/S over 45 days; day files in `collector/data/insiders-days/` |
 | Orbit | NASA FIRMS | free MAP_KEY (FIRMS_MAP_KEY) | [x] VIIRS NOAA-20 world, 24 h, bars by 13 regions (live site shows more detections: probably several sensors) |
-| Power | EIA Hourly Electric Grid Monitor + TSA checkpoint counts | EIA: free key (EIA_API_KEY) | [x] US48 demand latest hour in GW, daily totals 60 days. TSA passengers not yet |
+| Power | EIA Hourly Electric Grid Monitor + TSA checkpoint counts | EIA: free key (EIA_API_KEY) | [x] US48 demand latest hour in GW, daily totals 60 days (TSA passengers on the Power page) |
 
-Automatic refresh (2026-12-05): Windows scheduled task "Feral collector" runs `scripts/run-collector.ps1` every 30 min while signed in (hidden window via conhost --headless; skips a run if the last is still going; 25 min limit). Log: `collector/data/collect.log` (last 3,000 lines). A full run takes ~30 s; Insiders re-reads the newest (still filling) SEC day at most every 6 h.
-Turn off: `Disable-ScheduledTask -TaskName "Feral collector"`; remove: `Unregister-ScheduledTask -TaskName "Feral collector" -Confirm:$false`
+Automatic refresh, online (2026-12-05): GitHub Actions `.github/workflows/collect.yml` every 30 min (repo feralxyz/feral, private) → Cloudflare KV store TILES → served by `functions/hedge-fund-data/_middleware.ts`. Site: Cloudflare Pages project "feral" (https://feral-bjk.pages.dev), deployed by `.github/workflows/deploy.yml` on every push to main. Secrets in GitHub: CLOUDFLARE_API_TOKEN (expires 2027-12-05: make a new one then), CLOUDFLARE_ACCOUNT_ID, FIRMS_MAP_KEY, EIA_API_KEY, COLLECTOR_CONTACT.
+
+The old Windows scheduled task "Feral collector" (`scripts/run-collector.ps1`) is disabled since the cloud took over. Back on: `Enable-ScheduledTask -TaskName "Feral collector"`; remove: `Unregister-ScheduledTask -TaskName "Feral collector" -Confirm:$false`
 
 Keys live in `.env` (copied from `.env.example`, git-ignored). Bun loads it automatically.
 
-Later: the sub-pages (ships/, jets/, ...) and live-markets `cx.js` built from the same data.
+### Detail pages (2026-12-05)
+
+Each hedge-fund-data/<x>/ page's data.js (window.HFDATA) is rebuilt by `collector/details/<x>.ts`, starting from its last data (first: the copied snapshot in public/), so history carries forward. Run with the tiles; `bun collector/run.ts detail:power` rebuilds one now. Results: `collector/data/details/<x>.json`; online as KV key `detail:<x>` (only changed ones uploaded, list in `collector/data/kv-bulk.json`); locally served by the dev server.
+
+| Page | Refreshed from | Every | Not refreshed |
+|---|---|---|---|
+| Power | EIA daily (Eastern days) + hourly, TSA passenger page | 1 h | |
+| Attention | Wikimedia, 287 subjects, new days appended | 3 h | |
+| Positioning | CFTC legacy COT (non-commercial), FINRA daily short volume | 3 h | |
+| Predictions | Polymarket (11 tags), Kalshi (followed series + first 15 pages) | 25 min | |
+| Orbit | FIRMS VIIRS NOAA-20 + NOAA-21 (SNPP sends nothing now) | 1 h | night lights (monthly), kept |
+| Jets | the Jets tile's OpenSky feed; types from OpenSky + ADS-B Exchange databases | every run | |
+| Insiders | the Insiders tile's SEC day files (full trade lists, day files v2) + USAspending contracts ≥ $10m | every run | |
+| Ships | PortWatch chokepoints | 6 h | live AIS ship positions (no free feed), kept |
+
+Later: live-markets `cx.js` built from the same data.
 
 ### Phase 5: decide later
 - account/ (sign in) and anything that needs a server or logins: not cloned so far

@@ -1,5 +1,5 @@
-# Runs the Hedge Fund Data collector every 30 minutes and stores the tiles in Cloudflare KV,
-# where functions/hedge-fund-data/_middleware.ts puts them into the page. No site upload needed.
+# Runs the Hedge Fund Data collector every 30 minutes and stores the tiles and detail-page data
+# in Cloudflare KV, where functions/hedge-fund-data/_middleware.ts serves them. No site upload needed.
 # The collector's saved state (last good figures, SEC days read, business-jet list) is kept
 # between runs in the Actions cache. The first run backfills 45 days of SEC filings (~20 min).
 # Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (as deploy.yml), plus the collector's
@@ -28,6 +28,7 @@ jobs:
           sparse-checkout: |
             collector
             hedge-fund-data/index.html
+            public/hedge-fund-data
             wrangler.toml
           sparse-checkout-cone-mode: false
       - uses: oven-sh/setup-bun@v2
@@ -47,10 +48,12 @@ jobs:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
           COLLECTOR_CONTACT: ${{ secrets.COLLECTOR_CONTACT }}
 
-      - name: Store tiles in Cloudflare KV
+      # The tiles plus each detail page whose data changed (list made by collector/run.ts).
+      - name: Store results in Cloudflare KV
         run: |
           KV_ID=$(grep -A3 'binding = "TILES"' wrangler.toml | grep '^id' | cut -d'"' -f2)
-          bunx wrangler@4 kv key put tiles --path=collector/data/tiles.json --namespace-id="$KV_ID" --remote
+          bunx wrangler@4 kv bulk put collector/data/kv-bulk.json --namespace-id="$KV_ID" --remote
+          bun collector/kv-uploaded.ts
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
