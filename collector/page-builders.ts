@@ -5,9 +5,10 @@ import { exchangesPage } from "./crypto/exchanges";
 import { networkPage } from "./crypto/network";
 import { pricesPage } from "./crypto/prices";
 import { stablecoinsPage } from "./crypto/stablecoins";
+import { centralBanksPage } from "./fed/central-banks";
 import { fedRatesPage } from "./fed/fed-rates";
 import { recessionPage } from "./fed/recession-watch";
 import { fxPage } from "./fx/fx";
 import type { PageBuilder } from "./pages";
 
-export const PAGE_BUILDERS: PageBuilder[] = [pricesPage, exchangesPage, derivativesPage, networkPage, stablecoinsPage, bitcoinPage, fxPage, fedRatesPage, recessionPage];
+export const PAGE_BUILDERS: PageBuilder[] = [pricesPage, exchangesPage, derivativesPage, networkPage, stablecoinsPage, bitcoinPage, fxPage, fedRatesPage, recessionPage, centralBanksPage];

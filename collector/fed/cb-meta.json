@@ -1,0 +1,204 @@
+{
+ "groups": [
+  {
+   "region": "americas",
+   "label": "Americas",
+   "rows": [
+    {
+     "cb": "BR",
+     "name": "Brazil"
+    },
+    {
+     "cb": "CA",
+     "name": "Canada"
+    },
+    {
+     "cb": "CL",
+     "name": "Chile"
+    },
+    {
+     "cb": "CO",
+     "name": "Colombia"
+    },
+    {
+     "cb": "MX",
+     "name": "Mexico"
+    },
+    {
+     "cb": "PE",
+     "name": "Peru"
+    },
+    {
+     "cb": "US",
+     "name": "United States"
+    }
+   ]
+  },
+  {
+   "region": "europe",
+   "label": "Europe",
+   "rows": [
+    {
+     "cb": "CZ",
+     "name": "Czechia"
+    },
+    {
+     "cb": "DK",
+     "name": "Denmark"
+    },
+    {
+     "cb": "XM",
+     "name": "Euro area"
+    },
+    {
+     "cb": "HU",
+     "name": "Hungary"
+    },
+    {
+     "cb": "IS",
+     "name": "Iceland"
+    },
+    {
+     "cb": "MK",
+     "name": "North Macedonia"
+    },
+    {
+     "cb": "NO",
+     "name": "Norway"
+    },
+    {
+     "cb": "PL",
+     "name": "Poland"
+    },
+    {
+     "cb": "RO",
+     "name": "Romania"
+    },
+    {
+     "cb": "RU",
+     "name": "Russia"
+    },
+    {
+     "cb": "RS",
+     "name": "Serbia"
+    },
+    {
+     "cb": "SE",
+     "name": "Sweden"
+    },
+    {
+     "cb": "CH",
+     "name": "Switzerland"
+    },
+    {
+     "cb": "TR",
+     "name": "Turkey"
+    },
+    {
+     "cb": "GB",
+     "name": "United Kingdom"
+    }
+   ]
+  },
+  {
+   "region": "asia",
+   "label": "Asia and Pacific",
+   "rows": [
+    {
+     "cb": "AU",
+     "name": "Australia"
+    },
+    {
+     "cb": "CN",
+     "name": "China"
+    },
+    {
+     "cb": "HK",
+     "name": "Hong Kong"
+    },
+    {
+     "cb": "IN",
+     "name": "India"
+    },
+    {
+     "cb": "ID",
+     "name": "Indonesia"
+    },
+    {
+     "cb": "JP",
+     "name": "Japan"
+    },
+    {
+     "cb": "MY",
+     "name": "Malaysia"
+    },
+    {
+     "cb": "NZ",
+     "name": "New Zealand"
+    },
+    {
+     "cb": "PH",
+     "name": "Philippines"
+    },
+    {
+     "cb": "KR",
+     "name": "South Korea"
+    },
+    {
+     "cb": "TH",
+     "name": "Thailand"
+    }
+   ]
+  },
+  {
+   "region": "mea",
+   "label": "Middle East and Africa",
+   "rows": [
+    {
+     "cb": "IL",
+     "name": "Israel"
+    },
+    {
+     "cb": "KW",
+     "name": "Kuwait"
+    },
+    {
+     "cb": "MA",
+     "name": "Morocco"
+    },
+    {
+     "cb": "SA",
+     "name": "Saudi Arabia"
+    },
+    {
+     "cb": "ZA",
+     "name": "South Africa"
+    }
+   ]
+  }
+ ],
+ "meetings": {
+  "Fed": [
+   "2026-12-09",
+   "2027-01-27",
+   "2027-03-17",
+   "2027-04-28"
+  ],
+  "ECB": [
+   "2026-12-17",
+   "2027-02-04",
+   "2027-03-18",
+   "2027-04-29"
+  ],
+  "BoE": [
+   "2026-12-17",
+   "2027-02-04",
+   "2027-03-18",
+   "2027-04-29"
+  ],
+  "BoJ": [
+   "2026-12-18",
+   "2027-01-22"
+  ]
+ }
+}
