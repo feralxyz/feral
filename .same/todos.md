@@ -124,7 +124,26 @@ The 99 `crypto/<slug>/` coin pages (list and per-coin settings: `collector/crypt
 - **Daily** (`bun collector/crypto/build.ts [slug ...]`, run by deploy.yml at 05:15 UTC and on every deploy): rewrites each page's history sections and chart data in place. 75 coins from Coin Metrics Community daily closes (PriceUSD, from the page's own start; network charts AdrActCnt/TxCnt/SplyCur for 26), 24 from a CoinGecko year; Bitcoin from Coin Metrics since 2010. Exchanges (24 pages) and the comparison with the hundred largest from CoinGecko. Closes kept to 5 significant figures, as the old pages did. Rules matched to the old pages: see comments in `collector/crypto/history.ts`.
 - **Every 30 minutes** (collector run, 2 CoinGecko calls): quote, opening line, key figures, supply and today's chart point. Stored as KV `crypto:live`, applied by `functions/crypto/_middleware.ts` as pages are served (`collector/crypto/live.ts`); locally by the dev server from `collector/data/crypto-live.json`.
 
-Not yet: the Bitcoin page (own template) and the section pages (prices, exchanges, derivatives, network, stablecoins). The monthly-buying figures in "If you had put in $1,000" are approximate (evenly spaced buys).
+The monthly-buying figures in "If you had put in $1,000" are approximate (evenly spaced buys).
+
+### Page parts (overnight 2026-12-05, branch `overnight`)
+
+Each builder returns the changing parts of one page (`collector/page-builders.ts`, keys in `collector/page-keys.ts`); stored as KV `page:<key>` and written into the files at deploy. Test one: `bun collector/test-page.ts <key> [--write]` (then `git checkout -- <dir>`). Each was checked against the page as copied: figures identical unless noted.
+
+| Page | Sources | Every | Notes |
+|---|---|---|---|
+| crypto/prices, exchanges, derivatives, network | CoinGecko (free), others | 25 min–3 h | |
+| crypto/stablecoins | DefiLlama | 3 h | dollar coins only |
+| crypto/bitcoin | Coin Metrics, mempool.space, Yahoo | 25 min | portfolio within $1 of the old page |
+| fx | Yahoo (40 pairs), OECD 3-month rates | 2 h | the 29 dated daily analyses are written notes: not rebuilt |
+| fed-rates | FRED, Fed FOMC calendar, CME fed funds futures (Yahoo ZQ) | 25 min | |
+| recession-watch | FRED | 6 h | |
+| central-banks | BIS, FRED, ECB, Bank of England, Fed | 6 h | ECB/BoE/BoJ meeting dates fixed in `collector/fed/cb-meta.json`: add 2027 dates when published |
+| dashboards (8 of 9) | Yahoo, FRED | 2–12 h | watchlist-breadth not rebuilt (counts from the written close notes); dashboards/index.html tiles (sparklines, summaries) not rebuilt yet |
+| market-history (index + since-2024 episode) | Yahoo ^GSPC | 6 h | the 35 past episodes are fixed |
+| world | Yahoo (50 indices + currencies) | 2 h | bond yields, GDP, inflation, unemployment held in `collector/world/meta.json` (not refreshed yet: OECD/World Bank/IMF); Yahoo stopped updating ^MERV on 16 Oct 2026, so Argentina keeps its last figures |
+
+Not done yet: calendar (about 20 official schedules + earnings for ~3,000 companies), company pages (2,096; to be rebuilt daily at deploy like the coin pages, prices from Yahoo's chart API).
 
 ### Phase 5: decide later
 - account/ (sign in) and anything that needs a server or logins: not cloned so far
