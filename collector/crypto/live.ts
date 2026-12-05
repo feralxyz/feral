@@ -131,7 +131,9 @@ export function applyLive(html: string, slug: string, l: Live, stable: boolean):
   const c = l.m[slug];
   const data = html.match(DATA);
   if (!c || !data) return html;
-  const j = withToday(JSON.parse(data[2]), l.t, c.px);
+  const j = JSON.parse(data[2]);
+  if (j.t && j.t >= l.t) return html; // the page was built after these figures were fetched
+  withToday(j, l.t, c.px);
   let out = html.replace(DATA, (_, a, _b, z) => a + asJsonScript(j) + z);
   out = replaceOnce(out, /<p class="co-quote">[\s\S]*?<\/p>/, quoteHtml(c, l));
   out = replaceOnce(out, /<p class="lede">[\s\S]*?<\/p>/, ledeHtml(c, l, recordClose(j), stable));

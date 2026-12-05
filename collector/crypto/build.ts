@@ -124,6 +124,7 @@ async function buildPage(slug: string, s: H.Series, ctx: { live: Live; btc: H.Se
   }
   const j = {
     name: c.name,
+    t: ctx.live.t, // when its figures were fetched
     start: s.start,
     p: s.p,
     now: [today, lc.px],
