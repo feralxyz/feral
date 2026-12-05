@@ -9,8 +9,8 @@ const CM = "https://community-api.coinmetrics.io/v4";
 
 // The keyless public API allows only a few calls a minute. A free CoinGecko "Demo" key
 // (COINGECKO_API_KEY, optional) allows 30 a minute.
-const CG_KEY = process.env.COINGECKO_API_KEY;
-const CG_GAP = CG_KEY ? 2500 : 6500;
+let CG_KEY = process.env.COINGECKO_API_KEY?.trim() || "";
+let CG_GAP = CG_KEY ? 2500 : 6500;
 
 let nextCg = 0;
 /** CoinGecko call, spaced out; when told to slow down, waits as long as it says and retries. */
@@ -22,6 +22,12 @@ export async function coingecko<T>(path: string): Promise<T> {
     const headers: Record<string, string> = { accept: "application/json" };
     if (CG_KEY) headers["x-cg-demo-api-key"] = CG_KEY;
     const res = await fetch(`${CG}${path}`, { headers, signal: AbortSignal.timeout(60_000) });
+    if (CG_KEY && (res.status === 400 || res.status === 401 || res.status === 403)) {
+      console.log("  CoinGecko refused the API key; carrying on without it");
+      CG_KEY = "";
+      CG_GAP = 6500;
+      continue;
+    }
     if (res.status === 429) {
       const after = Number(res.headers.get("retry-after")) || 30;
       console.log(`  CoinGecko asks to wait ${after} s`);
