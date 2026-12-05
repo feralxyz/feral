@@ -1,0 +1,789 @@
+{
+ "pairs": [
+  {
+   "key": "dxy",
+   "name": "Dollar index",
+   "quote": "index",
+   "dec": 2,
+   "group": "dollar",
+   "ccy": null,
+   "inv": false
+  },
+  {
+   "key": "eurusd",
+   "name": "EUR/USD",
+   "quote": "USD per EUR",
+   "dec": 4,
+   "group": "major",
+   "ccy": "EUR",
+   "inv": false
+  },
+  {
+   "key": "usdjpy",
+   "name": "USD/JPY",
+   "quote": "JPY per USD",
+   "dec": 2,
+   "group": "major",
+   "ccy": "JPY",
+   "inv": true
+  },
+  {
+   "key": "gbpusd",
+   "name": "GBP/USD",
+   "quote": "USD per GBP",
+   "dec": 4,
+   "group": "major",
+   "ccy": "GBP",
+   "inv": false
+  },
+  {
+   "key": "usdchf",
+   "name": "USD/CHF",
+   "quote": "CHF per USD",
+   "dec": 4,
+   "group": "major",
+   "ccy": "CHF",
+   "inv": true
+  },
+  {
+   "key": "usdcad",
+   "name": "USD/CAD",
+   "quote": "CAD per USD",
+   "dec": 4,
+   "group": "major",
+   "ccy": "CAD",
+   "inv": true
+  },
+  {
+   "key": "audusd",
+   "name": "AUD/USD",
+   "quote": "USD per AUD",
+   "dec": 4,
+   "group": "major",
+   "ccy": "AUD",
+   "inv": false
+  },
+  {
+   "key": "nzdusd",
+   "name": "NZD/USD",
+   "quote": "USD per NZD",
+   "dec": 4,
+   "group": "major",
+   "ccy": "NZD",
+   "inv": false
+  },
+  {
+   "key": "usdsek",
+   "name": "USD/SEK",
+   "quote": "SEK per USD",
+   "dec": 4,
+   "group": "major",
+   "ccy": "SEK",
+   "inv": true
+  },
+  {
+   "key": "usdnok",
+   "name": "USD/NOK",
+   "quote": "NOK per USD",
+   "dec": 4,
+   "group": "major",
+   "ccy": "NOK",
+   "inv": true
+  },
+  {
+   "key": "usddkk",
+   "name": "USD/DKK",
+   "quote": "DKK per USD",
+   "dec": 4,
+   "group": "emea",
+   "ccy": "DKK",
+   "inv": true
+  },
+  {
+   "key": "usdpln",
+   "name": "USD/PLN",
+   "quote": "PLN per USD",
+   "dec": 4,
+   "group": "emea",
+   "ccy": "PLN",
+   "inv": true
+  },
+  {
+   "key": "usdczk",
+   "name": "USD/CZK",
+   "quote": "CZK per USD",
+   "dec": 3,
+   "group": "emea",
+   "ccy": "CZK",
+   "inv": true
+  },
+  {
+   "key": "usdhuf",
+   "name": "USD/HUF",
+   "quote": "HUF per USD",
+   "dec": 2,
+   "group": "emea",
+   "ccy": "HUF",
+   "inv": true
+  },
+  {
+   "key": "usdron",
+   "name": "USD/RON",
+   "quote": "RON per USD",
+   "dec": 4,
+   "group": "emea",
+   "ccy": "RON",
+   "inv": true
+  },
+  {
+   "key": "usdtry",
+   "name": "USD/TRY",
+   "quote": "TRY per USD",
+   "dec": 4,
+   "group": "emea",
+   "ccy": "TRY",
+   "inv": true
+  },
+  {
+   "key": "usdils",
+   "name": "USD/ILS",
+   "quote": "ILS per USD",
+   "dec": 4,
+   "group": "emea",
+   "ccy": "ILS",
+   "inv": true
+  },
+  {
+   "key": "usdzar",
+   "name": "USD/ZAR",
+   "quote": "ZAR per USD",
+   "dec": 4,
+   "group": "emea",
+   "ccy": "ZAR",
+   "inv": true
+  },
+  {
+   "key": "usdegp",
+   "name": "USD/EGP",
+   "quote": "EGP per USD",
+   "dec": 2,
+   "group": "emea",
+   "ccy": "EGP",
+   "inv": true
+  },
+  {
+   "key": "usdsar",
+   "name": "USD/SAR",
+   "quote": "SAR per USD",
+   "dec": 4,
+   "group": "emea",
+   "ccy": "SAR",
+   "inv": true
+  },
+  {
+   "key": "usdaed",
+   "name": "USD/AED",
+   "quote": "AED per USD",
+   "dec": 4,
+   "group": "emea",
+   "ccy": "AED",
+   "inv": true
+  },
+  {
+   "key": "usdqar",
+   "name": "USD/QAR",
+   "quote": "QAR per USD",
+   "dec": 4,
+   "group": "emea",
+   "ccy": "QAR",
+   "inv": true
+  },
+  {
+   "key": "usdkwd",
+   "name": "USD/KWD",
+   "quote": "KWD per USD",
+   "dec": 4,
+   "group": "emea",
+   "ccy": "KWD",
+   "inv": true
+  },
+  {
+   "key": "usdcny",
+   "name": "USD/CNY",
+   "quote": "CNY per USD",
+   "dec": 4,
+   "group": "asia",
+   "ccy": "CNY",
+   "inv": true
+  },
+  {
+   "key": "usdinr",
+   "name": "USD/INR",
+   "quote": "INR per USD",
+   "dec": 2,
+   "group": "asia",
+   "ccy": "INR",
+   "inv": true
+  },
+  {
+   "key": "usdkrw",
+   "name": "USD/KRW",
+   "quote": "KRW per USD",
+   "dec": 1,
+   "group": "asia",
+   "ccy": "KRW",
+   "inv": true
+  },
+  {
+   "key": "usdhkd",
+   "name": "USD/HKD",
+   "quote": "HKD per USD",
+   "dec": 4,
+   "group": "asia",
+   "ccy": "HKD",
+   "inv": true
+  },
+  {
+   "key": "usdsgd",
+   "name": "USD/SGD",
+   "quote": "SGD per USD",
+   "dec": 4,
+   "group": "asia",
+   "ccy": "SGD",
+   "inv": true
+  },
+  {
+   "key": "usdtwd",
+   "name": "USD/TWD",
+   "quote": "TWD per USD",
+   "dec": 2,
+   "group": "asia",
+   "ccy": "TWD",
+   "inv": true
+  },
+  {
+   "key": "usdidr",
+   "name": "USD/IDR",
+   "quote": "IDR per USD",
+   "dec": 0,
+   "group": "asia",
+   "ccy": "IDR",
+   "inv": true
+  },
+  {
+   "key": "usdmyr",
+   "name": "USD/MYR",
+   "quote": "MYR per USD",
+   "dec": 4,
+   "group": "asia",
+   "ccy": "MYR",
+   "inv": true
+  },
+  {
+   "key": "usdthb",
+   "name": "USD/THB",
+   "quote": "THB per USD",
+   "dec": 2,
+   "group": "asia",
+   "ccy": "THB",
+   "inv": true
+  },
+  {
+   "key": "usdphp",
+   "name": "USD/PHP",
+   "quote": "PHP per USD",
+   "dec": 2,
+   "group": "asia",
+   "ccy": "PHP",
+   "inv": true
+  },
+  {
+   "key": "usdvnd",
+   "name": "USD/VND",
+   "quote": "VND per USD",
+   "dec": 0,
+   "group": "asia",
+   "ccy": "VND",
+   "inv": true
+  },
+  {
+   "key": "usdmxn",
+   "name": "USD/MXN",
+   "quote": "MXN per USD",
+   "dec": 4,
+   "group": "latam",
+   "ccy": "MXN",
+   "inv": true
+  },
+  {
+   "key": "usdbrl",
+   "name": "USD/BRL",
+   "quote": "BRL per USD",
+   "dec": 4,
+   "group": "latam",
+   "ccy": "BRL",
+   "inv": true
+  },
+  {
+   "key": "usdars",
+   "name": "USD/ARS",
+   "quote": "ARS per USD",
+   "dec": 1,
+   "group": "latam",
+   "ccy": "ARS",
+   "inv": true
+  },
+  {
+   "key": "usdclp",
+   "name": "USD/CLP",
+   "quote": "CLP per USD",
+   "dec": 1,
+   "group": "latam",
+   "ccy": "CLP",
+   "inv": true
+  },
+  {
+   "key": "usdcop",
+   "name": "USD/COP",
+   "quote": "COP per USD",
+   "dec": 0,
+   "group": "latam",
+   "ccy": "COP",
+   "inv": true
+  },
+  {
+   "key": "usdpen",
+   "name": "USD/PEN",
+   "quote": "PEN per USD",
+   "dec": 4,
+   "group": "latam",
+   "ccy": "PEN",
+   "inv": true
+  }
+ ],
+ "globeOrder": [
+  "eurusd",
+  "usdjpy",
+  "gbpusd",
+  "usdchf",
+  "usdcad",
+  "audusd",
+  "nzdusd",
+  "usdcny",
+  "usdmxn",
+  "usdbrl",
+  "usdinr",
+  "usdkrw",
+  "usdzar",
+  "usdtry",
+  "usdsek",
+  "usdnok",
+  "usddkk",
+  "usdpln",
+  "usdczk",
+  "usdhuf",
+  "usdron",
+  "usdils",
+  "usdegp",
+  "usdsar",
+  "usdaed",
+  "usdqar",
+  "usdkwd",
+  "usdhkd",
+  "usdsgd",
+  "usdtwd",
+  "usdidr",
+  "usdmyr",
+  "usdthb",
+  "usdphp",
+  "usdvnd",
+  "usdars",
+  "usdclp",
+  "usdcop",
+  "usdpen",
+  "dxy"
+ ],
+ "place": {
+  "eurusd": {
+   "tag": "EUR",
+   "name": "Euro",
+   "geo": [
+    "DEU",
+    "FRA",
+    "ITA",
+    "ESP",
+    "NLD",
+    "BEL",
+    "AUT",
+    "IRL",
+    "PRT",
+    "GRC",
+    "FIN",
+    "EST",
+    "LVA",
+    "LTU",
+    "LUX",
+    "SVK",
+    "SVN",
+    "HRV",
+    "CYP",
+    "MLT",
+    "BGR"
+   ],
+   "lon": 10,
+   "lat": 49
+  },
+  "usdjpy": {
+   "tag": "JPY",
+   "name": "Japanese yen",
+   "geo": [
+    "JPN"
+   ],
+   "lon": 138,
+   "lat": 36
+  },
+  "gbpusd": {
+   "tag": "GBP",
+   "name": "Pound sterling",
+   "geo": [
+    "GBR"
+   ],
+   "lon": -2,
+   "lat": 53
+  },
+  "usdchf": {
+   "tag": "CHF",
+   "name": "Swiss franc",
+   "geo": [
+    "CHE"
+   ],
+   "lon": 8.2,
+   "lat": 46.8
+  },
+  "usdcad": {
+   "tag": "CAD",
+   "name": "Canadian dollar",
+   "geo": [
+    "CAN"
+   ],
+   "lon": -100,
+   "lat": 56
+  },
+  "audusd": {
+   "tag": "AUD",
+   "name": "Australian dollar",
+   "geo": [
+    "AUS"
+   ],
+   "lon": 134,
+   "lat": -25
+  },
+  "nzdusd": {
+   "tag": "NZD",
+   "name": "New Zealand dollar",
+   "geo": [
+    "NZL"
+   ],
+   "lon": 172,
+   "lat": -42
+  },
+  "usdcny": {
+   "tag": "CNY",
+   "name": "Chinese yuan",
+   "geo": [
+    "CHN"
+   ],
+   "lon": 104,
+   "lat": 35
+  },
+  "usdmxn": {
+   "tag": "MXN",
+   "name": "Mexican peso",
+   "geo": [
+    "MEX"
+   ],
+   "lon": -102,
+   "lat": 23
+  },
+  "usdbrl": {
+   "tag": "BRL",
+   "name": "Brazilian real",
+   "geo": [
+    "BRA"
+   ],
+   "lon": -52,
+   "lat": -10
+  },
+  "usdinr": {
+   "tag": "INR",
+   "name": "Indian rupee",
+   "geo": [
+    "IND"
+   ],
+   "lon": 79,
+   "lat": 22
+  },
+  "usdkrw": {
+   "tag": "KRW",
+   "name": "South Korean won",
+   "geo": [
+    "KOR"
+   ],
+   "lon": 127.8,
+   "lat": 36.3
+  },
+  "usdzar": {
+   "tag": "ZAR",
+   "name": "South African rand",
+   "geo": [
+    "ZAF"
+   ],
+   "lon": 24,
+   "lat": -29
+  },
+  "usdtry": {
+   "tag": "TRY",
+   "name": "Turkish lira",
+   "geo": [
+    "TUR"
+   ],
+   "lon": 35,
+   "lat": 39
+  },
+  "usdsek": {
+   "tag": "SEK",
+   "name": "Swedish krona",
+   "geo": [
+    "SWE"
+   ],
+   "lon": 16,
+   "lat": 62
+  },
+  "usdnok": {
+   "tag": "NOK",
+   "name": "Norwegian krone",
+   "geo": [
+    "NOR"
+   ],
+   "lon": 9,
+   "lat": 61
+  },
+  "usddkk": {
+   "tag": "DKK",
+   "name": "Danish krone",
+   "geo": [
+    "DNK"
+   ],
+   "lon": 9.5,
+   "lat": 56
+  },
+  "usdpln": {
+   "tag": "PLN",
+   "name": "Polish zloty",
+   "geo": [
+    "POL"
+   ],
+   "lon": 19.5,
+   "lat": 52
+  },
+  "usdczk": {
+   "tag": "CZK",
+   "name": "Czech koruna",
+   "geo": [
+    "CZE"
+   ],
+   "lon": 15.5,
+   "lat": 49.8
+  },
+  "usdhuf": {
+   "tag": "HUF",
+   "name": "Hungarian forint",
+   "geo": [
+    "HUN"
+   ],
+   "lon": 19.5,
+   "lat": 47
+  },
+  "usdron": {
+   "tag": "RON",
+   "name": "Romanian leu",
+   "geo": [
+    "ROU"
+   ],
+   "lon": 25,
+   "lat": 46
+  },
+  "usdils": {
+   "tag": "ILS",
+   "name": "Israeli shekel",
+   "geo": [
+    "ISR"
+   ],
+   "lon": 35,
+   "lat": 31.3
+  },
+  "usdegp": {
+   "tag": "EGP",
+   "name": "Egyptian pound",
+   "geo": [
+    "EGY"
+   ],
+   "lon": 30,
+   "lat": 27
+  },
+  "usdsar": {
+   "tag": "SAR",
+   "name": "Saudi riyal",
+   "geo": [
+    "SAU"
+   ],
+   "lon": 45,
+   "lat": 24
+  },
+  "usdaed": {
+   "tag": "AED",
+   "name": "UAE dirham",
+   "geo": [
+    "ARE"
+   ],
+   "lon": 54,
+   "lat": 23.8
+  },
+  "usdqar": {
+   "tag": "QAR",
+   "name": "Qatari riyal",
+   "geo": [
+    "QAT"
+   ],
+   "lon": 51.2,
+   "lat": 25.3
+  },
+  "usdkwd": {
+   "tag": "KWD",
+   "name": "Kuwaiti dinar",
+   "geo": [
+    "KWT"
+   ],
+   "lon": 47.6,
+   "lat": 29.3
+  },
+  "usdhkd": {
+   "tag": "HKD",
+   "name": "Hong Kong dollar",
+   "geo": [
+    "HKG"
+   ],
+   "lon": 114.2,
+   "lat": 22.3
+  },
+  "usdsgd": {
+   "tag": "SGD",
+   "name": "Singapore dollar",
+   "geo": [
+    "SGP"
+   ],
+   "lon": 103.8,
+   "lat": 1.35
+  },
+  "usdtwd": {
+   "tag": "TWD",
+   "name": "New Taiwan dollar",
+   "geo": [
+    "TWN"
+   ],
+   "lon": 121,
+   "lat": 23.7
+  },
+  "usdidr": {
+   "tag": "IDR",
+   "name": "Indonesian rupiah",
+   "geo": [
+    "IDN"
+   ],
+   "lon": 114,
+   "lat": -1
+  },
+  "usdmyr": {
+   "tag": "MYR",
+   "name": "Malaysian ringgit",
+   "geo": [
+    "MYS"
+   ],
+   "lon": 102,
+   "lat": 4
+  },
+  "usdthb": {
+   "tag": "THB",
+   "name": "Thai baht",
+   "geo": [
+    "THA"
+   ],
+   "lon": 101,
+   "lat": 15.5
+  },
+  "usdphp": {
+   "tag": "PHP",
+   "name": "Philippine peso",
+   "geo": [
+    "PHL"
+   ],
+   "lon": 122,
+   "lat": 13
+  },
+  "usdvnd": {
+   "tag": "VND",
+   "name": "Vietnamese dong",
+   "geo": [
+    "VNM"
+   ],
+   "lon": 106,
+   "lat": 16
+  },
+  "usdars": {
+   "tag": "ARS",
+   "name": "Argentine peso",
+   "geo": [
+    "ARG"
+   ],
+   "lon": -65,
+   "lat": -35
+  },
+  "usdclp": {
+   "tag": "CLP",
+   "name": "Chilean peso",
+   "geo": [
+    "CHL"
+   ],
+   "lon": -71,
+   "lat": -33
+  },
+  "usdcop": {
+   "tag": "COP",
+   "name": "Colombian peso",
+   "geo": [
+    "COL"
+   ],
+   "lon": -73,
+   "lat": 4
+  },
+  "usdpen": {
+   "tag": "PEN",
+   "name": "Peruvian sol",
+   "geo": [
+    "PER"
+   ],
+   "lon": -75,
+   "lat": -10
+  },
+  "dxy": {
+   "tag": "USD",
+   "name": "US dollar",
+   "geo": [
+    "USA"
+   ],
+   "lon": -98,
+   "lat": 39,
+   "ref": true
+  }
+ }
+}

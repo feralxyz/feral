@@ -5,6 +5,7 @@ import { exchangesPage } from "./crypto/exchanges";
 import { networkPage } from "./crypto/network";
 import { pricesPage } from "./crypto/prices";
 import { stablecoinsPage } from "./crypto/stablecoins";
+import { fxPage } from "./fx/fx";
 import type { PageBuilder } from "./pages";
 
-export const PAGE_BUILDERS: PageBuilder[] = [pricesPage, exchangesPage, derivativesPage, networkPage, stablecoinsPage, bitcoinPage];
+export const PAGE_BUILDERS: PageBuilder[] = [pricesPage, exchangesPage, derivativesPage, networkPage, stablecoinsPage, bitcoinPage, fxPage];

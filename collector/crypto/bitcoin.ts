@@ -14,6 +14,7 @@ import { DAY, dayName, iso, MINUS, money, monthName, pctSpan, price, signed, sta
 import { fallsRows } from "./history";
 import { asJsonScript } from "./live";
 import { coinMetrics, markets } from "./sources";
+import { yahooDaily } from "../yahoo";
 
 const BTC_START = "2010-07-18";
 const VM_START = "2014-09-17";
@@ -52,20 +53,6 @@ export interface Now {
 }
 
 const five = (v: number) => Number(v.toPrecision(5));
-
-async function yahoo(sym: string, adj: boolean, from: number): Promise<Map<string, number>> {
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?period1=${from}&period2=${Math.floor(Date.now() / 1000)}&interval=1d&events=div%2Csplit`;
-  const r = await getJson<{ chart: { result: { timestamp: number[]; indicators: { quote: { close: (number | null)[] }[]; adjclose?: { adjclose: (number | null)[] }[] } }[] } }>(url, {
-    headers: { "User-Agent": "Mozilla/5.0" },
-  });
-  const res = r.chart.result[0];
-  const v = adj ? res.indicators.adjclose![0].adjclose : res.indicators.quote[0].close;
-  const out = new Map<string, number>();
-  res.timestamp.forEach((ts, i) => {
-    if (v[i] != null) out.set(iso(ts * 1000), v[i]!);
-  });
-  return out;
-}
 
 /** Daily moves (simple) of a series. */
 const moves = (p: number[]) => p.slice(1).map((v, i) => v / p[i] - 1);
@@ -218,7 +205,7 @@ export async function bitcoinBuild() {
   }
   const from = T(VM_START) / 1000;
   const mk: Record<string, Map<string, number>> = {};
-  for (const [k, sym, adj] of YAHOO) mk[k] = await yahoo(sym, adj, from);
+  for (const [k, sym, adj] of YAHOO) mk[k] = await yahooDaily(sym, from, adj);
   // Days the S&P 500 closed, before today.
   const days = [...mk.SPX.keys()].filter((d) => d >= VM_START && d < today).sort();
   const vm: Vm = { start: VM_START, d: days.map((d) => Math.round((T(d) - T(VM_START)) / DAY)), s: Object.fromEntries(KEYS.map((k) => [k, [] as number[]])) };
