@@ -6,8 +6,7 @@
 name: Close note
 
 on:
-  schedule:
-    - cron: "30 22 * * 1-5"
+  # Started at 22:30 UTC on weekdays by the feral-scheduler Worker (workers/scheduler).
   workflow_dispatch:
     inputs:
       date:

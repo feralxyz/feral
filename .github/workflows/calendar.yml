@@ -5,8 +5,7 @@
 name: Calendar
 
 on:
-  schedule:
-    - cron: "0 10 * * *"
+  # Started daily at 10:00 UTC by the feral-scheduler Worker (workers/scheduler).
   workflow_dispatch:
 
 permissions:

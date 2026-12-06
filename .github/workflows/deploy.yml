@@ -9,8 +9,7 @@ on:
   push:
     branches: [main]
   # Daily, once Coin Metrics has published yesterday's closes: rebuilds the coin pages' history.
-  schedule:
-    - cron: "15 5 * * *"
+  # Also started daily at 05:15 UTC by the feral-scheduler Worker (workers/scheduler).
   workflow_dispatch:
 
 concurrency:
