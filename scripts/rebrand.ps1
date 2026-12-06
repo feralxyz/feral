@@ -1,11 +1,11 @@
-﻿# Usage (from the project folder):  powershell -File scripts\rebrand.ps1 -Apply   (without -Apply: dry run)
+# Usage (from the project folder):  powershell -File scripts\rebrand.ps1 -Apply   (without -Apply: dry run)
 # Run it after importing pages from the live site, so they say Feral too. Safe to run again.
 param([string]$Root = (Split-Path $PSScriptRoot -Parent), [switch]$Apply)
 # Renames "Andra Markets" to "Feral" across the project (text, code identifiers, URLs, contacts).
 $ErrorActionPreference = "Stop"
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$site = "https://feral.markets"
-$email = "hello@feral.markets"
+$site = "https://feralmarkets.com"
+$email = "hello@feralmarkets.com"
 
 $skipDirs = '\\(node_modules|dist|\.git)\\|\\collector\\data\\'
 $skipFiles = @("import-page.ps1", "import-many.ps1", "fetch-page-files.ps1", "rebrand.ps1", "todos.md", ".env", ".env.example", "bun.lock", "tsconfig.tsbuildinfo")
@@ -29,7 +29,7 @@ foreach ($f in $files) {
   $t = $t.Replace(", or follow the research on LinkedIn and TikTok", "").Replace(" LinkedIn TikTok", "")
 
   # Contacts and site address.
-  $t = $t.Replace("andramarkets@gmail.com", $email).Replace("no-reply@andramarkets.com", "no-reply@feral.markets")
+  $t = $t.Replace("andramarkets@gmail.com", $email).Replace("no-reply@andramarkets.com", "no-reply@feralmarkets.com")
   $t = [regex]::Replace($t, '(?:https?:)?//(?:www\.)?andramarkets\.com', $site)
 
   # The name itself, then code identifiers with the same casing.

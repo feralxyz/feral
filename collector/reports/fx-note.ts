@@ -10,7 +10,7 @@ import { bars } from "./render";
 
 const ROOT = join(import.meta.dir, "..", "..");
 const FX = join(ROOT, "fx");
-const SITE = "https://feral.markets";
+const SITE = "https://feralmarkets.com";
 const DAY = 864e5;
 const PEGS = new Set(["usddkk", "usdsar", "usdaed", "usdqar", "usdkwd", "usdhkd"]);
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");

@@ -10,7 +10,7 @@ import type { Pack } from "./facts";
 
 const ROOT = join(import.meta.dir, "..", "..");
 const REP = join(ROOT, "reports");
-const SITE = "https://feral.markets";
+const SITE = "https://feralmarkets.com";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 const r1 = (v: number) => v.toFixed(1);

@@ -19,8 +19,8 @@ deletion, and the anonymous role being refused the internal functions.
 
 1. Create the project at supabase.com (your account; any region near New York or Europe).
 2. **SQL Editor**: paste the whole migration file and run it.
-3. **Authentication → URL Configuration**: Site URL `https://feral.markets`; Redirect URLs
-   `https://feral.markets/account/` (add `http://localhost:5173/account/` to test locally).
+3. **Authentication → URL Configuration**: Site URL `https://feralmarkets.com`; Redirect URLs
+   `https://feralmarkets.com/account/` (add `http://localhost:5173/account/` to test locally).
    **Authentication → Sign In / Providers → Email**: enabled, "Confirm email" on, minimum password 8.
    Supabase's built-in mailer sends only a few emails an hour: for real use, set your own SMTP under
    **Authentication → Emails → SMTP settings**.

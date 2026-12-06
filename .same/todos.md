@@ -5,7 +5,7 @@
 - "Andra Markets" -> "Feral" in all pages, JS, collector (441 replacements); identifiers too: `window.FERAL_*`, `FeralConsent`, `feral-*` classes and storage keys
 - Logo files renamed `feral-mark-dark.png`, `feral-mark-light.png`, `feral-horse.png`; share image `og-image.png` redrawn with "Feral" (original kept nowhere in the project)
 - LinkedIn / TikTok links removed (old accounts)
-- PLACEHOLDERS to change once real: site address `https://feral.markets` (canonical + og URLs; domain had no DNS on 2026-12-05, not registered by us) and email `hello@feral.markets` (does not receive mail yet)
+- PLACEHOLDERS to change once real: site address `https://feralmarkets.com` (canonical + og URLs; chosen 2026-12-06 over feral.markets, not bought yet) and email `hello@feralmarkets.com` (does not receive mail yet)
 - Project folder renamed `andra-markets-clone` -> `feral` (2026-12-05); `.claude/launch.json` in the parent folder points at it
 - Not renamed on purpose: `scripts/import-page.ps1` (still downloads from andramarkets.com), `cx.js` news API on the live site's workers.dev
 - Lines below that mention Andra / andramarkets.com describe where pages were copied from
