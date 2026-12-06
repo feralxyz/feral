@@ -106,7 +106,7 @@ const a = h.indexOf("<main"), b = h.indexOf("</main>") + 7;
 h = h.slice(0, a) + main + h.slice(b);
 const desc = "Banks, boutiques, asset managers, hedge funds and trading firms hiring students: what each one does, the divisions it hires for, and where its internship and graduate programmes stand.";
 h = h.replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(desc)}"`).replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(desc)}"`)
-  .replace(/<script src="\/assets\/js\/firms\.js"[^>]*><\/script>/, '<script src="/assets/js/firm-list.js" defer></script>');
+  .replace(/<script src="\/assets\/js\/firms\.js"[^>]*><\/script>/, '<script src="/assets/js/firm-list.js" defer></script><script src="/assets/js/guide.js" defer></script>');
 if (!h.includes("/assets/css/firm-list.css")) h = h.replace('<link rel="stylesheet" href="/assets/css/redesign.css">', '<link rel="stylesheet" href="/assets/css/redesign.css"><link rel="stylesheet" href="/assets/css/guide.css"><link rel="stylesheet" href="/assets/css/tech.css"><link rel="stylesheet" href="/assets/css/firm-list.css">');
 if (!h.includes("firm-list.js") || !h.includes("firm-list.css")) throw new Error("wiring failed");
 writeFileSync(f, h);

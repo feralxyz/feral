@@ -1,0 +1,21 @@
+/* Methodology (/methodology/) and Data sources (/sources/). Built on guide.css and tech.css. */
+.ms-flow{display:grid;gap:10px;margin:0 0 clamp(20px,2.6vw,30px);padding:0;list-style:none;counter-reset:f}
+.ms-flow li{position:relative;padding:16px 18px 16px 58px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);color:var(--ink-2);line-height:1.6;counter-increment:f}
+.ms-flow li:before{content:counter(f);position:absolute;left:18px;top:15px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;color:#000;background:rgb(var(--gd-tint))}
+.ms-flow b,.ms-list b,.ms-two b{color:#fff}
+.ms-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.ms-two p{margin:0;color:var(--ink-2);line-height:1.6}
+.ms-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ms-list li{position:relative;padding-left:22px;color:var(--ink-2);line-height:1.6}
+.ms-list li:before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:rgba(var(--gd-tint),.8)}
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.src{display:flex;flex-direction:column;padding:20px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);transition:border-color .4s}
+.src:hover{border-color:rgba(var(--gd-tint),.35)}
+.src h3{margin:0 0 8px;font-size:1.0625rem}
+.src h3 a{text-decoration:none}
+.src>p{margin:0 0 14px;font-size:.9375rem;line-height:1.55;color:var(--ink-2)}
+.src dl{display:grid;gap:8px;margin:auto 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.src dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px}
+.src dt{font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+.src dd{margin:0;font-size:.875rem;color:var(--ink)}
+@media (max-width:900px){.ms-two{grid-template-columns:minmax(0,1fr)}}
