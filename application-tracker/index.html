@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Application tracker: Feral</title>
-<meta name="description" content="Track your applications to banks, boutiques, asset managers, hedge funds and trading firms: deadlines from the Recruiting calendar, status, contacts and notes, kept only in your browser.">
+<meta name="description" content="A private board for internship and graduate applications in finance: deadlines from the Recruiting calendar, status, contacts and notes, stored only in your browser.">
 <meta name="theme-color" content="#000000">
 <script>(function(){var t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#000000'})();try{if(localStorage.getItem('feral-session'))document.documentElement.classList.add('signed')}catch(e){}try{var c=JSON.parse(localStorage.getItem('feral-consent'));if(c&&c.tv&&Date.now()-c.at<31536e6)document.documentElement.classList.add('ck-tv')}catch(e){}</script>
 <script>(function(){try{var a=+sessionStorage.getItem('feral-arrive');sessionStorage.removeItem('feral-arrive');if(a&&Date.now()-a<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('arrive')}catch(e){}})();addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.types.add('enter');var n=null;try{n=JSON.parse(sessionStorage.getItem('feral-move'));sessionStorage.removeItem('feral-move')}catch(x){}if(!n||!(Date.now()-n.at<8000))return;if(n.back)v.types.add('back');var h=n.menu&&document.querySelector('main .page__title');if(h&&h.offsetHeight&&h.offsetHeight<parseFloat(getComputedStyle(h).fontSize)*1.5)v.types.add('menu')});</script>
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Feral">
 <meta property="og:title" content="Application tracker: Feral">
-<meta property="og:description" content="Track your applications to banks, boutiques, asset managers, hedge funds and trading firms: deadlines from the Recruiting calendar, status, contacts and notes, kept only in your browser.">
+<meta property="og:description" content="A private board for internship and graduate applications in finance: deadlines from the Recruiting calendar, status, contacts and notes, stored only in your browser.">
 <meta property="og:image" content="https://feralmarkets.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -64,7 +64,7 @@
   <div class="wrap">
     <header class="page__head">
       <h1 class="page__title">Application tracker</h1>
-      <p class="lede">Your applications in one place: what to apply for, what you have sent, interviews and offers, with deadlines, the next step, contacts and notes.</p>
+      <p class="lede">One board for the whole search: programmes you plan to apply for, applications sent, interviews and offers, each with its deadline, next step, contacts and notes.</p>
       <p class="note__meta"><span>Saved only in this browser, never sent</span><span>Programmes and dates from the <a href="../recruiting-calendar/">Recruiting calendar</a>, checked 30 Oct 2026</span></p>
     </header>
     <div class="at-nojs">
@@ -74,7 +74,7 @@
       <div class="at-bar">
         <button type="button" class="btn at-add" aria-haspopup="dialog" aria-controls="at-adddlg"><span class="at-plus" aria-hidden="true"></span>Add from the Recruiting calendar</button>
       </div>
-      <div class="at-warn" hidden><svg class="icon" aria-hidden="true"><use href="#i-warning-circle"/></svg><div><p class="at-warn__t">This browser is not keeping your entries.</p><p>Its storage is blocked or full (a private window, or site data turned off), so what you add here lasts only until you close or reload the page. Export a copy before you leave.</p></div></div>
+      <div class="at-warn" hidden><svg class="icon" aria-hidden="true"><use href="#i-warning-circle"/></svg><div><p class="at-warn__t">This browser is not keeping your entries.</p><p>Storage is blocked or full here (a private window, or site data switched off), so anything you add disappears when the page closes or reloads. Export a copy before leaving.</p></div></div>
       <p class="visually-hidden" id="at-live" role="status" aria-live="polite"></p>
       <div class="at-board"><section class="at-col" data-status="toapply" aria-labelledby="at-h-toapply"><h2 class="at-col__h" id="at-h-toapply">To apply<span class="visually-hidden">,</span> <span class="at-n">0</span></h2><p class="at-none">Nothing here yet. Add a programme from the Recruiting calendar, or one of your own.</p><ol class="at-list"></ol></section><section class="at-col" data-status="applied" aria-labelledby="at-h-applied"><h2 class="at-col__h" id="at-h-applied">Applied<span class="visually-hidden">,</span> <span class="at-n">0</span></h2><p class="at-none">No applications sent yet.</p><ol class="at-list"></ol></section><section class="at-col" data-status="interview" aria-labelledby="at-h-interview"><h2 class="at-col__h" id="at-h-interview">Interview<span class="visually-hidden">,</span> <span class="at-n">0</span></h2><p class="at-none">No interviews yet.</p><ol class="at-list"></ol></section><section class="at-col" data-status="offer" aria-labelledby="at-h-offer"><h2 class="at-col__h" id="at-h-offer">Offer<span class="visually-hidden">,</span> <span class="at-n">0</span></h2><p class="at-none">No offers yet.</p><ol class="at-list"></ol></section></div>
       <div class="at-foot">
@@ -89,8 +89,8 @@
       </div>
     </div>
     <div class="page__body">
-      <section aria-labelledby="at-how"><h2 id="at-how">How it works</h2><p>Add a programme from the Recruiting calendar and it comes with the closing date the firm has posted; where there is none yet, the card shows the calendar's expected window, rolling review or "Not announced". You can change any date, and a date you set is marked as yours. Add anything else as your own, with a firm and a role.</p><p>Move each application through To apply, Applied, Interview and Offer with its Status menu. In each column the nearest date comes first, and a deadline within two weeks counts down, as on the calendar. Details hold the date you applied, the next step and its date, your contacts and your notes.</p></section>
-      <section aria-labelledby="at-priv"><h2 id="at-priv">Kept in this browser</h2><p>What you enter is saved in this browser's storage on this device, and only there. It is never sent to Feral or anyone else: there is no account and no server behind the tracker, and the page loads nothing from other sites. Clearing this site's data in your browser deletes it, and so does closing a private window. To keep a copy, or to move to another device, export it as a file and import it there.</p><p>For information only: always confirm dates on the firm's site.</p></section>
+      <section aria-labelledby="at-how"><h2 id="at-how">How it works</h2><p>Pick a programme from the Recruiting calendar and it arrives with the closing date the firm has posted. If no date is out yet, the card shows the window the calendar expects, rolling review, or Not announced. Every date can be edited, and dates you change are marked as yours. For anything not on the calendar, add your own entry with a firm and a role.</p><p>Use the Status menu to move a card from To apply to Applied, Interview and Offer. Each column puts the closest date at the top, and deadlines less than two weeks away count down, as they do on the calendar. Open Details to record when you applied, the next step and its date, the people you are in touch with, and your notes.</p></section>
+      <section aria-labelledby="at-priv"><h2 id="at-priv">Kept in this browser</h2><p>Entries live in this browser's storage on this device and nowhere else. Nothing goes to Feral or anyone: the tracker has no account and no server, and the page loads nothing from other sites. Clearing this site's data, or closing a private window, erases them. To keep a copy or switch devices, export a file here and import it on the other device.</p><p>For information only: always confirm dates on the firm's site.</p></section>
     </div>
   </div>
 </main>

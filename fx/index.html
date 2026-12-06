@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FX: Feral</title>
-<meta name="description" content="The dollar, the G10 majors and thirty more currencies: a daily analysis after the US close, with every figure checked, and the latest moves.">
+<meta name="description" content="The dollar against the G10 and nearly thirty other currencies, with a written analysis after each US close and the latest moves.">
 <meta name="theme-color" content="#000000">
 <script>(function(){var t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#000000'})();try{if(localStorage.getItem('feral-session'))document.documentElement.classList.add('signed')}catch(e){}try{var c=JSON.parse(localStorage.getItem('feral-consent'));if(c&&c.tv&&Date.now()-c.at<31536e6)document.documentElement.classList.add('ck-tv')}catch(e){}</script>
 <script>(function(){try{var a=+sessionStorage.getItem('feral-arrive');sessionStorage.removeItem('feral-arrive');if(a&&Date.now()-a<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('arrive')}catch(e){}})();addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.types.add('enter');var n=null;try{n=JSON.parse(sessionStorage.getItem('feral-move'));sessionStorage.removeItem('feral-move')}catch(x){}if(!n||!(Date.now()-n.at<8000))return;if(n.back)v.types.add('back');var h=n.menu&&document.querySelector('main .page__title');if(h&&h.offsetHeight&&h.offsetHeight<parseFloat(getComputedStyle(h).fontSize)*1.5)v.types.add('menu')});</script>
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Feral">
 <meta property="og:title" content="FX: Feral">
-<meta property="og:description" content="The dollar, the G10 majors and thirty more currencies: a daily analysis after the US close, with every figure checked, and the latest moves.">
+<meta property="og:description" content="The dollar against the G10 and nearly thirty other currencies, with a written analysis after each US close and the latest moves.">
 <meta property="og:image" content="https://feralmarkets.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -64,7 +64,7 @@
   <div class="wrap">
     <header class="page__head">
       <h1 class="page__title">FX</h1>
-      <p class="lede">The dollar, the G10 majors and thirty more currencies: a daily analysis after the US close, with every figure checked, and the latest moves.</p>
+      <p class="lede">The dollar against the G10 and nearly thirty other currencies: a written analysis after each US close, plus the latest moves.</p>
       <div class="wm-globe" hidden>
         <canvas class="wm-globe__gl" aria-hidden="true"></canvas>
         <canvas class="wm-globe__top" role="img" aria-label="The Earth, turning, with each country coloured for its currency's last session against the dollar. Every figure is in the table below."></canvas>
@@ -101,7 +101,7 @@
       </div>
       <div class="fx-chart" data-chart="scatter">
         <h3 class="fx-chart__title">Moves and rate differentials</h3>
-        <p class="fx-chart__lede">Each currency's move against the dollar (up is a stronger currency) against its 3-month interbank rate less the US's. A currency that pays more than the dollar sits to the right.</p>
+        <p class="fx-chart__lede">How each currency has moved against the dollar (higher means stronger), plotted against its 3-month interbank rate minus the US rate. Currencies that yield more than the dollar sit further right.</p>
         <div class="dd__ctl"><div class="dd__cgroup"><span class="cl__glabel" id="fx-fx-per-l">Move over</span><div class="filters fx-per" role="group" aria-labelledby="fx-fx-per-l"><button type="button" class="chip" data-v="d1" aria-pressed="false">Day</button><button type="button" class="chip" data-v="w1" aria-pressed="false">Week</button><button type="button" class="chip" data-v="m1" aria-pressed="true">Month</button><button type="button" class="chip" data-v="ytd" aria-pressed="false">Year to date</button></div></div></div>
         <figure class="dd__chart"><div class="dd__plot" role="img" tabindex="0" aria-label="Scatter of each currency's move against its rate differential with the US"></div>
           <figcaption><p class="key dd__key"></p><p class="dd__read" aria-live="polite"></p></figcaption></figure>

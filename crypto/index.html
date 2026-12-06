@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crypto: Feral</title>
-<meta name="description" content="Where the coins trade, what they are worth and how their networks run.">
+<meta name="description" content="Crypto prices, the exchanges they trade on, derivatives, Bitcoin's network, and stablecoins and DeFi.">
 <meta name="theme-color" content="#000000">
 <script>(function(){var t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#000000'})();try{if(localStorage.getItem('feral-session'))document.documentElement.classList.add('signed')}catch(e){}try{var c=JSON.parse(localStorage.getItem('feral-consent'));if(c&&c.tv&&Date.now()-c.at<31536e6)document.documentElement.classList.add('ck-tv')}catch(e){}</script>
 <script>(function(){try{var a=+sessionStorage.getItem('feral-arrive');sessionStorage.removeItem('feral-arrive');if(a&&Date.now()-a<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('arrive')}catch(e){}})();addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.types.add('enter');var n=null;try{n=JSON.parse(sessionStorage.getItem('feral-move'));sessionStorage.removeItem('feral-move')}catch(x){}if(!n||!(Date.now()-n.at<8000))return;if(n.back)v.types.add('back');var h=n.menu&&document.querySelector('main .page__title');if(h&&h.offsetHeight&&h.offsetHeight<parseFloat(getComputedStyle(h).fontSize)*1.5)v.types.add('menu')});</script>
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Feral">
 <meta property="og:title" content="Crypto: Feral">
-<meta property="og:description" content="Where the coins trade, what they are worth and how their networks run.">
+<meta property="og:description" content="Crypto prices, the exchanges they trade on, derivatives, Bitcoin's network, and stablecoins and DeFi.">
 <meta property="og:image" content="https://feralmarkets.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -64,7 +64,7 @@
   <div class="wrap">
     <section class="ch">
       <h1 class="page__title">Crypto</h1>
-      <p class="visually-hidden">Where the coins trade, what they are worth and how their networks run.</p>
+      <p class="visually-hidden">Crypto prices, the exchanges they trade on, and the health of the networks underneath.</p>
       <div class="cg ch__globe" hidden>
         <canvas class="cg__gl" aria-hidden="true"></canvas>
         <canvas class="cg__ov" aria-hidden="true"></canvas>
@@ -79,7 +79,7 @@
 <div class="hub hub--crypto" style="--tint:247,184,96">
   <section class="hub-intro" aria-labelledby="c-intro-h">
     <p class="hub-kick"><i aria-hidden="true"></i>Crypto · prices live, figures after every close</p>
-    <h2 class="hub-intro__t" id="c-intro-h">The crypto market, on the record.</h2>
+    <h2 class="hub-intro__t" id="c-intro-h">The crypto market at a glance.</h2>
     <ul class="hub-stats"><li data-stat="btc" hidden><b>–</b><span>Bitcoin</span></li><li data-stat="coins" hidden><b>–</b><span>coins tracked</span></li><li data-stat="stables" hidden><b>–</b><span>in stablecoins</span></li><li data-stat="dvol" hidden><b>–</b><span>Bitcoin implied vol (DVOL)</span></li><li data-stat="hash" hidden><b>–</b><span>hashrate</span></li></ul>
   </section>
   <nav class="hub-index" aria-label="Crypto"><ol><li><a href="#c-prices">01<span>Prices</span></a></li><li><a href="#c-bitcoin">02<span>Bitcoin</span></a></li><li><a href="#c-exchanges">03<span>Where it trades</span></a></li><li><a href="#c-derivatives">04<span>Derivatives</span></a></li><li><a href="#c-network">05<span>Network</span></a></li><li><a href="#c-stablecoins">06<span>Stablecoins &amp; DeFi</span></a></li></ol></nav>
@@ -88,78 +88,78 @@
       <div class="hub-ch__text">
         <span class="hub-n" aria-hidden="true">01</span>
         <h2 id="c-prices-h"><a href="../crypto/prices/">Prices</a></h2>
-        <p class="hub-ch__lede">The hundred largest coins: what they are worth and how they moved.</p>
+        <p class="hub-ch__lede">The top hundred coins by value, and how each has moved.</p>
         <ul class="hub-links"><li><a href="../crypto/prices/#mk-market-h">The market</a></li><li><a href="../crypto/prices/#mk-moves-h">Moves</a></li><li><a href="../crypto/prices/#mk-all-h">Every coin</a></li></ul>
         <a class="hub-go" href="../crypto/prices/">Open Prices</a>
       </div>
       <a class="hc" href="../crypto/prices/" aria-label="Prices: The largest coins">
         <span class="hc-head"><b>The largest coins</b><span>Prices</span></span>
-        <div class="hc-body" data-src="../crypto/prices/" data-live="table" data-sel=".cs-tab" data-n="6" data-count="coins" data-now><p class="hc-quote">The hundred largest coins: what they are worth and how they moved.</p></div>
+        <div class="hc-body" data-src="../crypto/prices/" data-live="table" data-sel=".cs-tab" data-n="6" data-count="coins" data-now><p class="hc-quote">The top hundred coins by value, and how each has moved.</p></div>
       </a>
     </section>
     <section class="hub-ch" id="c-bitcoin" aria-labelledby="c-bitcoin-h">
       <div class="hub-ch__text">
         <span class="hub-n" aria-hidden="true">02</span>
         <h2 id="c-bitcoin-h"><a href="../crypto/bitcoin/">Bitcoin</a></h2>
-        <p class="hub-ch__lede">The price since 2010, its halvings and great falls, and how it has done beside shares, gold, the dollar and bonds.</p>
+        <p class="hub-ch__lede">Bitcoin's price from 2010, through each halving and crash, compared with stocks, gold, the dollar and bonds.</p>
         <ul class="hub-links"><li><a href="../crypto/bitcoin/#btc-price-h">Price</a></li><li><a href="../crypto/bitcoin/#btc-dd-h">Below the record</a></li><li><a href="../crypto/bitcoin/#btc-cy-h">The four cycles</a></li><li><a href="../crypto/bitcoin/#btc-falls-h">Every great fall</a></li><li><a href="../crypto/bitcoin/#vm-ret-h">Returns</a></li></ul>
         <a class="hub-go" href="../crypto/bitcoin/">Open Bitcoin</a>
       </div>
       <a class="hc" href="../crypto/bitcoin/" aria-label="Bitcoin: Bitcoin now">
         <span class="hc-head"><b>Bitcoin now</b><span>Bitcoin</span></span>
-        <div class="hc-body" data-src="../crypto/bitcoin/" data-live="kpi" data-n="6" data-stat-kpi="Price:btc" data-now><p class="hc-quote">The price since 2010, its halvings and great falls, and how it has done beside shares, gold, the dollar and bonds.</p></div>
+        <div class="hc-body" data-src="../crypto/bitcoin/" data-live="kpi" data-n="6" data-stat-kpi="Price:btc" data-now><p class="hc-quote">Bitcoin's price from 2010, through each halving and crash, compared with stocks, gold, the dollar and bonds.</p></div>
       </a>
     </section>
     <section class="hub-ch" id="c-exchanges" aria-labelledby="c-exchanges-h">
       <div class="hub-ch__text">
         <span class="hub-n" aria-hidden="true">03</span>
         <h2 id="c-exchanges-h"><a href="../crypto/exchanges/">Where it trades</a></h2>
-        <p class="hub-ch__lede">Where the coins trade, and what they are worth.</p>
+        <p class="hub-ch__lede">The exchanges, their volumes and the coins they list.</p>
         <ul class="hub-links"></ul>
         <a class="hub-go" href="../crypto/exchanges/">Open Where it trades</a>
       </div>
       <a class="hc" href="../crypto/exchanges/" aria-label="Where it trades: Where exchanges are based">
         <span class="hc-head"><b>Where exchanges are based</b><span>Where it trades</span></span>
-        <div class="hc-body" data-src="../crypto/exchanges/" data-live="table" data-sel=".cg-tab" data-n="6"><p class="hc-quote">Where the coins trade, and what they are worth.</p></div>
+        <div class="hc-body" data-src="../crypto/exchanges/" data-live="table" data-sel=".cg-tab" data-n="6"><p class="hc-quote">The exchanges, their volumes and the coins they list.</p></div>
       </a>
     </section>
     <section class="hub-ch" id="c-derivatives" aria-labelledby="c-derivatives-h">
       <div class="hub-ch__text">
         <span class="hub-n" aria-hidden="true">04</span>
         <h2 id="c-derivatives-h"><a href="../crypto/derivatives/">Derivatives</a></h2>
-        <p class="hub-ch__lede">How much the market expects Bitcoin to move, what it costs to bet with borrowed money and where the options sit.</p>
+        <p class="hub-ch__lede">Options and futures: the swings traders expect in Bitcoin, the cost of leverage and where open positions cluster.</p>
         <ul class="hub-links"><li><a href="../crypto/derivatives/#dv-pulse-h">Expected and actual swings</a></li><li><a href="../crypto/derivatives/#dv-fund-h">Funding</a></li><li><a href="../crypto/derivatives/#dv-curve-h">The futures curve</a></li><li><a href="../crypto/derivatives/#dv-smile-h">The smile</a></li><li><a href="../crypto/derivatives/#dv-exp-h">Every expiry</a></li></ul>
         <a class="hub-go" href="../crypto/derivatives/">Open Derivatives</a>
       </div>
       <a class="hc" href="../crypto/derivatives/" aria-label="Derivatives: Bitcoin derivatives">
         <span class="hc-head"><b>Bitcoin derivatives</b><span>Derivatives</span></span>
-        <div class="hc-body" data-src="../crypto/derivatives/" data-live="kpi" data-n="6" data-stat-kpi="DVOL:dvol" data-now><p class="hc-quote">How much the market expects Bitcoin to move, what it costs to bet with borrowed money and where the options sit.</p></div>
+        <div class="hc-body" data-src="../crypto/derivatives/" data-live="kpi" data-n="6" data-stat-kpi="DVOL:dvol" data-now><p class="hc-quote">Options and futures: the swings traders expect in Bitcoin, the cost of leverage and where open positions cluster.</p></div>
       </a>
     </section>
     <section class="hub-ch" id="c-network" aria-labelledby="c-network-h">
       <div class="hub-ch__text">
         <span class="hub-n" aria-hidden="true">05</span>
         <h2 id="c-network-h"><a href="../crypto/network/">Network</a></h2>
-        <p class="hub-ch__lede">Where Bitcoin's network lives, how much power guards it and what it costs to use.</p>
+        <p class="hub-ch__lede">Bitcoin's network: where its nodes run, the computing power securing it and the fees to use it.</p>
         <ul class="hub-links"><li><a href="../crypto/network/#nw-hash-h">Hashrate</a></li><li><a href="../crypto/network/#nw-diff-h">Difficulty</a></li><li><a href="../crypto/network/#nw-pool-h">Who mines</a></li><li><a href="../crypto/network/#nw-fee-h">Fees and the queue</a></li><li><a href="../crypto/network/#nw-ln-h">Lightning by country</a></li></ul>
         <a class="hub-go" href="../crypto/network/">Open Network</a>
       </div>
       <a class="hc" href="../crypto/network/" aria-label="Network: The network now">
         <span class="hc-head"><b>The network now</b><span>Network</span></span>
-        <div class="hc-body" data-src="../crypto/network/" data-live="kpi" data-n="6" data-stat-kpi="Hashrate:hash" data-now><p class="hc-quote">Where Bitcoin's network lives, how much power guards it and what it costs to use.</p></div>
+        <div class="hc-body" data-src="../crypto/network/" data-live="kpi" data-n="6" data-stat-kpi="Hashrate:hash" data-now><p class="hc-quote">Bitcoin's network: where its nodes run, the computing power securing it and the fees to use it.</p></div>
       </a>
     </section>
     <section class="hub-ch" id="c-stablecoins" aria-labelledby="c-stablecoins-h">
       <div class="hub-ch__text">
         <span class="hub-n" aria-hidden="true">06</span>
         <h2 id="c-stablecoins-h"><a href="../crypto/stablecoins/">Stablecoins &amp; DeFi</a></h2>
-        <p class="hub-ch__lede">The dollars that live on blockchains, who issues them, and the money put to work there.</p>
+        <p class="hub-ch__lede">Stablecoins and DeFi: on-chain dollars, their issuers, and the money deployed in lending and trading protocols.</p>
         <ul class="hub-links"><li><a href="../crypto/stablecoins/#sd-tot-h">How many there are</a></li><li><a href="../crypto/stablecoins/#sd-who-h">Who issues them</a></li><li><a href="../crypto/stablecoins/#sd-back-h">What backs them</a></li><li><a href="../crypto/stablecoins/#sd-where-h">Where they live</a></li><li><a href="../crypto/stablecoins/#sd-tvl-h">Money at work in DeFi</a></li></ul>
         <a class="hub-go" href="../crypto/stablecoins/">Open Stablecoins &amp; DeFi</a>
       </div>
       <a class="hc" href="../crypto/stablecoins/" aria-label="Stablecoins &amp; DeFi: Stablecoins and DeFi">
         <span class="hc-head"><b>Stablecoins and DeFi</b><span>Stablecoins &amp; DeFi</span></span>
-        <div class="hc-body" data-src="../crypto/stablecoins/" data-live="kpi" data-n="6" data-stat-kpi="Stablecoins:stables" data-now><p class="hc-quote">The dollars that live on blockchains, who issues them, and the money put to work there.</p></div>
+        <div class="hc-body" data-src="../crypto/stablecoins/" data-live="kpi" data-n="6" data-stat-kpi="Stablecoins:stables" data-now><p class="hc-quote">Stablecoins and DeFi: on-chain dollars, their issuers, and the money deployed in lending and trading protocols.</p></div>
       </a>
     </section>
   </div>

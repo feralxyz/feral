@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feral: markets research platform</title>
-<meta name="description" content="Feral is a markets research platform: dashboards, quant tools, an economic calendar, a daily close note, research and a guide to breaking into Wall Street.">
+<meta name="description" content="Feral explains the markets each weekday after the New York close, with live dashboards, an economic calendar, quant tools, trading games, research and a guide to starting a career in finance.">
 <meta name="theme-color" content="#000000">
 <script>(function(){var t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#000000'})();try{if(localStorage.getItem('feral-session'))document.documentElement.classList.add('signed')}catch(e){}try{var c=JSON.parse(localStorage.getItem('feral-consent'));if(c&&c.tv&&Date.now()-c.at<31536e6)document.documentElement.classList.add('ck-tv')}catch(e){}</script>
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Feral">
 <meta property="og:title" content="Feral: markets research platform">
-<meta property="og:description" content="Feral is a markets research platform: dashboards, quant tools, an economic calendar, a daily close note, research and a guide to breaking into Wall Street.">
+<meta property="og:description" content="Feral explains the markets each weekday after the New York close, with live dashboards, an economic calendar, quant tools, trading games, research and a guide to starting a career in finance.">
 <meta property="og:image" content="/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -54,7 +54,7 @@
   <div class="tape" aria-label="Moves at the last close"><div class="tape__t" id="tape"></div></div>
 </section>
 
-<section class="sec statement" id="record" data-shape="0"><p class="state"><span class="w">What</span> <span class="w">moved,</span> <span class="w">and</span> <span class="w">why.</span> <span class="w">Every</span> <span class="w">trading</span> <span class="w">day,</span> <span class="w">after</span> <span class="w">the</span> <span class="w">New</span> <span class="w">York</span> <span class="w">close.</span></p></section>
+<section class="sec statement" id="record" data-shape="0"><p class="state"><span class="w">The</span> <span class="w">day's</span> <span class="w">markets</span> <span class="w">in</span> <span class="w">plain</span> <span class="w">words,</span> <span class="w">each</span> <span class="w">weekday</span> <span class="w">once</span> <span class="w">New</span> <span class="w">York</span> <span class="w">has</span> <span class="w">shut.</span></p></section>
 
 <div class="band" aria-hidden="true"><div class="band__t" data-band="1"><span><em>Markets</em> untamed — Markets <em>untamed</em> — </span><span><em>Markets</em> untamed — Markets <em>untamed</em> — </span></div></div>
 
@@ -64,7 +64,7 @@
   <article class="card note mt" data-r style="--i:2">
     <div class="note__top lbl"><span><i class="pulse red" id="noteDot"></i><span data-scr id="noteDate">Close note</span></span><span class="num">16:00 ET</span></div>
     <h3><a href="reports/" id="noteLink" data-cur="Read">The latest close note</a></h3>
-    <p id="noteLede">What moved, and why, after every New York close.</p>
+    <p id="noteLede">Each weekday after the New York close: the moves, and the reasons behind them.</p>
     <div class="meter">
       <div><span class="lbl">Risk score</span><b class="num" id="risk">–</b><div class="gauge"><i id="gaugeI"></i></div><span class="lbl" id="riskL" style="display:block;margin-top:10px"></span></div>
       <div><span class="lbl">Breadth</span><b class="num" id="breadth">–</b></div>
@@ -81,21 +81,21 @@
 
 <section class="sec sec--l sec--wide" id="data" data-shape="3"><div class="sec__in">
   <div class="idx lbl" data-r data-scr>02 — Hedge Fund Data</div>
-  <h2 data-split>Watch the world, not the screen.</h2>
-  <p class="sub" data-r style="--i:2">Ships, satellites, private jets, power grids and insiders: eight live signals, refreshed every 30 minutes.</p>
+  <h2 data-split>Signals from the real economy.</h2>
+  <p class="sub" data-r style="--i:2">Eight feeds from beyond the price screen, from tanker routes and corporate jets to grid load and insider filings, refreshed every half hour.</p>
   <div class="tiles mt" id="tiles"></div>
 </div></section>
 
 <section class="sec sec--l" id="calendar" data-shape="2"><div class="sec__in">
   <div class="idx lbl" data-r data-scr>03 — Calendar</div>
-  <h2 data-split>The events that move markets.</h2>
+  <h2 data-split>What's on the schedule.</h2>
   <div class="tl" id="tl"></div>
   <a class="go" href="calendar/" data-r style="--i:8">Full calendar<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
 </div></section>
 
 <section class="sec sec--l" id="crypto" data-shape="5"><div class="sec__in">
   <div class="idx lbl" data-r data-scr>04 — Crypto</div>
-  <h2 data-split>Every coin, around the Earth.</h2>
+  <h2 data-split>Crypto, mapped.</h2>
   <a class="card coin mt" href="crypto/bitcoin/" data-r data-cur="Open" style="--i:2">
     <div><span class="lbl">Bitcoin · BTC</span><div class="big num" id="btcPx">–</div></div>
     <div style="align-self:end;text-align:right"><span class="lbl">24 hours</span><div style="margin-top:8px"><span class="chg num" id="btcChg"></span></div></div>
@@ -108,12 +108,12 @@
 
 <section class="sec sec--l" id="play" data-shape="4"><div class="sec__in">
   <div class="idx lbl" data-r data-scr>05 — Leagues</div>
-  <h2 data-split>One session. Eight minutes. Every day.</h2>
+  <h2 data-split>A trading game, once a day.</h2>
   <div class="card play mt" data-r style="--i:2">
     <div class="play__top">
       <span class="lbl">A full market day, scored against the S&amp;P 500</span>
-      <h3>Trade it before your coffee cools.</h3>
-      <p>One session each weekday. Climb the divisions, or start a private league with friends. Free.</p>
+      <h3>Eight minutes of a market that never happened.</h3>
+      <p>A fresh invented session every weekday. Rise through the divisions or set up a league with friends. No cost.</p>
     </div>
     <div class="sim" aria-hidden="true"><canvas id="sim"></canvas>
       <div class="hud num"><div><span class="lbl">You</span><br><b id="simYou">+0.00%</b></div><div style="text-align:center"><span class="lbl">Clock</span><br><b id="simClk">9:30</b></div><div style="text-align:right"><span class="lbl">S&amp;P 500</span><br><b id="simIdx">+0.00%</b></div></div>
@@ -136,7 +136,7 @@
   </div>
 </div></section>
 
-<section class="sec sec--end" id="contact" data-shape="7"><div class="word" id="word" aria-hidden="true">FERAL</div><div class="sec__in"><h2>On the record, every trading day.</h2>
+<section class="sec sec--end" id="contact" data-shape="7"><div class="word" id="word" aria-hidden="true">FERAL</div><div class="sec__in"><h2>The latest close notes.</h2>
 <a class="go" href="contact/" data-cur="Say hi">Contact us<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
 <footer class="foot"><span>&copy; 2026 Feral</span><span><a href="legal/">For information only. Not investment advice.</a> &middot; <a href="privacy/">Privacy and cookies</a> &middot; <a href="privacy/#storage" data-ck-open>Cookie settings</a></span></footer></section>
 </main>

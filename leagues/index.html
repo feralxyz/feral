@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leagues: Feral</title>
-<meta name="description" content="The Trading Simulator's daily session as a league: five divisions with promotion and relegation every week, tables for the day, the month and the year, and leagues among friends.">
+<meta name="description" content="A daily trading game: one invented session for everyone, five divisions with weekly promotion and relegation, and private leagues with friends.">
 <meta name="theme-color" content="#000000">
 <script>(function(){var t='dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#000000'})();try{if(localStorage.getItem('feral-session'))document.documentElement.classList.add('signed')}catch(e){}try{var c=JSON.parse(localStorage.getItem('feral-consent'));if(c&&c.tv&&Date.now()-c.at<31536e6)document.documentElement.classList.add('ck-tv')}catch(e){}</script>
 <script>(function(){try{var a=+sessionStorage.getItem('feral-arrive');sessionStorage.removeItem('feral-arrive');if(a&&Date.now()-a<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('arrive')}catch(e){}})();addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.types.add('enter');var n=null;try{n=JSON.parse(sessionStorage.getItem('feral-move'));sessionStorage.removeItem('feral-move')}catch(x){}if(!n||!(Date.now()-n.at<8000))return;if(n.back)v.types.add('back');var h=n.menu&&document.querySelector('main .page__title');if(h&&h.offsetHeight&&h.offsetHeight<parseFloat(getComputedStyle(h).fontSize)*1.5)v.types.add('menu')});</script>
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Feral">
 <meta property="og:title" content="Leagues: Feral">
-<meta property="og:description" content="The Trading Simulator's daily session as a league: five divisions with promotion and relegation every week, tables for the day, the month and the year, and leagues among friends.">
+<meta property="og:description" content="A daily trading game: one invented session for everyone, five divisions with weekly promotion and relegation, and private leagues with friends.">
 <meta property="og:image" content="https://feralmarkets.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -67,7 +67,7 @@
       <header class="lg-hero">
         <div>
           <h1 data-l="div">Leagues</h1>
-          <p class="lg-sub" data-l="sub">One hidden session of the market a day, the same for everyone, one attempt each. Your score is how many points you beat that session's market by.</p>
+          <p class="lg-sub" data-l="sub">Every weekday, one invented market session, the same for every player, and one go each. You score by how far you beat that session's market.</p>
         </div>
         <div class="lg-side">
           <div class="lg-clock" data-l="clock"></div>
@@ -111,7 +111,7 @@
           <div>
             <div class="lg-sh"><h2>The ladder</h2></div>
             <ol class="lg-ladder" data-l="ladder"></ol>
-            <p class="lg-para">When a week closes, the first five of every group go up a division and the last five go down. Your week counts your best four sessions of five, so one missed day costs nothing.</p>
+            <p class="lg-para">At the end of each week, the top five in every group move up a division and the bottom five move down. Only your best four sessions of the five count, so missing a day costs nothing.</p>
             <div data-l="histWrap" hidden>
               <div class="lg-sh"><h2>Your last weeks</h2></div>
               <table><thead><tr><th scope="col">Week</th><th scope="col">Division</th><th scope="col" class="lg-rt">Place</th><th scope="col" class="lg-rt">Points</th></tr></thead><tbody data-l="hist"></tbody></table>
@@ -128,7 +128,7 @@
           <thead><tr><th scope="col"><span class="visually-hidden">Place</span></th><th scope="col">Player</th><th scope="col" class="lg-hide">Division</th><th scope="col" class="lg-rt lg-hide">Sessions</th><th scope="col" class="lg-rt">Points</th></tr></thead>
           <tbody data-l="allT"></tbody>
         </table>
-        <p class="lg-para">The month and the year add up every daily session played. Today's table opens to you once you have played, so nobody sees a score before trading the session.</p>
+        <p class="lg-para">Monthly and yearly tables total every session you play. Today's table stays hidden until you have played, so no one sees scores before trading.</p>
       </div>
 
       <div data-pane="priv" hidden>
@@ -163,16 +163,16 @@
 
       <div data-pane="rules" hidden>
         <div class="lg-sh"><h2>How it works</h2></div>
-        <p class="lg-para"><b>The session.</b> Every weekday the server invents a day of the market: prices that never happened, for the S&amp;P 500, seven other markets and fifty large companies. The kind of day is the same for everyone (how nervous, whether it trends, whether news breaks); the path is yours alone. You trade it once in the <a class="lg-lnk" href="../simulators/trading-simulator/?league=1">Trading Simulator</a>, a paper $100,000 from the opening bell to the close.</p>
-        <p class="lg-para"><b>Nobody sees it first.</b> The server hands the session out a minute at a time, at its own pace: a five-minute candle every six seconds, about eight minutes in all, with no pause. A minute that has not come exists nowhere but on the server, and a second account would be given a different path.</p>
-        <p class="lg-para"><b>The score.</b> Your return on the session less the S&amp;P 500's own, in points. Holding the index from the open to the close scores 0. Borrowing more does not help by itself: it adds to losses as much as to gains.</p>
-        <p class="lg-para"><b>The fills.</b> Every order goes to the server, which fills it at the open of the next minute, the first price nobody has seen yet, and works your score out from its own fills. A stop or a limit is sent when its price is touched and filled the same way. Close the tab and the session runs on: it is scored at its end with what you held.</p>
-        <p class="lg-para"><b>Divisions.</b> Five, named after a horse's gaits: Walk, Trot, Canter, Gallop, and Feral at the top. Each week you sit in a group of 30. A week runs Monday to Friday and counts your best four sessions; when it closes, the first five go up and the last five go down.</p>
-        <p class="lg-para"><b>Bots.</b> A group always has 30 seats. The ones no player has taken are held by bots, marked "bot" wherever they appear: they score a little above or below the market each day, and one leaves each time a player joins the group.</p>
-        <p class="lg-para"><b>Your leagues.</b> Start one, send the link, and the same scores make a table among you: today, the week, the month, the year. Up to 50 players a league.</p>
-        <p class="lg-para"><b>Records and honours.</b> Every player has a page with their sessions and weeks. Once a league day is over, anyone can watch any session of it, trade by trade; the best of the day is shown on the first tab. A month is a season: its champion and the year's are written in Honours.</p>
-        <p class="lg-para"><b>Fair play.</b> The player who starts a league can expel a member from it. Feral can shut a player out of the leagues; their scores are then deleted.</p>
-        <p class="lg-para"><b>Your name.</b> You choose a public name the first time. Your email address is never shown, and deleting your account on the Account page removes your name and your scores.</p>
+        <p class="lg-para"><b>The session.</b> Each weekday the server makes up a market day: prices that never existed, for the S&amp;P 500, seven other markets and fifty big companies. Everyone gets the same type of day (how jumpy it is, whether it trends, whether news hits), but your price path is your own. You play it once in the <a class="lg-lnk" href="../simulators/trading-simulator/">Trading Simulator</a>, with $100,000 of paper money from the open to the close.</p>
+        <p class="lg-para"><b>No peeking.</b> The server releases the session one minute at a time on its own clock: a five-minute candle every six seconds, roughly eight minutes in total, and it can't be paused. Minutes still to come exist only on the server, and a second account would get a different path.</p>
+        <p class="lg-para"><b>The score.</b> Your session return minus the S&amp;P 500's, in points. Simply holding the index from open to close scores zero. Extra leverage doesn't help on its own: it magnifies losses as much as gains.</p>
+        <p class="lg-para"><b>The fills.</b> Orders go to the server, which fills them at the opening price of the following minute, a price no one has seen yet, and scores you from those fills. Stops and limits trigger when their price is reached and fill the same way. If you close the tab the session keeps going and is scored at the end with whatever you held.</p>
+        <p class="lg-para"><b>Divisions.</b> There are five: Pup, Prowler, Hunter, Alpha and, at the top, Feral. Each week you're placed in a group of 30. Weeks run Monday to Friday and your best four sessions count; at the end, the top five go up and the bottom five go down.</p>
+        <p class="lg-para"><b>Bots.</b> Every group has 30 places. Empty places are filled by bots, labelled "bot" wherever they show up. They finish slightly above or below the market each day, and one drops out whenever a player joins.</p>
+        <p class="lg-para"><b>Your leagues.</b> Create one, share the link, and your scores form a private table: today, this week, this month, this year. Up to 50 players per league.</p>
+        <p class="lg-para"><b>Records and honours.</b> Each player has a page listing their sessions and weeks. When a league day ends, anyone can replay any session from it trade by trade; the day's best is on the first tab. Each month is a season, and the monthly and yearly champions are listed in Honours.</p>
+        <p class="lg-para"><b>Fair play.</b> A league's creator can remove members from it. Feral can ban a player from the leagues, which deletes their scores.</p>
+        <p class="lg-para"><b>Your name.</b> You pick a public name the first time you play. Your email is never shown, and deleting your account on the Account page removes your name and scores.</p>
       </div>
 
       <div class="lg-dlg" data-l="rep" hidden>
@@ -190,7 +190,7 @@
           <canvas class="lg-card" data-l="card" width="1200" height="630" role="img"></canvas>
           <div class="lg-chips" role="group" aria-label="Card" style="margin-top:14px"><button type="button" data-share="week" aria-pressed="true">This week</button><button type="button" data-share="year" aria-pressed="false">The year</button><button type="button" data-share="league" aria-pressed="false">Your league</button></div>
           <div class="lg-net"><a class="lg-btn lg-btn--line" data-l="netX" target="_blank" rel="noopener">X</a><a class="lg-btn lg-btn--line" data-l="netLi" target="_blank" rel="noopener">LinkedIn</a><a class="lg-btn lg-btn--line" data-l="netWa" target="_blank" rel="noopener">WhatsApp</a><a class="lg-btn lg-btn--line" data-l="netTg" target="_blank" rel="noopener">Telegram</a><button type="button" class="lg-btn lg-btn--line" data-act="copy">Copy text and link</button><button type="button" class="lg-btn lg-btn--line" data-act="save">Save image</button></div>
-          <p class="lg-note">The card shows your public name, your place and your points. Nothing is posted for you: each button opens that network with the text and the link ready. For Instagram or TikTok, save the image and post it there.</p>
+          <p class="lg-note">The card carries your public name, your rank and your score. Nothing gets posted automatically: each button opens the network with the text and link filled in. For Instagram or TikTok, save the image and upload it yourself.</p>
         </div>
       </div>
       <p class="lg-note">Paper money and a game: no prize, nothing to buy, and not advice.</p>

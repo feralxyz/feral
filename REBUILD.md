@@ -23,8 +23,8 @@ Not legal advice. Before a public launch, especially one that earns money, have 
   its top bar breaking upward into an arrow (header, footer, home page particles, link-preview image,
   report pages). The tab and phone icons use the same F cut out of a solid tile.
 - Their tagline "Markets, on the record." is now "Markets, untamed." (home page, link-preview image and text).
-- Left for the writing rewrite: the Leagues divisions are named after a horse's gaits (Walk, Trot, Canter,
-  Gallop, Feral), and "on the record" still appears in some page text.
+- Done in the writing rewrite: the Leagues divisions, once named after a horse's gaits, are now Pup, Prowler, Hunter,
+  Alpha and Feral. "On the record" no longer appears in the page text.
 
 ## Their writing: rewrite from scratch
 
@@ -37,7 +37,7 @@ Not legal advice. Before a public launch, especially one that earns money, have 
 | ~~Firm profiles~~ | Done 6 Dec 2026: rebuilt by `scripts/build-firms.ts` from the Recruiting calendar, with Feral's own one-line profiles (`scripts/firm-profiles.ts`), `firm-list.css` and `firm-list.js`. `firms.js` deleted. The calendar's programme list itself (names, dates, links) came with the copy: re-check it against the firms' sites. |
 | ~~Methodology and Data sources~~ | Done 6 Dec 2026: rewritten from scratch to match what the code does now (fixed-rule notes with no review queue, real refresh times from the workflows and the scheduler, every source the collectors call), with `msrc.css`. |
 | ~~Market history episodes~~ | Done 6 Dec 2026: every episode story rewritten (36 S&P 500, 8 Euro Stoxx 50, 14 Nikkei 225; the Nasdaq reuses the S&P texts) in `scripts/episodes.ts` and applied by `scripts/apply-episodes.ts` to the 37 pages, both simulators and the search index, with new introductions, "Play it" and "How the figures are measured" text. |
-| Page introductions everywhere | the opening paragraph and section text of every section page |
+| Page introductions everywhere | Front pages done 6 Dec 2026: the introductions, section text, explanations and search/preview descriptions of the home page and the 25 section front pages, plus the shared text on the calendar week pages and five crypto pages, rewritten in `scripts/intros.ts` and applied by `scripts/apply-intros.ts`. The Leagues divisions are now Pup, Prowler, Hunter, Alpha and Feral. Still to do: the inner pages (the 9 dashboards, 11 Lab tools, 10 simulators, 8 hedge fund data pages, the crypto, FX and company page templates, and the World page's measure definitions). |
 | Old reports written by their site | `reports/`, `chart-of-the-day/`, `fx/` dated before your collectors took over (about 170 pages). Delete, or rebuild from your own data. |
 
 ## Their code: rewrite with new designs
