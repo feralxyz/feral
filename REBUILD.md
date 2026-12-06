@@ -1,0 +1,83 @@
+# Making Feral entirely its own
+
+Feral began as a copy of andramarkets.com: its pages, text, scripts, styles and images were downloaded and
+renamed. This list is what is still theirs, so it can be replaced with original work. Replace, don't reword:
+new text written from scratch, new code, new designs. Facts and figures (prices, rates, filings, dates) are
+nobody's; the wording, layout, code and pictures around them are.
+
+Not legal advice. Before a public launch, especially one that earns money, have a lawyer check.
+
+## Step 1: ties to their site (done, 6 Dec 2026)
+
+- Deleted the scripts that downloaded pages and files from andramarkets.com (`import-page`, `import-many`,
+  `fetch-page-files`) and the one-off conversion scripts that held their server's address (`rebrand`,
+  `use-own-api`).
+- Removed the Google Analytics ID `G-WCE2TNGWQR` that came with the copied pages from all 2,495 pages. It
+  was not yours. Its loader was already switched off; now the cookie notice no longer offers "Measurement" either.
+- Legal and Privacy no longer name the original site's owner as Feral's publisher.
+- Checked: no page or script calls their servers. The company data and news lookups use your own `/api`.
+
+## Their brand: replace first
+
+| What | Where | Note |
+| --- | --- | --- |
+| The rearing-horse logo | `public/assets/feral-mark-light.png`, `feral-mark-dark.png`, `feral-horse.png`, `horse-particles.webp`, `og-image.png`, `apple-touch-icon.png`, `favicon-32.png`, `favicon-48.png` | Their logo, renamed. A brand mark is also a trademark question, not only copyright. |
+| The line "Markets, on the record." | home page, `og-image.png`, link-preview text | Their tagline. |
+
+## Their writing: rewrite from scratch
+
+| What | Pages |
+| --- | --- |
+| Legal notice and Privacy | `legal/`, `privacy/`. They describe the original owner's situation: Spanish law, the Spanish data authority, Google Analytics measurement that no longer happens. Need your own details and where you are based. |
+| Break into Wall Street guide and the 9 technicals pages | `break-into-wall-street/` (10 pages) |
+| Interview questions and model answers | `interview-prep/`, `interview-simulator/` |
+| Firm profiles | `firms/` |
+| Methodology and Data sources | `methodology/`, `sources/` |
+| Market history episodes | `market-history/` (37 pages) |
+| Page introductions everywhere | the opening paragraph and section text of every section page |
+| Old reports written by their site | `reports/`, `chart-of-the-day/`, `fx/` dated before your collectors took over (about 170 pages). Delete, or rebuild from your own data. |
+
+## Their code: rewrite with new designs
+
+Stylesheets: `site.css`, `theme.css`, `home.css`, `markets.css`, `account.css`, `connections.css`, `fund.css`,
+`leagues.css`, `terminal.css` and the Hedge Fund Data sheets in `css/hf/` (except `rail.css`, `story.css`).
+The redesign layer sits on top of these; they still do most of the layout.
+
+Scripts in `public/assets/js/` (about 70, unchanged since copying):
+
+- Section maps: `tools-map.js` (the Research and Careers constellations), `tools-atoms.js` (the Tools
+  atoms). These drawings are their design: they need a new idea, not a lookalike.
+  The live layer on top (`map-x.js`) is yours.
+- Simulators and games: `fed-game.js`, `fed-night.js`, `quiz-game.js`, `session-gen.js`, `portfolio.js`,
+  `fund.js`, `terminal.js`, `lab.js`
+- Careers: `tracker.js`, `recruiting.js`, `recruiting-ahead.js`, `careers.js`, `interview-sim.js`,
+  `interview-clock.js`, `wall-street-path.js`, `firms.js`
+- Pages and charts: `home.js`, `home-live.js`, `markets.js`, `markets-config.js`, `calendar.js`,
+  `calendar-next.js`, `centralbanks.js`, `fedrates.js`, `fx.js`, `recession.js`, `recession-seis.js`,
+  `market-history.js`, `history-water.js`, `chart-of-the-day.js`, `notes-ribbon.js`, `library-map.js`,
+  `technicals.js`, `dashboard.js`, `dash-wall.js`, `world.js`, `globe.js`, `earth.js`, `earth-geo.js`,
+  `banks-map.js`, `horizon.js`, `lens.js`, `tools-figure.js`, `space.js`, `page-tabs.js`
+- Companies and crypto: `company.js`, `company-go.js`, `profile.js`, `crypto-*.js` (8 files)
+- Site parts: `site.js`, `consent.js`, `account.js`, `connections.js`, `leagues.js`, `league-api.js`
+- Hedge Fund Data: `hf/attention.js`, `insiders.js`, `jets.js`, `landing.js`, `landing-world.js`,
+  `orbit.js`, `positioning.js`, `power.js`, `predictions.js`, `ships.js`
+
+## Their page templates
+
+Every page's HTML structure came from their site, including the 2,097 company pages and 106 crypto pages.
+Your collectors refresh the figures in them, but build new pages by copying the newest existing page, so
+the layout stays theirs. Fix: new templates of your own that the collectors build pages from.
+
+## Check where these came from
+
+Images with no record of their source: `earth-day.jpg`, `earth-night.jpg`, `earth-relief.jpg`,
+`us-night.jpg`, `crypto/earth-*.jpg` (probably NASA, which is free to use; confirm), `saturn.jpg`,
+`saturn-ring.png`, `space*.webp`, `crypto-sign.webp`.
+
+## Already yours or free to use
+
+- Yours: the redesign layer (`redesign.css`, `motion.js`), `hub.js`/`hub.css`, `map-x.js`/`map-x.css`,
+  `crypto-x.js`/`crypto-x.css`, `hf/story.js`, `hf/rail.js` and their stylesheets, the data collectors
+  (`collector/`), the data API (`api/`), the server functions (`functions/`), the workflows and the data
+  they produce.
+- Open licence, fine to keep: the MapLibre map library, the Inter and Schibsted Grotesk fonts.

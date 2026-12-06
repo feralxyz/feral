@@ -1,4 +1,4 @@
-// Feral's own data API, replacing the live site's andra-profile-api (Finnhub + FMP).
+// Feral's own data API (Finnhub + FMP).
 // Same answers, same shapes, so profile.js and connections.js work unchanged:
 //   GET /quote?t=DUK          {price, change, changePct, time}
 //   GET /news?t=DUK           {items:[{title, url, source, time}]}
