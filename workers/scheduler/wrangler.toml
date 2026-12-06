@@ -1,0 +1,11 @@
+name = "feral-scheduler"
+main = "index.ts"
+compatibility_date = "2024-11-01"
+workers_dev = false
+
+[vars]
+REPO = "feralxyz/feral"
+
+# Keep in step with JOBS in index.ts (times in UTC). The free plan allows five cron triggers.
+[triggers]
+crons = ["*/30 * * * *", "0 10 * * *", "15 5 * * *", "30 22 * * 1-5"]
