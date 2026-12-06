@@ -5,6 +5,7 @@
 
 import { readFileSync } from "node:fs";
 import { collectCryptoLive } from "./crypto/collect-live";
+import { runCx } from "./cx/run-cx";
 import { PAGE_BUILDERS } from "./page-builders";
 import { pageKvEntries, runPages } from "./pages";
 import { runDetails, writeKvBulk, type Detail } from "./detail";
@@ -36,8 +37,8 @@ const run = wanted.length ? SOURCES.filter((s) => wanted.includes(s.name)) : SOU
 const forced = DETAILS.filter((d) => wanted.includes(`detail:${d.name}`));
 const forcedPages = PAGE_BUILDERS.filter((b) => wanted.includes(`page:${b.key}`));
 const crypto = !wanted.length || wanted.includes("crypto");
-if (wanted.length && run.length + forced.length + forcedPages.length + (crypto ? 1 : 0) !== wanted.length) {
-  console.error(`unknown name(s); available: ${SOURCES.map((s) => s.name).join(", ")}, ${DETAILS.map((d) => `detail:${d.name}`).join(", ")}, ${PAGE_BUILDERS.map((b) => `page:${b.key}`).join(", ")}, crypto`);
+if (wanted.length && run.length + forced.length + forcedPages.length + (crypto ? 1 : 0) + (wanted.includes("cx") ? 1 : 0) !== wanted.length) {
+  console.error(`unknown name(s); available: ${SOURCES.map((s) => s.name).join(", ")}, ${DETAILS.map((d) => `detail:${d.name}`).join(", ")}, ${PAGE_BUILDERS.map((b) => `page:${b.key}`).join(", ")}, crypto, cx`);
   process.exit(1);
 }
 
@@ -75,6 +76,18 @@ if (crypto) {
   } catch (err) {
     failed++;
     console.warn(`FAIL  crypto:live ${(err as Error).message}`);
+  }
+}
+
+// Live markets' Connections data (every 3 hours).
+if (!wanted.length || wanted.includes("cx")) {
+  try {
+    const cx = await runCx();
+    if (cx) extra.push(cx);
+    console.log(`ok    cx ${cx ? "updated" : "not due or unchanged"}`);
+  } catch (err) {
+    failed++;
+    console.warn(`FAIL  cx ${(err as Error).message}`);
   }
 }
 

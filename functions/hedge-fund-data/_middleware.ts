@@ -19,6 +19,16 @@ export const onRequest = async (ctx: { request: Request; env: Env; next: () => P
   const kv = ctx.env.TILES;
   if (ctx.request.method !== "GET" || !kv) return ctx.next();
 
+  if (path === "/hedge-fund-data/cx.js") {
+    try {
+      const js = (await kv.get("cx", "text")) as string | null;
+      if (js) return new Response(js, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=600" } });
+    } catch {
+      // fall through to the built file
+    }
+    return ctx.next();
+  }
+
   const detail = path.match(DETAIL);
   if (detail) {
     try {
