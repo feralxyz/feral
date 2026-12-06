@@ -24,6 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
+      # The ECB, BoE, BoJ and Fed decision dates from the banks' own calendars (collector/fed/cb-meta.json).
+      - name: Central bank meeting dates
+        run: bun collector/fed/cb-dates.ts --write || echo "::warning::meeting dates kept as they were"
       - name: Refresh the week pages
         run: bun collector/calendar/build.ts || echo "::warning::a source failed, its rows were kept; see the log above"
         env:
@@ -33,7 +36,7 @@ jobs:
         run: |
           git config user.name "feral-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add calendar/week
+          git add calendar/week collector/fed/cb-meta.json
           if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "Calendar $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

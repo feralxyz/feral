@@ -98,6 +98,9 @@ async function news(t: string) {
 async function analysts(t: string) {
   const r = await quoteSummary(t, ["recommendationTrend"]);
   if (!r) throw new UpstreamError("not_found", `No company ${t}`);
+  return analystsFrom(r);
+}
+export function analystsFrom(r: Record<string, any>) {
   const now = new Date();
   const months = (r.recommendationTrend?.trend ?? []).map((m: any) => {
     const back = Number(String(m.period).replace(/[^0-9]/g, "")) || 0; // "0m", "-1m", ...
@@ -134,12 +137,18 @@ const SERIES: [string, string][] = [
   ["buybacks", "annualRepurchaseOfCapitalStock"],
 ];
 
+export const SUMMARY_MODULES = ["price", "assetProfile", "summaryDetail", "defaultKeyStatistics", "financialData"];
+export const SERIES_TYPES = SERIES.map(([, y]) => y);
+
 async function fundamentals(t: string) {
   const [r, series] = await Promise.all([
-    quoteSummary(t, ["price", "assetProfile", "summaryDetail", "defaultKeyStatistics", "financialData"]),
-    annual(t, SERIES.map(([, y]) => y)).catch(() => ({}) as Record<string, { date: string; value: number }[]>),
+    quoteSummary(t, SUMMARY_MODULES),
+    annual(t, SERIES_TYPES).catch(() => ({}) as Record<string, { date: string; value: number }[]>),
   ]);
   if (!r) throw new UpstreamError("not_found", `No company ${t}`);
+  return fundamentalsFrom(t, r, series);
+}
+export function fundamentalsFrom(t: string, r: Record<string, any>, series: Record<string, { date: string; value: number }[]>) {
   const p = r.price ?? {};
   const a = r.assetProfile ?? {};
   const sd = r.summaryDetail ?? {};
@@ -205,22 +214,22 @@ async function fundamentals(t: string) {
 }
 
 // ---- peers ----
+export const peerRow = (s: string, r: Record<string, any>) => ({
+  t: s,
+  name: r.price?.longName || r.price?.shortName || s,
+  marketCap: num(r.summaryDetail?.marketCap) ?? num(r.price?.marketCap),
+  revenueGrowth: pct(r.financialData?.revenueGrowth),
+  operatingMargin: pct(r.financialData?.operatingMargins),
+  pe: num(r.summaryDetail?.trailingPE),
+  evEbitda: num(r.defaultKeyStatistics?.enterpriseToEbitda),
+});
 async function peers(t: string) {
   const others = (await similar(t)).filter((s) => s !== t).slice(0, 5);
   const rows = await Promise.all(
     [t, ...others].map(async (s) => {
       try {
         const r = await quoteSummary(s, ["price", "summaryDetail", "defaultKeyStatistics", "financialData"]);
-        if (!r) return null;
-        return {
-          t: s,
-          name: r.price?.longName || r.price?.shortName || s,
-          marketCap: num(r.summaryDetail?.marketCap) ?? num(r.price?.marketCap),
-          revenueGrowth: pct(r.financialData?.revenueGrowth),
-          operatingMargin: pct(r.financialData?.operatingMargins),
-          pe: num(r.summaryDetail?.trailingPE),
-          evEbitda: num(r.defaultKeyStatistics?.enterpriseToEbitda),
-        };
+        return r ? peerRow(s, r) : null;
       } catch {
         return null;
       }
@@ -251,8 +260,14 @@ const json = (body: unknown, status = 200, maxAge = 0) =>
 
 const ROUTES: Record<string, (arg: string) => Promise<any>> = { quote, news, analysts, fundamentals, peers };
 
-/** Handles a request whose path is relative to the API root, e.g. /quote?t=DUK. */
-export async function handle(req: Request, base = ""): Promise<Response> {
+/** A day's saved answers for one company: what the collector (collector/companies/profiles.ts) wrote. */
+export interface Saved { asOf: string; fundamentals?: any; analysts?: any; peers?: any }
+const SAVED_ROUTES = new Set(["fundamentals", "analysts", "peers"]);
+
+/** Handles a request whose path is relative to the API root, e.g. /quote?t=DUK.
+ *  `saved` (online only) gives the collector's daily copy for a ticker: Yahoo refuses quoteSummary to
+ *  Cloudflare's servers, so fundamentals, analysts and peers come from that copy when there is one. */
+export async function handle(req: Request, base = "", saved?: (t: string) => Promise<Saved | null>): Promise<Response> {
   const url = new URL(req.url);
   const route = url.pathname.slice(base.length).replace(/^\/+|\/+$/g, "");
   if (req.method === "OPTIONS") return json({}, 204);
@@ -267,6 +282,11 @@ export async function handle(req: Request, base = ""): Promise<Response> {
     if (!fn) return json({ error: { code: "not_found", message: `No route /${route}` } }, 404);
     const t = (url.searchParams.get("t") ?? "").trim().toUpperCase();
     if (!symbolOk(t)) return json({ error: { code: "bad_request", message: "Give a ticker as ?t=" } }, 400);
+    if (saved && SAVED_ROUTES.has(route)) {
+      const s = await saved(t).catch(() => null);
+      const body = s?.[route as keyof Saved];
+      if (body) return json({ ...body, asOf: s!.asOf }, 200, 3600);
+    }
     return json(await cached(route, t, () => fn(t)), 200, Math.min(TTL[route] / 1000, 300));
   } catch (err) {
     if (err instanceof UpstreamError) {

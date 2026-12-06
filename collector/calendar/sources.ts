@@ -236,6 +236,104 @@ export async function ons(from: string, to: string): Promise<Ev[]> {
   return out;
 }
 
+// ---------------- S&P Global PMIs (its release calendar, times in UTC) ----------------
+const SPG: [RegExp, string, string, Ev["imp"]][] = [
+  [/^S&P Global Flash US PMI$/, "S&P Global flash US PMIs", "US", "High"],
+  [/^S&P Global Flash Eurozone PMI$/, "S&P Global flash euro area PMIs", "Euro area", "High"],
+  [/^S&P Global Flash UK PMI$/, "S&P Global flash UK PMIs", "UK", "High"],
+  [/^S&P Global Flash Japan PMI$/, "S&P Global flash Japan PMIs", "Japan", "Medium"],
+  [/^S&P Global US Manufacturing PMI$/, "S&P Global US manufacturing PMI, final", "US", "Medium"],
+  [/^S&P Global US Services PMI$/, "S&P Global US services PMI, final", "US", "Medium"],
+  [/^(?:S&P Global|HCOB) Eurozone Manufacturing PMI$/, "Euro area manufacturing PMI, final", "Euro area", "Medium"],
+  [/^(?:S&P Global|HCOB) Eurozone (?:Services|Composite) PMI$/, "Euro area services PMI, final", "Euro area", "Medium"],
+  [/^RatingDog China General Manufacturing PMI$/, "RatingDog China manufacturing PMI", "China", "Medium"],
+  [/^RatingDog China General Services PMI$/, "RatingDog China services PMI", "China", "Medium"],
+];
+export async function spglobal(from: string, to: string): Promise<Ev[]> {
+  const h = await (await fetch("https://www.pmi.spglobal.com/Public/Release/ReleaseDates", { headers: UA })).text();
+  const out: Ev[] = [];
+  let year = 0, day = "";
+  for (const m of h.matchAll(/<div class="listHeading">\s*<span>(\d{4})<\/span>|<div class="listSubHeading">\s*<span>([A-Z][a-z]+) (\d{1,2})<\/span>|<span class="releaseDate calendarDate">(\d{2}):(\d{2})&nbsp;UTC<\/span><span class="releaseTitle">([^<]*)<\/span>/g)) {
+    if (m[1]) { year = +m[1]; continue; }
+    if (m[2]) { day = `${year}-${String(MONTH.indexOf(m[2]) + 1).padStart(2, "0")}-${m[3].padStart(2, "0")}`; continue; }
+    const name = m[6].replace(/&amp;/g, "&").trim();
+    const hit = SPG.find(([re]) => re.test(name));
+    if (!hit || !day) continue;
+    const utc = `${day}T${m[4]}:${m[5]}:00+00:00`;
+    const date = nyDate(utc);
+    if (date < from || date > to) continue;
+    out.push({ date, utc, type: "macro", region: hit[2], imp: hit[3], title: hit[1], href: "https://www.pmi.spglobal.com/Public/Release/ReleaseDates", src: "S&P Global PMI" });
+  }
+  if (!year) throw new Error("S&P Global calendar: no dates found");
+  return out;
+}
+
+// ---------------- National Bureau of Statistics of China (its yearly release calendar) ----------------
+const NBS: [RegExp, (rel: string) => string, Ev["imp"]][] = [
+  [/^Monthly Report on Purchasing Managers/i, (d) => `Official PMIs, ${+d.slice(8) >= 25 ? prevMonth(d, 0) : prevMonth(d)}`, "High"],
+  [/^Monthly Report on Consumer Price Index/i, (d) => `Consumer and producer prices (CPI, PPI), ${prevMonth(d)}`, "High"],
+  [/^National Economic Performance/i, (d) => ([0, 3, 6, 9].includes(new Date(d).getUTCMonth()) ? `GDP and activity data: industrial production, retail sales, investment, ${prevMonth(d)}` : `Activity data: industrial production, retail sales, investment, ${prevMonth(d)}`), "High"],
+];
+export async function nbs(from: string, to: string): Promise<Ev[]> {
+  const base = "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/";
+  const index = await (await fetch(base, { headers: UA })).text();
+  const out: Ev[] = [];
+  let found = 0;
+  for (let y = +from.slice(0, 4); y <= +to.slice(0, 4); y++) {
+    const link = index.match(new RegExp(`href="\\./([^"]+)"[^>]*>[^<]*Calendar of NBS in ${y}<`))?.[1];
+    if (!link) continue; // the next year's calendar comes out in late December
+    const href = base + link;
+    const page = await (await fetch(href, { headers: UA })).text();
+    found++;
+    const rows = page.split(/<tr[\s>]/);
+    for (let i = 0; i < rows.length; i++) {
+      const cells = rows[i].split(/<td[\s>]/).slice(1).map((c) => c.replace(/^[^>]*>/, "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " ").replace(/\s+/g, " ").trim());
+      if (cells.length < 14) continue;
+      const hit = NBS.find(([re]) => re.test(cells[1]));
+      if (!hit) continue;
+      const time = (rows[i + 1] ?? "").replace(/<[^>]*>/g, " ").match(/\b(\d{1,2}):(\d{2})\b/);
+      const hm = time ? `${time[1].padStart(2, "0")}:${time[2]}` : "09:30";
+      cells.slice(2, 14).forEach((c, mi) => {
+        for (const d of c.matchAll(/\b(\d{1,2})\/(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g)) {
+          const day = iso(Date.UTC(y, mi, +d[1]));
+          const utc = zoned(day, hm, "Asia/Shanghai");
+          const date = nyDate(utc);
+          if (date < from || date > to) continue;
+          out.push({ date, utc, type: "macro", region: "China", imp: hit[2], title: hit[1](day), href, src: "National Bureau of Statistics of China" });
+        }
+      });
+    }
+  }
+  if (!found) throw new Error("NBS: no release calendar for these years");
+  return out;
+}
+
+// ---------------- ECB: Executive Board speeches (its weekly schedule) ----------------
+export async function ecbSpeeches(from: string, to: string): Promise<Ev[]> {
+  const href = "https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html";
+  const h = await (await fetch(href, { headers: UA })).text();
+  const out: Ev[] = [];
+  let seen = 0;
+  for (const m of h.matchAll(/<dt>\s*[A-Za-z]+,\s+(\d{1,2}) ([A-Z][a-z]+) (\d{4})\s*<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)) {
+    seen++;
+    const who = m[4].match(/<strong>Board member:<\/strong>\s*([^<]+)/)?.[1].trim();
+    if (!who) continue;
+    const ev = m[4].match(/<strong>Event:<\/strong>([\s\S]*?)<br>/)?.[1].replace(/<[^>]+>/g, " ").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim() ?? "";
+    const day = `${m[3]}-${String(MONTH.indexOf(m[2]) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+    const tm = m[4].match(/<strong>Time:<\/strong>\s*(\d{1,2}):(\d{2})\s*CES?T/);
+    const utc = tm ? zoned(day, `${tm[1].padStart(2, "0")}:${tm[2]}`, "Europe/Berlin") : undefined;
+    const date = utc ? nyDate(utc) : day;
+    if (date < from || date > to) continue;
+    const surname = who.split(" ").pop()!;
+    const president = surname === "Lagarde";
+    const role = president ? "ECB President" : "ECB Executive Board member";
+    const title = /European Parliament|ECON|hearing/i.test(ev) ? `${role} ${surname} at the European Parliament` : `${/interview/i.test(ev) ? "Interview with" : /panel|discussion/i.test(ev) && !/speech|keynote|remarks/i.test(ev) ? "Panel with" : "Speech by"} ${role} ${surname}`;
+    out.push({ date, utc, when: utc ? undefined : "All day", type: "macro", region: "Euro area", imp: president ? "Medium" : "Low", title, href, src: "European Central Bank, speeches" });
+  }
+  if (!seen) throw new Error("ECB weekly schedule: no entries found");
+  return out;
+}
+
 // ---------------- rules: market structure and fixed-day releases ----------------
 const nth = (y: number, m: number, dow: number, n: number) => { const first = new Date(Date.UTC(y, m, 1)); const d = 1 + ((dow - first.getUTCDay() + 7) % 7) + 7 * (n - 1); return iso(Date.UTC(y, m, d)); };
 const lastDow = (y: number, m: number, dow: number) => { const last = new Date(Date.UTC(y, m + 1, 0)); return iso(Date.UTC(y, m, last.getUTCDate() - ((last.getUTCDay() - dow + 7) % 7))); };
@@ -275,6 +373,13 @@ export function rules(from: string, to: string): Ev[] {
       // The Conference Board's consumer confidence: the last Tuesday of the month, 10:00 am
       const cb = lastDow(y, m, 2);
       if (inR(cb) && !closed.has(cb)) out.push({ date: cb, utc: zoned(cb, "10:00", "America/New_York"), type: "macro", region: "US", imp: "Medium", title: `Consumer confidence (Conference Board), ${MON[m]} ${y}`, href: "https://www.conference-board.org/topics/consumer-confidence", src: "The Conference Board" });
+      // ISM: manufacturing on the first business day of the month, services on the third, 10:00 am
+      const biz: string[] = [];
+      for (let d = 1; biz.length < 3; d++) { const x = iso(Date.UTC(y, m, d)); if (![0, 6].includes(new Date(x).getUTCDay()) && !closed.has(x)) biz.push(x); }
+      const ismHref = "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/";
+      const pm = MON[(m + 11) % 12] + " " + (m === 0 ? y - 1 : y);
+      if (inR(biz[0])) out.push({ date: biz[0], utc: zoned(biz[0], "10:00", "America/New_York"), type: "macro", region: "US", imp: "High", title: `ISM manufacturing PMI, ${pm}`, href: ismHref, src: "ISM" });
+      if (inR(biz[2])) out.push({ date: biz[2], utc: zoned(biz[2], "10:00", "America/New_York"), type: "macro", region: "US", imp: "High", title: `ISM services PMI, ${pm}`, href: ismHref, src: "ISM" });
       // People's Bank of China loan prime rates: the 20th (next working day if a weekend), 9:00 am Beijing
       let lpr = iso(Date.UTC(y, m, 20));
       while ([0, 6].includes(new Date(lpr).getUTCDay())) lpr = iso(Date.parse(lpr) + DAY);

@@ -1,5 +1,6 @@
 // world/: fifty markets on eight measures. Index returns, volatility and currencies from Yahoo Finance;
-// the slow figures (bond yields, GDP, inflation, unemployment) as collector/world/meta.json holds them.
+// the slow figures (bond yields, GDP, inflation, unemployment) as collector/world/meta.json holds them,
+// refreshed from the OECD and the World Bank at each deploy by collector/world/slow.ts.
 
 import type { PageBuilder } from "../pages";
 import type { Part } from "../patch";

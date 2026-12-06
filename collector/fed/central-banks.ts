@@ -3,7 +3,7 @@
 //   portal does not answer). BoE: Bank of England database (IUDBEDR; the BIS if it does not answer).
 //   BoJ and the rest: BIS central bank policy rates (WS_CBPOL), daily.
 //   Next meetings: the Fed's from its calendar page; the ECB's, BoE's and BoJ's from the dates in
-//   cb-meta.json (each bank's published calendar, to be extended when the banks publish the next year).
+//   cb-meta.json (each bank's published calendar, kept current daily by collector/fed/cb-dates.ts).
 
 import { getJson } from "../lib";
 import type { PageBuilder } from "../pages";

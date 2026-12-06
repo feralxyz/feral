@@ -32,6 +32,11 @@ jobs:
         timeout-minutes: 30
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }} # optional
+      # The world page's bond yields, GDP, inflation and unemployment (OECD, World Bank) into
+      # collector/world/meta.json, read by the world page builder below.
+      - name: Refresh world figures
+        run: bun collector/world/slow.ts || echo "::warning::world figures kept as committed"
+        timeout-minutes: 10
       # Every other page with fresh parts (collector/page-builders.ts).
       - name: Refresh data pages
         run: bun collector/build-pages.ts || echo "::warning::some pages kept their committed figures, see the log above"
@@ -45,6 +50,11 @@ jobs:
       - name: Refresh company pages
         run: bun collector/companies/build.ts || echo "::warning::some company pages kept their committed figures, see the log above"
         timeout-minutes: 45
+      # Fundamentals, analysts and peers for the ~900 pages that use /api (Yahoo refuses these to
+      # Cloudflare, so the API serves these copies). A company Yahoo skips keeps its committed copy.
+      - name: Refresh company fundamentals
+        run: bun collector/companies/profiles.ts || echo "::warning::company fundamentals kept their committed copies, see the log above"
+        timeout-minutes: 30
       - name: Build
         run: bunx vite build --outDir dist
       - name: Publish to Cloudflare Pages

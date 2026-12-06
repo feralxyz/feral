@@ -4,16 +4,17 @@
 // Run daily by .github/workflows/calendar.yml, which commits the pages. The rolling /calendar/ page
 // is built from the week pages at deploy (calendar-index.ts).
 //
-// Rules: days before today are never rewritten, except to fill an empty Actual cell for a US release
-// FRED now has. From today on, the rows of every fetcher that worked are replaced by its new rows
-// (keeping a Previous or Estimate figure the new row lacks); rows of a fetcher that failed, and of
-// publishers with no fetcher (PMIs, ISM, China's statistics bureau, ECB speeches, one-off events),
-// stay as they are. The Sources list dates each source that worked today.
+// Rules: days before today are never rewritten, except to fill an empty Actual cell: a US release
+// FRED now has, or a company's reported EPS and first-session move (the last three weeks).
+// From today on, the rows of every fetcher that worked are replaced by its new rows (keeping a
+// Previous or Estimate figure the new row lacks); rows of a fetcher that failed, and of events with
+// no fetcher (one-off events), stay as they are. The Sources list dates each source that worked today.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { centralBanks, earnings, eurostat, fed, fomc, ons, rules, treasury, usReleases, type Ev } from "./sources";
+import { centralBanks, earnings, ecbSpeeches, eurostat, fed, fomc, nbs, ons, rules, spglobal, treasury, usReleases, type Ev } from "./sources";
 import { quoteSummary } from "../../api/yahoo";
+import { yahooChart } from "../yahoo";
 
 const ROOT = join(import.meta.dir, "..", "..");
 const WEEKS = join(ROOT, "calendar", "week");
@@ -38,7 +39,10 @@ const FETCHERS: { name: string; run: (from: string, to: string) => Promise<Ev[]>
   { name: "cb", run: centralBanks, sources: ["European Central Bank", "Bank of England", "Bank of Japan"] },
   { name: "eurostat", run: eurostat, sources: ["Eurostat"] },
   { name: "ons", run: ons, sources: ["Office for National Statistics"] },
-  { name: "rules", run: rules, sources: ["NYSE", "Cboe, expiration calendar", "S&P Dow Jones Indices", "The Conference Board", "People's Bank of China"] },
+  { name: "rules", run: rules, sources: ["NYSE", "Cboe, expiration calendar", "S&P Dow Jones Indices", "The Conference Board", "People's Bank of China", "ISM"] },
+  { name: "spglobal", run: spglobal, sources: ["S&P Global PMI"] },
+  { name: "nbs", run: nbs, sources: ["National Bureau of Statistics of China"] },
+  { name: "ecb-speeches", run: ecbSpeeches, sources: ["European Central Bank, speeches"] },
 ];
 const EARNINGS_SOURCES = ["Yahoo Finance, US earnings", "Yahoo Finance, European earnings", "Yahoo Finance, Asian earnings and market caps"];
 
@@ -118,6 +122,65 @@ function dateSources(page: string, names: Set<string>, today: string) {
   return page.replace(/<li>(<a [^>]*>([^<]*)<\/a>|<span class="cl__srcname">([^<]*)<\/span>)<span>[^<]*<\/span><\/li>/g, (m, a, n1, n2) => (names.has(unesc(n1 ?? n2)) ? `<li>${a}<span>${today}</span></li>` : m));
 }
 
+// ---------------- earnings results: EPS and the first session's move ----------------
+
+const BENCH: Record<string, [string, string]> = {
+  US: ["^GSPC", "S&P 500"], UK: ["^STOXX", "STOXX Europe 600"], Switzerland: ["^STOXX", "STOXX Europe 600"], Denmark: ["^STOXX", "STOXX Europe 600"], Sweden: ["^STOXX", "STOXX Europe 600"],
+  Norway: ["^STOXX", "STOXX Europe 600"], Poland: ["^STOXX", "STOXX Europe 600"], "Euro area": ["^STOXX", "STOXX Europe 600"], Japan: ["^N225", "Nikkei 225"], Taiwan: ["^TWII", "TAIEX"],
+  "South Korea": ["^KS11", "KOSPI"], "Hong Kong": ["^HSI", "Hang Seng"], China: ["^HSI", "Hang Seng"], India: ["^NSEI", "Nifty 50"],
+};
+const TZ: Record<string, string> = { us: "America/New_York", europe: "Europe/London", asia: "Asia/Tokyo" };
+const mvHtml = (v: number) => `<span class="mv mv--${v < 0 ? "down" : "up"}">${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(2)}%</span>`;
+
+/** Fills the Actual cell of earnings already reported (the last three weeks): Yahoo's reported EPS and
+ *  the first session's move against the market's index, as the pages show them. Rows Yahoo has no
+ *  figure for yet stay empty and are tried again the next day. */
+async function fillEarnings(rows: Row[], today: string) {
+  const since = iso(at(today) - 21 * DAY);
+  const todo = rows.filter((r) => r.type === "earnings" && !r.actual && r.date < today && r.date >= since);
+  const charts = new Map<string, Map<string, number> | null>();
+  const closes = async (s: string) => {
+    if (!charts.has(s)) charts.set(s, await yahooChart(s, Math.floor(at(since) / 1000) - 10 * 86400).then((c) => c.closes).catch(() => null));
+    return charts.get(s)!;
+  };
+  const move = (c: Map<string, number>, day: string) => {
+    const days = [...c.keys()].sort();
+    const i = days.findIndex((d) => d >= day);
+    return i > 0 ? { day: days[i], pct: (c.get(days[i])! / c.get(days[i - 1])! - 1) * 100 } : null;
+  };
+  let n = 0;
+  for (const r of todo) {
+    const t = r.title.split(", ").pop()!;
+    const er = r.html.match(/data-er="([^"]+)"/)?.[1] ?? "us";
+    const region = r.html.match(/data-region="([^"]+)"/)?.[1] ?? "US";
+    try {
+      const q = await quoteSummary(t, ["earningsHistory", "financialData"]);
+      const h = (q?.earningsHistory?.history ?? []).filter((x: any) => x?.epsActual?.raw != null && x?.quarter?.raw);
+      // the quarter this report covers: the latest that ended before the report, within four months
+      const last = h.sort((a: any, b: any) => b.quarter.raw - a.quarter.raw).find((x: any) => { const end = iso(x.quarter.raw * 1000); return end < r.date && at(r.date) - at(end) < 125 * DAY; });
+      if (!last) continue;
+      // the first session that could react: the next one after a report after the close, else the report day
+      const after = (er === "us" && r.sort >= 960 && r.sort < 1440) || /After the local close/.test(r.html);
+      const localToday = new Intl.DateTimeFormat("en-CA", { timeZone: TZ[er] ?? TZ.us }).format(new Date());
+      const c = await closes(t);
+      if (!c) continue;
+      const own = move(c, after ? iso(at(r.date) + DAY) : r.date);
+      if (!own || own.day >= localToday) continue; // the session has not closed yet
+      const [bs, bn] = BENCH[region] ?? BENCH.US;
+      const bc = await closes(bs);
+      const bench = bc ? move(bc, own.day) : null;
+      const eps = +last.epsActual.raw;
+      const cur = q?.financialData?.financialCurrency && q.financialData.financialCurrency !== "USD" ? ` ${q.financialData.financialCurrency}` : er === "us" ? "" : " USD";
+      const act = `<a class="cl__act" href="https://finance.yahoo.com/quote/${esc(t)}/financials/">EPS ${eps < 0 ? "−" : ""}${Math.abs(eps).toFixed(2)}${cur} <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><span class="cl__react"><span class="cl__rlabel">First session</span> ${mvHtml(own.pct)}${bench && bench.day === own.day ? `<span class="cl__bench">, ${esc(bn)} ${mvHtml(bench.pct)}</span>` : ""}</span>`;
+      r.actual = act;
+      r.html = r.html.replace(/<td class="cl__actual" data-label="Actual"><\/td>/, `<td class="cl__actual" data-label="Actual">${act}</td>`);
+      n++;
+    } catch {
+      // tried again tomorrow
+    }
+  }
+  console.log(`earnings results: ${n} of ${todo.length} filled`);
+}
 // ---------------- run ----------------
 
 const noEarnings = process.argv.includes("--no-earnings");
@@ -183,6 +246,8 @@ for (const e of fresh) {
   const keepPrior = old && old.prior && e.prior && old.prior.startsWith(e.prior) ? old.prior : prior; // "Est. EPS 1.74, quarter to Aug 2026"
   newRows.push(render(e, e.type === "earnings" && old ? (old.imp as Ev["imp"]) : e.imp, keepPrior, old?.actual ?? ""));
 }
+
+if (!noEarnings) await fillEarnings(oldRows, today);
 
 // keep: past days, and rows of publishers whose fetcher failed, was skipped or does not exist
 const kept = oldRows.filter((r) => r.date < today || !okSrc.has(r.src));
