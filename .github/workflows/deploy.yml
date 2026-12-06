@@ -54,6 +54,10 @@ jobs:
       - name: Refresh company fundamentals
         run: bun collector/companies/profiles.ts || echo "::warning::company fundamentals kept their committed copies, see the log above"
         timeout-minutes: 30
+      # The Trading Simulator's five-minute sessions (Yahoo Finance keeps the last 60 days).
+      - name: Refresh Trading Simulator sessions
+        run: bun collector/sim/intraday.ts || echo "::warning::Trading Simulator sessions kept as committed"
+        timeout-minutes: 5
       - name: Build
         run: bunx vite build --outDir dist
       - name: Publish to Cloudflare Pages
