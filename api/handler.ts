@@ -60,7 +60,7 @@ const pct = (v: any) => {
   return x == null ? null : x * 100;
 };
 const positive = (x: number | null) => (x != null && x > 0 ? x : null);
-const symbolOk =(t: string) => /^[A-Z0-9][A-Z0-9.\-^=]{0,19}$/.test(t);
+const symbolOk =(t: string) => /^\^?[A-Z0-9][A-Z0-9.\-=]{0,19}$/.test(t);
 
 // ---- quote ----
 async function quote(t: string) {
@@ -72,10 +72,14 @@ async function quote(t: string) {
   const closes: number[] = (r.indicators?.quote?.[0]?.close ?? []).filter((x: any) => typeof x === "number");
   const prev = num(m.previousClose) ?? (closes.length >= 2 ? closes[closes.length - 2] : num(m.chartPreviousClose));
   const change = prev != null ? price - prev : null;
+  // a week: the close before the 5-session chart window starts
+  const wk = num(m.chartPreviousClose);
   return {
     price,
     change,
     changePct: prev ? (change! / prev) * 100 : null,
+    week: wk != null ? price - wk : null,
+    weekPct: wk ? ((price - wk) / wk) * 100 : null,
     time: m.regularMarketTime,
     currency: m.currency,
     exchange: m.fullExchangeName,

@@ -323,8 +323,8 @@
       },
       "firms": { src: "../firms/", kind: "firms", opts: {}, head: "Firms by kind" },
       "interview-prep": {
-        src: "../interview-prep/", head: "What moved markets this week",
-        html: function (doc) { return rows($$(".ip-topic h3", doc).slice(0, 4).map(function (h) { return [txt(h), "", "", ""]; })); }
+        src: "../interview-prep/", head: "Questions by desk",
+        html: function (doc) { return rows($$(".ipx-pane", doc).slice(0, 6).map(function (p) { return [txt($("h3", p)), "", $$(".ipx-qa details", p).length + " questions", ""]; })); }
       },
       "interview-simulator": {
         src: "../interview-simulator/", head: "Questions in each track",
@@ -356,8 +356,8 @@
       },
       "firms": function (doc) { var n = $$(".fm-firm", doc).length; return n ? [n + " firms profiled", "", ""] : ""; },
       "interview-prep": function (doc) {
-        var q = $$(".ip-q__cat", doc).length, t = $$(".ip-topic", doc).length;
-        return q ? [q + " questions", "", t ? t + " market stories this week" : ""] : "";
+        var q = $$(".ipx-qa details", doc).length;
+        return q ? [q + " questions", "", "this week in live prices"] : "";
       },
       "interview-simulator": function (doc) {
         var n = 0, k = {};
