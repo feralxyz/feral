@@ -145,7 +145,7 @@ Each builder returns the changing parts of one page (`collector/page-builders.ts
 
 Company pages (2,094): `bun collector/companies/build.ts [slug ...]`, run by deploy.yml daily, rewrites the price-linked parts in place from Yahoo's chart API (~15 min): quote, market value, P/E, price to book, yield, 52-week range, chart, returns vs sector and benchmark, risk, peers' P/E and yield. Multiples move with the price from `collector/companies/base.json` (the pages as copied, 4 Dec 2026), so they do not drift. Report figures (revenue, EPS, dividends a share, balance sheet) are not refreshed: they need Yahoo's signed-in endpoints. Yahoo has only one CSI 300 point, so the 211 China A-share pages show n/a for their benchmark (as before). JPL.NS has too little history and keeps its page.
 
-Not done yet: calendar (about 20 official schedules + earnings for ~3,000 companies).
+Calendar: the index (key `calendar`, hourly, `collector/calendar/calendar-index.ts`) rolls to the five weeks from the current New York week, taking the rows from the week pages (`calendar/week/<monday>/`). Not done yet: fetching the schedules themselves (about 20 official sources + earnings for ~3,000 companies), and the week pages' actuals. The week pages end with 28 Dec 2026, so from January the index shows fewer weeks until a schedule pipeline exists.
 
 ### Phase 5: decide later
 - account/ (sign in) and anything that needs a server or logins: not cloned so far
