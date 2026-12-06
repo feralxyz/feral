@@ -31,3 +31,6 @@ collector/data/
 
 # Cloudflare's local tool state
 .wrangler/
+
+# Supabase CLI scratch files
+supabase/.temp/

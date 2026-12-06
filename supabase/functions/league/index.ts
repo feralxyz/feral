@@ -53,6 +53,8 @@ const valued = (m: Market, pos: Record<string, number>, i: number) => {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+  // Without a real LEAGUE_SECRET anyone could compute the day's market from the public code: refuse to run.
+  if (SECRET.length < 16) { console.error("LEAGUE_SECRET is missing or too short"); return json({ error: "server" }); }
   try {
     const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
     const { data: auth } = await db.auth.getUser(token);

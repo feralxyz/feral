@@ -34,7 +34,7 @@ deletion, and the anonymous role being refused the internal functions.
    Make a random secret and store it in Supabase (it never goes in the repository):
 
    ```powershell
-   $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); supabase secrets set LEAGUE_SECRET=([Convert]::ToBase64String($b))
+   $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); $v = [Convert]::ToBase64String($b); supabase secrets set "LEAGUE_SECRET=$v"; Remove-Variable v, b
    ```
 
    ```powershell
