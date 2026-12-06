@@ -114,25 +114,6 @@
       b.addEventListener("pointerleave", function () { b.style.transform = ""; });
     });
 
-    /* custom cursor */
-    var C = null, D = null, mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-    if (FINE && !$("#cur")) {
-      C = body.appendChild(el("div", "rd-cur", "<span>Open</span>")); D = body.appendChild(el("div", "rd-dot"));
-      C.setAttribute("aria-hidden", "true"); D.setAttribute("aria-hidden", "true");
-      H.classList.add("rd-has-cur");
-      addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; if (e.pointerType !== "mouse") { C.classList.add("off"); D.classList.add("off"); } }, { passive: true });
-      d.addEventListener("pointerover", function (e) {
-        var t = e.target, native = t.closest && t.closest("canvas,.maplibregl-map,input,textarea,select,[contenteditable],.rd-native,iframe");
-        C.classList.toggle("off", !!native); D.classList.toggle("off", !!native);
-        var big = !native && t.closest && t.closest("main .btn,[data-cur],.dash-grid>li a,.ls__t");
-        C.classList.toggle("big", !!big);
-        if (big) $("span", C).textContent = big.getAttribute("data-cur") || "Open";
-        var link = !native && !big && t.closest && t.closest("a,button,summary,[role=tab],label");
-        C.style.width = C.style.height = link ? "54px" : ""; C.style.margin = link ? "-27px 0 0 -27px" : "";
-      });
-      d.addEventListener("mouseleave", function () { C.classList.add("off"); D.classList.add("off"); });
-      d.addEventListener("mouseenter", function () { C.classList.remove("off"); D.classList.remove("off"); });
-    }
 
     /* smooth wheel scrolling: the page glides to where the wheel sends it */
     var cur = scrollY, tgt = scrollY, smooth = false, maxY = 0, own = false;
@@ -188,7 +169,6 @@
       if (head && Math.abs(vel) > 1.5) head.classList.toggle("rd-hide", vel > 0 && y > hideAt);
       if (head && y < 10) head.classList.remove("rd-hide");
       if (word) { var r = word.getBoundingClientRect(); word.style.setProperty("--fill", Math.max(0, Math.min(1, (innerHeight - r.top) / (r.height * 0.9))).toFixed(3)); }
-      if (C) { cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2; C.style.transform = "translate3d(" + cx + "px," + cy + "px,0)"; D.style.transform = "translate3d(" + mx + "px," + my + "px,0)"; }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);

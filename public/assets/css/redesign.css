@@ -12,19 +12,6 @@ html{scroll-behavior:auto}
 .rd-vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.5))}
 .rd-prog{position:fixed;top:0;left:0;right:0;height:1px;z-index:31;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,rgba(255,255,255,.15),#fff);pointer-events:none}
 
-/* ---------- custom cursor (mouse only) ---------- */
-.rd-cur,.rd-dot{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;border-radius:50%;mix-blend-mode:difference;display:none}
-.rd-cur{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid #fff;transition:width .45s var(--rd-ease),height .45s var(--rd-ease),margin .45s var(--rd-ease),background .45s,opacity .3s}
-.rd-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff;transition:opacity .3s}
-.rd-cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
-.rd-cur span{position:absolute;inset:0;display:grid;place-items:center;font-size:.625rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .3s}
-.rd-cur.big span{opacity:1}
-.rd-cur.off,.rd-dot.off{opacity:0}
-@media (hover:hover) and (pointer:fine){
-  html.rd-has-cur body,html.rd-has-cur a,html.rd-has-cur button,html.rd-has-cur summary,html.rd-has-cur label{cursor:none}
-  html.rd-has-cur canvas,html.rd-has-cur .maplibregl-map,html.rd-has-cur input,html.rd-has-cur textarea,html.rd-has-cur select,html.rd-has-cur [contenteditable],html.rd-has-cur .rd-native{cursor:auto}
-  html.rd-has-cur .rd-cur,html.rd-has-cur .rd-dot{display:block}
-}
 
 /* ---------- header: frosted glass, rolling links, New York clock ---------- */
 .site-header{transition:background-color .5s,border-color .5s,transform .6s var(--rd-ease),-webkit-backdrop-filter .5s,backdrop-filter .5s}
@@ -92,4 +79,4 @@ a:hover>.rd-t>span{transform:translateY(-100%)}
   .rd-r{opacity:1;transform:none;filter:none;transition:none}
   .rd-word{--fill:1!important;transform:none}
 }
-@media print{.rd-grain,.rd-vig,.rd-prog,.rd-cur,.rd-dot,.rd-word{display:none!important}}
+@media print{.rd-grain,.rd-vig,.rd-prog,.rd-word{display:none!important}}

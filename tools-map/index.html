@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="The Feral engraved horse beside the line Markets, on the record.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/assets/css/redesign.css">
+<link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/assets/css/redesign.css"><link rel="stylesheet" href="/assets/css/hub.css">
 <link rel="alternate" type="application/rss+xml" title="Feral" href="https://feralmarkets.com/feed.xml">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"a[href$=\".pdf\"], a[download], a[target]"}}]},"eagerness":"moderate"}]}</script>
 </head>
@@ -60,14 +60,106 @@
   </div>
 </header>
 
-<main id="main" class="page">
-  <div class="wrap">
-    <header class="page__head">
-      <h1 class="page__title">Tools</h1>
-      <p class="lede">21 tools and simulators that run in your browser, and the leagues.</p>
-    </header>
-    <nav class="atoms" aria-label="Tools"><ol><li><a class="atoms__name" href="../lab/">Lab</a><p class="atoms__sub">11 tools: options, bonds, risk &amp; portfolio, valuation &amp; growth</p><ol><li data-key="options"><span class="atoms__theme">Options</span><ol><li><a href="../lab/options-payoff/">Options payoff diagram</a></li><li><a href="../lab/black-scholes/">Black-Scholes pricer</a></li></ol></li><li data-key="bonds"><span class="atoms__theme">Bonds</span><ol><li><a href="../lab/bond-calculator/">Bond price and duration</a></li><li><a href="../lab/yield-to-maturity/">Yield to maturity</a></li></ol></li><li data-key="risk"><span class="atoms__theme">Risk &amp; portfolio</span><ol><li><a href="../lab/portfolio-analyser/">Portfolio analyser</a></li><li><a href="../lab/risk-correlation/">Risk and correlation</a></li><li><a href="../lab/efficient-frontier/">Two-asset efficient frontier</a></li><li><a href="../lab/position-sizing/">Position size and value at risk</a></li></ol></li><li data-key="valuation"><span class="atoms__theme">Valuation &amp; growth</span><ol><li><a href="../lab/dcf/">Discounted cash flow</a></li><li><a href="../lab/compound-growth/">Compound growth</a></li><li><a href="../lab/real-return/">Real return after inflation</a></li></ol></li></ol></li><li><a class="atoms__name" href="../simulators/">Simulators</a><p class="atoms__sub">10 simulators: market replays, strategy games, leagues</p><ol><li data-key="replays"><span class="atoms__theme">Market replays</span><ol><li><a href="../simulators/trading-simulator/">Trading Simulator</a></li><li><a href="../simulators/trade-the-history/">Trade the History</a></li><li><a href="../simulators/panic-test/">Panic Test</a></li><li><a href="../simulators/name-the-crash/">Name the crash</a></li></ol></li><li data-key="games"><span class="atoms__theme">Strategy games</span><ol><li><a href="../simulators/your-fund/">Your fund</a></li><li><a href="../simulators/guess-the-fed/">Guess the Fed</a></li><li><a href="../simulators/portfolio-builder/">Portfolio Builder</a></li><li><a href="../simulators/recession-call/">Recession call</a></li><li><a href="../simulators/higher-or-lower/">Higher or lower</a></li><li><a href="../simulators/lump-sum-or-drip/">Lump sum or drip</a></li></ol></li><li data-key="leagues"><span class="atoms__theme">Leagues</span><ol><li><a href="../simulators/trading-simulator/?league=1">Today's session</a></li><li><a href="../leagues/">Divisions</a></li><li><a href="../leagues/?tab=all">Everyone</a></li><li><a href="../leagues/?tab=priv">Private leagues</a></li><li><a href="../leagues/?tab=hon">Honours</a></li></ol></li></ol></li></ol></nav>
+<main id="main" class="hub hub--tools" style="--tint:150,232,205">
+  <section class="hub-hero" aria-labelledby="hub-t">
+    <p class="hub-kick"><i aria-hidden="true"></i>Tools · they run in your browser</p>
+    <h1 class="hub-title" id="hub-t">Tools</h1>
+    <p class="hub-lede">Tools and simulators that run in your browser, and the leagues.</p>
+    <ul class="hub-stats"><li class="static"><b>20</b><span>tools and simulators</span></li><li class="static"><b>11</b><span>in the Lab</span></li><li class="static"><b>9</b><span>simulators</span></li><li class="static"><b>Free</b><span>in your browser</span></li></ul>
+    <span class="hub-cue" aria-hidden="true">Scroll</span>
+  </section>
+  <nav class="hub-index" aria-label="Tools"><ol><li><a href="#options">01<span>Options</span></a></li><li><a href="#bonds">02<span>Bonds</span></a></li><li><a href="#risk">03<span>Risk &amp; portfolio</span></a></li><li><a href="#valuation">04<span>Valuation &amp; growth</span></a></li><li><a href="#replays">05<span>Market replays</span></a></li><li><a href="#games">06<span>Strategy games</span></a></li><li><a href="#leagues">07<span>Leagues</span></a></li></ol></nav>
+  <div class="hub-chs">
+    <section class="hub-ch hub-ch--wide" id="options" aria-labelledby="options-h">
+      <div class="hub-ch__text">
+        <span class="hub-n" aria-hidden="true">01</span>
+        <h2 id="options-h"><a href="../lab/">Options</a></h2>
+        <p class="hub-ch__lede">Payoffs and prices for calls, puts and spreads.</p>
+      </div>
+      <ul class="hub-tools" role="list">
+        <li class="tl" style="--i:0"><a href="../lab/options-payoff/" style="position:absolute;inset:0;z-index:2" aria-label="Options payoff diagram"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 9-9"/><path d="M15 7h6v6"/></svg><b>Options payoff diagram</b><p data-live="tool" data-src="../lab/options-payoff/"></p><em>Open</em></li>
+        <li class="tl" style="--i:1"><a href="../lab/black-scholes/" style="position:absolute;inset:0;z-index:2" aria-label="Black-Scholes pricer"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 9-9"/><path d="M15 7h6v6"/></svg><b>Black-Scholes pricer</b><p data-live="tool" data-src="../lab/black-scholes/"></p><em>Open</em></li>
+      </ul>
+    </section>
+    <section class="hub-ch hub-ch--wide" id="bonds" aria-labelledby="bonds-h">
+      <div class="hub-ch__text">
+        <span class="hub-n" aria-hidden="true">02</span>
+        <h2 id="bonds-h"><a href="../lab/">Bonds</a></h2>
+        <p class="hub-ch__lede">Price, yield and duration.</p>
+      </div>
+      <ul class="hub-tools" role="list">
+        <li class="tl" style="--i:0"><a href="../lab/bond-calculator/" style="position:absolute;inset:0;z-index:2" aria-label="Bond price and duration"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><b>Bond price and duration</b><p data-live="tool" data-src="../lab/bond-calculator/"></p><em>Open</em></li>
+        <li class="tl" style="--i:1"><a href="../lab/yield-to-maturity/" style="position:absolute;inset:0;z-index:2" aria-label="Yield to maturity"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><b>Yield to maturity</b><p data-live="tool" data-src="../lab/yield-to-maturity/"></p><em>Open</em></li>
+      </ul>
+    </section>
+    <section class="hub-ch hub-ch--wide" id="risk" aria-labelledby="risk-h">
+      <div class="hub-ch__text">
+        <span class="hub-n" aria-hidden="true">03</span>
+        <h2 id="risk-h"><a href="../lab/">Risk &amp; portfolio</a></h2>
+        <p class="hub-ch__lede">Returns, correlation and how much to put on.</p>
+      </div>
+      <ul class="hub-tools" role="list">
+        <li class="tl" style="--i:0"><a href="../lab/portfolio-analyser/" style="position:absolute;inset:0;z-index:2" aria-label="Portfolio analyser"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg><b>Portfolio analyser</b><p data-live="tool" data-src="../lab/portfolio-analyser/"></p><em>Open</em></li>
+        <li class="tl" style="--i:1"><a href="../lab/risk-correlation/" style="position:absolute;inset:0;z-index:2" aria-label="Risk and correlation"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg><b>Risk and correlation</b><p data-live="tool" data-src="../lab/risk-correlation/"></p><em>Open</em></li>
+        <li class="tl" style="--i:2"><a href="../lab/efficient-frontier/" style="position:absolute;inset:0;z-index:2" aria-label="Two-asset efficient frontier"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg><b>Two-asset efficient frontier</b><p data-live="tool" data-src="../lab/efficient-frontier/"></p><em>Open</em></li>
+        <li class="tl" style="--i:3"><a href="../lab/position-sizing/" style="position:absolute;inset:0;z-index:2" aria-label="Position size and value at risk"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg><b>Position size and value at risk</b><p data-live="tool" data-src="../lab/position-sizing/"></p><em>Open</em></li>
+      </ul>
+    </section>
+    <section class="hub-ch hub-ch--wide" id="valuation" aria-labelledby="valuation-h">
+      <div class="hub-ch__text">
+        <span class="hub-n" aria-hidden="true">04</span>
+        <h2 id="valuation-h"><a href="../lab/">Valuation &amp; growth</a></h2>
+        <p class="hub-ch__lede">What a business is worth and what time does to money.</p>
+      </div>
+      <ul class="hub-tools" role="list">
+        <li class="tl" style="--i:0"><a href="../lab/dcf/" style="position:absolute;inset:0;z-index:2" aria-label="Discounted cash flow"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/></svg><b>Discounted cash flow</b><p data-live="tool" data-src="../lab/dcf/"></p><em>Open</em></li>
+        <li class="tl" style="--i:1"><a href="../lab/compound-growth/" style="position:absolute;inset:0;z-index:2" aria-label="Compound growth"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/></svg><b>Compound growth</b><p data-live="tool" data-src="../lab/compound-growth/"></p><em>Open</em></li>
+        <li class="tl" style="--i:2"><a href="../lab/real-return/" style="position:absolute;inset:0;z-index:2" aria-label="Real return after inflation"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/></svg><b>Real return after inflation</b><p data-live="tool" data-src="../lab/real-return/"></p><em>Open</em></li>
+      </ul>
+    </section>
+    <section class="hub-ch hub-ch--wide" id="replays" aria-labelledby="replays-h">
+      <div class="hub-ch__text">
+        <span class="hub-n" aria-hidden="true">05</span>
+        <h2 id="replays-h"><a href="../simulators/">Market replays</a></h2>
+        <p class="hub-ch__lede">Trade real market history, bar by bar.</p>
+      </div>
+      <ul class="hub-tools" role="list">
+        <li class="tl" style="--i:0"><a href="../simulators/trading-simulator/" style="position:absolute;inset:0;z-index:2" aria-label="Trading Simulator"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><b>Trading Simulator</b><p data-live="tool" data-src="../simulators/trading-simulator/"></p><em>Open</em></li>
+        <li class="tl" style="--i:1"><a href="../simulators/trade-the-history/" style="position:absolute;inset:0;z-index:2" aria-label="Trade the History"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><b>Trade the History</b><p data-live="tool" data-src="../simulators/trade-the-history/"></p><em>Open</em></li>
+        <li class="tl" style="--i:2"><a href="../simulators/panic-test/" style="position:absolute;inset:0;z-index:2" aria-label="Panic Test"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><b>Panic Test</b><p data-live="tool" data-src="../simulators/panic-test/"></p><em>Open</em></li>
+        <li class="tl" style="--i:3"><a href="../simulators/name-the-crash/" style="position:absolute;inset:0;z-index:2" aria-label="Name the crash"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><b>Name the crash</b><p data-live="tool" data-src="../simulators/name-the-crash/"></p><em>Open</em></li>
+      </ul>
+    </section>
+    <section class="hub-ch hub-ch--wide" id="games" aria-labelledby="games-h">
+      <div class="hub-ch__text">
+        <span class="hub-n" aria-hidden="true">06</span>
+        <h2 id="games-h"><a href="../simulators/">Strategy games</a></h2>
+        <p class="hub-ch__lede">Run a fund, call the Fed, read the economy.</p>
+      </div>
+      <ul class="hub-tools" role="list">
+        <li class="tl" style="--i:0"><a href="../simulators/your-fund/" style="position:absolute;inset:0;z-index:2" aria-label="Your fund"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><b>Your fund</b><p data-live="tool" data-src="../simulators/your-fund/"></p><em>Open</em></li>
+        <li class="tl" style="--i:1"><a href="../simulators/guess-the-fed/" style="position:absolute;inset:0;z-index:2" aria-label="Guess the Fed"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><b>Guess the Fed</b><p>Ten hidden months from the Fed's history since 1983. You see what the Fed saw. Will it cut, hold or hike?</p><em>Open</em></li>
+        <li class="tl" style="--i:2"><a href="../simulators/recession-call/" style="position:absolute;inset:0;z-index:2" aria-label="Recession call"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><b>Recession call</b><p data-live="tool" data-src="../simulators/recession-call/"></p><em>Open</em></li>
+        <li class="tl" style="--i:3"><a href="../simulators/higher-or-lower/" style="position:absolute;inset:0;z-index:2" aria-label="Higher or lower"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><b>Higher or lower</b><p data-live="tool" data-src="../simulators/higher-or-lower/"></p><em>Open</em></li>
+        <li class="tl" style="--i:4"><a href="../simulators/lump-sum-or-drip/" style="position:absolute;inset:0;z-index:2" aria-label="Lump sum or drip"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><b>Lump sum or drip</b><p data-live="tool" data-src="../simulators/lump-sum-or-drip/"></p><em>Open</em></li>
+      </ul>
+    </section>
+    <section class="hub-ch hub-ch--wide" id="leagues" aria-labelledby="leagues-h">
+      <div class="hub-ch__text">
+        <span class="hub-n" aria-hidden="true">07</span>
+        <h2 id="leagues-h"><a href="../leagues/">Leagues</a></h2>
+        <p class="hub-ch__lede">One session each weekday. Climb the divisions or start a private league.</p>
+      </div>
+      <ul class="hub-tools" role="list">
+        <li class="tl" style="--i:0"><a href="../simulators/trading-simulator/?league=1" style="position:absolute;inset:0;z-index:2" aria-label="Today's session"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8 21h8"/></svg><b>Today's session</b><em>Open</em></li>
+        <li class="tl" style="--i:1"><a href="../leagues/" style="position:absolute;inset:0;z-index:2" aria-label="Divisions"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8 21h8"/></svg><b>Divisions</b><em>Open</em></li>
+        <li class="tl" style="--i:2"><a href="../leagues/?tab=all" style="position:absolute;inset:0;z-index:2" aria-label="Everyone"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8 21h8"/></svg><b>Everyone</b><em>Open</em></li>
+        <li class="tl" style="--i:3"><a href="../leagues/?tab=priv" style="position:absolute;inset:0;z-index:2" aria-label="Private leagues"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8 21h8"/></svg><b>Private leagues</b><em>Open</em></li>
+        <li class="tl" style="--i:4"><a href="../leagues/?tab=hon" style="position:absolute;inset:0;z-index:2" aria-label="Honours"></a><svg class="tl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8 21h8"/></svg><b>Honours</b><em>Open</em></li>
+      </ul>
+    </section>
   </div>
+  <section class="hub-end" aria-label="Elsewhere on Feral"><p>Elsewhere on Feral</p><ul><li><a href="../markets/">Markets</a></li><li><a href="../research-map/">Research</a></li><li><a href="../hedge-fund-data/">Hedge Fund Data</a></li><li><a href="../crypto/">Crypto</a></li><li><a href="../careers/">Careers</a></li></ul></section>
 </main>
 
 <footer class="site-footer">
@@ -99,7 +191,8 @@
   </div>
 </footer>
 
-<script src="/assets/js/consent.js" defer></script><script src="/assets/js/site.js" defer></script><script src="/assets/js/space.js" defer></script><script src="/assets/js/tools-atoms.js" defer></script>
+<script src="/assets/js/consent.js" defer></script><script src="/assets/js/site.js" defer></script><script src="/assets/js/space.js" defer></script>
+<script src="/assets/js/hub.js" defer></script>
 <script src="/assets/js/motion.js" defer></script>
 </body>
 </html>
