@@ -1,12 +1,11 @@
 // The Connections panel's "the close" box (mk) and the latest close notes quoted for a subject (res.notes),
-// taken from the daily reports the collector writes (collector/reports/, saved in collector/data/reports/).
+// taken from the daily close notes (collector/reports/build.ts saves a summary of each in collector/reports/notes/).
 // Until a report exists the panel keeps what it had.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DATA_DIR } from "../lib";
 
-const DIR = join(DATA_DIR, "reports");
+const DIR = join(import.meta.dir, "..", "reports", "notes"); // committed by .github/workflows/reports.yml
 
 /** Words that mark a sentence as about the subject (for the quoted notes). */
 const TOPIC: Record<string, RegExp> = {

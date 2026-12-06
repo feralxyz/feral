@@ -179,8 +179,8 @@ async function oecdRates(): Promise<Rates> {
   }
 }
 
-export async function fxBuild() {
-  const t = Date.now();
+/** Two years of closes for every pair (unrounded) and the OECD rates. */
+export async function fxData(t = Date.now()) {
   const from = Math.floor((t - 2 * 366 * DAY) / 1000);
   const got = new Map<string, Map<string, number>>();
   for (const p of PAIRS) got.set(p.key, await yahooDaily(symOf(p.key), from));
@@ -190,10 +190,15 @@ export async function fxBuild() {
   const lastDay = sorted.at(-1)!;
   const start = `${Number(lastDay.slice(0, 4)) - 2}${lastDay.slice(4)}`;
   const dates = sorted.filter((d) => d >= start);
-  const raw = Object.fromEntries(PAIRS.map((p) => [p.key, dates.map((d) => got.get(p.key)!.get(d) ?? null)]));
-  const series = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, v.map((x) => (x == null ? null : Math.round(x * 1e6) / 1e6))]));
-  const rates = await oecdRates();
-  return { t, parts: fxParts({ dates, series }, rates, { dates, series: raw }) };
+  const raw: Hist = { dates, series: Object.fromEntries(PAIRS.map((p) => [p.key, dates.map((d) => got.get(p.key)!.get(d) ?? null)])) };
+  return { raw, rates: await oecdRates(), pairs: PAIRS };
+}
+
+export async function fxBuild() {
+  const t = Date.now();
+  const { raw, rates } = await fxData(t);
+  const series = Object.fromEntries(Object.entries(raw.series).map(([k, v]) => [k, v.map((x) => (x == null ? null : Math.round(x * 1e6) / 1e6))]));
+  return { t, parts: fxParts({ dates: raw.dates, series }, rates, raw) };
 }
 
 export const fxPage: PageBuilder = { key: "fx", everyMs: 2 * 3600_000, build: fxBuild };

@@ -1,0 +1,51 @@
+# Writes the daily close note and FX analysis after the US close (collector/reports/build.ts), commits them with the
+# archive, the search index and the watchlist breadth dashboard, then starts a deploy.
+# 22:30 UTC is 5:30 pm New York in winter and 6:30 pm in summer. A day with no new session
+# (a holiday) does nothing.
+
+name: Close note
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Session to (re)write, YYYY-MM-DD (blank: the latest)"
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: reports
+  cancel-in-progress: false
+
+jobs:
+  note:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Write the note and the FX analysis
+        run: bun collector/reports/build.ts ${{ github.event.inputs.date }} || echo "::warning::one of the two was not written, see the log above"
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "feral-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports fx collector/reports/notes dashboards/watchlist-breadth public/assets/js/search-index.js
+          if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Close note $(ls collector/reports/notes | sort | tail -1 | cut -d. -f1)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      # A push made with the workflow's own token does not start other workflows, so ask for the deploy.
+      - name: Deploy
+        if: steps.commit.outputs.changed == 'yes'
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
