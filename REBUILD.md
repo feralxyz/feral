@@ -32,7 +32,7 @@ Not legal advice. Before a public launch, especially one that earns money, have 
 | --- | --- |
 | ~~Legal notice and Privacy~~ | Done 6 Dec 2026: rewritten from scratch in a US style, with a short EU and UK section, listing only the services the site really uses. To do: publish the licence texts of the open-licence fonts and MapLibre with the site, and make hello@feralmarkets.com receive mail. |
 | ~~Break into Wall Street guide~~ | Done 6 Dec 2026: rewritten from scratch as "Getting into finance" (the old name is another company's brand), with its own `guide.css` and `guide.js`. `careers.js` and `wall-street-path.js` deleted. |
-| The 9 technicals pages | `break-into-wall-street/technicals/` |
+| ~~The 9 technicals pages~~ | Done 6 Dec 2026: new ideas, worked examples, questions and answers, built on `tech.css` and `tech.js` (progress saved as feral-tech-<topic>). `technicals.js` deleted. Old progress from the previous script is not carried over. |
 | Interview questions and model answers | `interview-prep/`, `interview-simulator/` |
 | Firm profiles | `firms/` |
 | Methodology and Data sources | `methodology/`, `sources/` |
@@ -58,7 +58,7 @@ Scripts in `public/assets/js/` (about 70, unchanged since copying):
 - Pages and charts: `home.js`, `home-live.js`, `markets.js`, `markets-config.js`, `calendar.js`,
   `calendar-next.js`, `centralbanks.js`, `fedrates.js`, `fx.js`, `recession.js`, `recession-seis.js`,
   `market-history.js`, `history-water.js`, `chart-of-the-day.js`, `notes-ribbon.js`, `library-map.js`,
-  `technicals.js`, `dashboard.js`, `dash-wall.js`, `world.js`, `globe.js`, `earth.js`, `earth-geo.js`,
+  `dashboard.js`, `dash-wall.js`, `world.js`, `globe.js`, `earth.js`, `earth-geo.js`,
   `banks-map.js`, `horizon.js`, `lens.js`, `tools-figure.js`, `space.js`, `page-tabs.js`
 - Companies and crypto: `company.js`, `company-go.js`, `profile.js`, `crypto-*.js` (8 files)
 - Site parts: `site.js`, `consent.js`, `account.js`, `connections.js`, `leagues.js`, `league-api.js`

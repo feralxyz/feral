@@ -1,0 +1,104 @@
+/* Technicals pages (/break-into-wall-street/technicals/*). Built on guide.css (.gd-sec, .gd-n, .gd-toc).
+   Key ideas, a step-through worked example, the practice deck (/assets/js/tech.js) and mistakes. */
+.tc .gd-toc a b{min-width:1.4em}
+.tc .gd-body>*{min-width:0}
+.tc-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.tc-meta li{padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.1);font-size:.75rem;color:var(--ink-3)}
+
+/* 01 key ideas */
+.tc-ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:k}
+.tc-ideas li{position:relative;padding:22px 22px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);counter-increment:k;transition:border-color .4s,background .4s}
+.tc-ideas li:hover{border-color:rgba(var(--gd-tint),.4);background:rgba(var(--gd-tint),.035)}
+.tc-ideas li:before{content:counter(k,decimal-leading-zero);display:block;margin-bottom:12px;font-size:.6875rem;letter-spacing:.14em;color:rgba(var(--gd-tint),.85)}
+.tc-ideas h3{margin:0 0 8px;font-size:1.0625rem;letter-spacing:-.01em}
+.tc-ideas p{margin:0;font-size:.9375rem;color:var(--ink-2)}
+
+/* 02 worked example */
+.tc-ex__set{margin:0 0 6px;font-size:1.125rem;color:#fff}
+.tc-ex__wrap{overflow-x:auto;margin:18px 0 0;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.3)}
+.tc-ex{width:100%;border-collapse:collapse;font-size:.9375rem}
+.tc-ex th,.tc-ex td{padding:11px 16px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.06)}
+.tc-ex thead th{border-top:0;font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.tc-ex tbody th{width:22%;font-weight:500;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--gd-tint),.9)}
+.tc-ex td{color:var(--ink-2)}
+.tc-ex .tc-v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}
+.tc-ex tr.tc-g td,.tc-ex tr.tc-g th{border-top-color:rgba(255,255,255,.16)}
+.tc-ex tr.tc-sum td{color:#fff;font-weight:600}
+.tc-ex--step tbody tr{transition:opacity .5s,filter .5s}
+.tc-ex--step tbody tr.off{opacity:.07;filter:blur(3px)}
+.tc-ex--step tbody tr.new td,.tc-ex--step tbody tr.new th{background:rgba(var(--gd-tint),.07)}
+.tc-ex__ctl{display:flex;gap:10px;margin:14px 0 0}
+.tc-ex__note{margin:16px 0 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(91,228,155,.25);background:rgba(91,228,155,.05);color:var(--ink);transition:opacity .6s}
+.tc-ex__note.off{opacity:.15}
+
+/* buttons */
+.tc-b{padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:none;font:inherit;font-size:.875rem;color:#fff;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.tc-b:hover:not(:disabled){background:rgba(255,255,255,.08)}
+.tc-b:disabled{opacity:.4;cursor:default}
+.tc-b--show,.tc-b--got{background:#fff;color:#000;border-color:#fff}
+.tc-b--show:hover,.tc-b--got:hover{background:rgb(var(--gd-tint))!important;border-color:rgb(var(--gd-tint))}
+.tc-b--again{border-color:rgba(255,176,102,.5);color:#ffc690}
+.tc-b:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* 03 practice deck */
+.tc-deck__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.tc-deck__f{display:flex;gap:2px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.35)}
+.tc-deck__f button{padding:7px 13px;border:0;border-radius:999px;background:none;font:inherit;font-size:.8125rem;color:var(--ink-3);cursor:pointer;transition:background .3s,color .3s}
+.tc-deck__f button:hover{color:#fff}
+.tc-deck__f button[aria-pressed=true]{background:#fff;color:#000}
+.tc-reset{padding:0;border:0;background:none;font:inherit;font-size:.8125rem;color:var(--ink-3);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.tc-reset:hover{color:#fff}
+.tc-dots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tc-dots i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.1);transition:background .4s}
+.tc-dots i.got{background:#5be49b}.tc-dots i.again{background:#ffb066}
+.tc-dots i.at{box-shadow:0 0 0 1px #fff}
+.tc-prog{margin:0 0 16px;font-size:.8125rem;color:var(--ink-3)}
+.tc-card{min-height:280px;padding:clamp(22px,3vw,40px);border-radius:24px;border:1px solid rgba(var(--gd-tint),.22);
+  background:radial-gradient(120% 90% at 0 0,rgba(var(--gd-tint),.09),transparent 60%),rgba(0,0,0,.4)}
+.tc-card__meta{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 18px;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.tc-card__mk.got{color:#7debb0}.tc-card__mk.again{color:#ffc690}
+.tc-card__q{max-width:44rem;margin:0 0 18px;font-size:clamp(1.25rem,2.2vw,1.625rem);line-height:1.3;letter-spacing:-.02em;color:#fff}
+.tc-card__hint{margin:0 0 22px;color:var(--ink-3);font-size:.9375rem}
+.tc-card__a{max-width:46rem;margin:0 0 22px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.1);animation:tc-in .5s var(--gd-e)}
+.tc-card__a p{margin:0 0 10px;color:var(--ink-2);line-height:1.6}
+.tc-card__btns{display:flex;flex-wrap:wrap;gap:10px}
+.tc-card__empty{margin:0;color:var(--ink-3)}
+.tc-follow{color:var(--ink-3)!important;font-size:.9375rem}
+.tc-follow b{color:rgba(var(--gd-tint),.95);font-weight:500}
+@keyframes tc-in{from{opacity:0;transform:translateY(6px)}}
+.tc-seeall{margin:16px 0 0;padding:0;border:0;background:none;font:inherit;font-size:.875rem;color:var(--ink-2);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.tc-seeall:hover{color:#fff}
+
+/* the full list (no script, or "see every question") */
+.tc-list{display:grid;gap:0;margin:18px 0 0;padding:0;list-style:none;counter-reset:q}
+.tc-list li{padding:18px 0;border-top:1px solid rgba(255,255,255,.08);counter-increment:q}
+.tc-list .tc-q{margin:0 0 8px;color:#fff;font-weight:600}
+.tc-list .tc-q:before{content:counter(q) ".  ";color:rgba(var(--gd-tint),.85);font-weight:500}
+.tc-list .tc-a p{margin:0 0 8px;color:var(--ink-2)}
+.tc-lv{margin-left:8px;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.15);font-size:.625rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);vertical-align:2px}
+
+/* 04 mistakes */
+.tc-miss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.tc-miss li{position:relative;padding:16px 18px 16px 46px;border-radius:16px;border:1px solid rgba(255,138,126,.18);background:rgba(255,138,126,.035);font-size:.9375rem;line-height:1.5;color:var(--ink-2)}
+.tc-miss li:before{content:"";position:absolute;left:18px;top:21px;width:12px;height:2px;background:#ff8a7e;box-shadow:0 0 8px rgba(255,138,126,.6)}
+
+/* pager */
+.tc-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tc-pager a{display:grid;gap:4px;padding:20px 22px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(8,9,11,.55);text-decoration:none;color:#fff;transition:border-color .4s,transform .6s var(--gd-e)}
+.tc-pager a:hover{border-color:rgba(var(--gd-tint),.5);transform:translateY(-3px)}
+.tc-pager span{font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.tc-pager b{font-size:1.25rem;letter-spacing:-.02em}
+.tc-pager a:last-child{text-align:right}
+
+@media (max-width:900px){
+  .tc-ex thead{display:none}
+  .tc-ex tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.06)}
+  .tc-ex tbody tr.tc-g{border-top-color:rgba(255,255,255,.16)}
+  .tc-ex tbody th,.tc-ex tbody td{padding:0;border:0;background:none!important}
+  .tc-ex tbody th{grid-column:1/-1;width:auto;margin-top:4px}
+  .tc-ex tbody th:empty{display:none}
+  .tc-ex tbody tr.new{background:rgba(var(--gd-tint),.07)}
+  .tc-pager{grid-template-columns:minmax(0,1fr)}
+  .tc-pager a:last-child{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.tc-ex--step tbody tr,.tc-ideas li,.tc-pager a{transition:none}.tc-card__a{animation:none}}
