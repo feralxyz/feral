@@ -36,7 +36,7 @@ Not legal advice. Before a public launch, especially one that earns money, have 
 | ~~Interview questions and model answers~~ | Done 6 Dec 2026: Interview Prep rebuilt around live weekly prices from /api/quote (which now also returns the week's change) with rule-based prompts, a one-minute answer frame and 36 new questions by desk; the simulator rebuilt (`sim.js`, `ip.css`) on the technicals and Interview Prep questions. `interview-sim.js` and `interview-clock.js` deleted. |
 | ~~Firm profiles~~ | Done 6 Dec 2026: rebuilt by `scripts/build-firms.ts` from the Recruiting calendar, with Feral's own one-line profiles (`scripts/firm-profiles.ts`), `firm-list.css` and `firm-list.js`. `firms.js` deleted. The calendar's programme list itself (names, dates, links) came with the copy: re-check it against the firms' sites. |
 | ~~Methodology and Data sources~~ | Done 6 Dec 2026: rewritten from scratch to match what the code does now (fixed-rule notes with no review queue, real refresh times from the workflows and the scheduler, every source the collectors call), with `msrc.css`. |
-| Market history episodes | `market-history/` (37 pages) |
+| ~~Market history episodes~~ | Done 6 Dec 2026: every episode story rewritten (36 S&P 500, 8 Euro Stoxx 50, 14 Nikkei 225; the Nasdaq reuses the S&P texts) in `scripts/episodes.ts` and applied by `scripts/apply-episodes.ts` to the 37 pages, both simulators and the search index, with new introductions, "Play it" and "How the figures are measured" text. |
 | Page introductions everywhere | the opening paragraph and section text of every section page |
 | Old reports written by their site | `reports/`, `chart-of-the-day/`, `fx/` dated before your collectors took over (about 170 pages). Delete, or rebuild from your own data. |
 
