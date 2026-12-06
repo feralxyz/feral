@@ -30,7 +30,7 @@ Not legal advice. Before a public launch, especially one that earns money, have 
 
 | What | Pages |
 | --- | --- |
-| Legal notice and Privacy | `legal/`, `privacy/`. They describe the original owner's situation: Spanish law, the Spanish data authority, Google Analytics measurement that no longer happens. Need your own details and where you are based. |
+| ~~Legal notice and Privacy~~ | Done 6 Dec 2026: rewritten from scratch in a US style, with a short EU and UK section, listing only the services the site really uses. To do: publish the licence texts of the open-licence fonts and MapLibre with the site, and make hello@feralmarkets.com receive mail. |
 | Break into Wall Street guide and the 9 technicals pages | `break-into-wall-street/` (10 pages) |
 | Interview questions and model answers | `interview-prep/`, `interview-simulator/` |
 | Firm profiles | `firms/` |
