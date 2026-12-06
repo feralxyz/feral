@@ -17,12 +17,14 @@ Not legal advice. Before a public launch, especially one that earns money, have 
 - Legal and Privacy no longer name the original site's owner as Feral's publisher.
 - Checked: no page or script calls their servers. The company data and news lookups use your own `/api`.
 
-## Their brand: replace first
+## Their brand (done, 6 Dec 2026)
 
-| What | Where | Note |
-| --- | --- | --- |
-| The rearing-horse logo | `public/assets/feral-mark-light.png`, `feral-mark-dark.png`, `feral-horse.png`, `horse-particles.webp`, `og-image.png`, `apple-touch-icon.png`, `favicon-32.png`, `favicon-48.png` | Their logo, renamed. A brand mark is also a trademark question, not only copyright. |
-| The line "Markets, on the record." | home page, `og-image.png`, link-preview text | Their tagline. |
+- Their rearing-horse logo is replaced everywhere by Feral's own mark: a hollow candlestick shaped into an F,
+  its top bar breaking upward into an arrow (header, footer, home page particles, link-preview image,
+  report pages). The tab and phone icons use the same F cut out of a solid tile.
+- Their tagline "Markets, on the record." is now "Markets, untamed." (home page, link-preview image and text).
+- Left for the writing rewrite: the Leagues divisions are named after a horse's gaits (Walk, Trot, Canter,
+  Gallop, Feral), and "on the record" still appears in some page text.
 
 ## Their writing: rewrite from scratch
 
