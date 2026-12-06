@@ -71,7 +71,7 @@
 - Page-folder files (logo.png per company/coin, data.js per hedge-fund-data detail page) live in public/<page>/
 - Tested in the browser: one page of every template, no failed loads or script errors
 - Build: `vite build` handles all pages (~12 s for 1,300)
-- Still from the live site: leagues sign-in (Supabase): Phase 5. (hedge-fund-data detail pages and company data now come from our own collectors and /api.)
+- Still from the live site until the new Supabase project exists: sign-in and leagues (backend ready in `supabase/`). (hedge-fund-data detail pages and company data now come from our own collectors and /api.)
 
 ### Own data pipeline (Option C, chosen 2026-12-05)
 
@@ -115,7 +115,7 @@ Each hedge-fund-data/<x>/ page's data.js (window.HFDATA) is rebuilt by `collecto
 | Insiders | the Insiders tile's SEC day files (full trade lists, day files v2) + USAspending contracts ≥ $10m | every run | |
 | Ships | PortWatch chokepoints | 6 h | live AIS ship positions (no free feed), kept |
 
-Later: live-markets `cx.js` built from the same data.
+Live-markets `cx.js` is built from the same data every 3 hours (`collector/cx/`), served from KV `cx` by `functions/hedge-fund-data/_middleware.ts`.
 
 ### Crypto coin pages (2026-12-05)
 
@@ -135,17 +135,21 @@ Each builder returns the changing parts of one page (`collector/page-builders.ts
 | crypto/prices, exchanges, derivatives, network | CoinGecko (free), others | 25 min–3 h | |
 | crypto/stablecoins | DefiLlama | 3 h | dollar coins only |
 | crypto/bitcoin | Coin Metrics, mempool.space, Yahoo | 25 min | portfolio within $1 of the old page |
-| fx | Yahoo (40 pairs), OECD 3-month rates | 2 h | the 29 dated daily analyses are written notes: not rebuilt |
+| fx | Yahoo (40 pairs), OECD 3-month rates | 2 h | a dated daily analysis is written after each session (`collector/reports/fx-note.ts`) |
 | fed-rates | FRED, Fed FOMC calendar, CME fed funds futures (Yahoo ZQ) | 25 min | |
 | recession-watch | FRED | 6 h | |
 | central-banks | BIS, FRED, ECB, Bank of England, Fed | 6 h | ECB/BoE/BoJ meeting dates fixed in `collector/fed/cb-meta.json`: add 2027 dates when published |
-| dashboards (8 of 9) | Yahoo, FRED | 2–12 h | watchlist-breadth not rebuilt (counts from the written close notes); the index tiles are drawn from the other eight's saved data (`collector/dash/index-tiles.ts`) |
+| dashboards (8 of 9) | Yahoo, FRED | 2–12 h | watchlist-breadth gets a new session from each close note (`collector/reports/breadth.ts`); the index tiles are drawn from the other eight's saved data (`collector/dash/index-tiles.ts`) |
 | market-history (index + since-2024 episode) | Yahoo ^GSPC | 6 h | the 35 past episodes are fixed |
 | world | Yahoo (50 indices + currencies) | 2 h | bond yields, GDP, inflation, unemployment held in `collector/world/meta.json` (not refreshed yet: OECD/World Bank/IMF); Yahoo stopped updating ^MERV on 16 Oct 2026, so Argentina keeps its last figures |
 
 Company pages (2,094): `bun collector/companies/build.ts [slug ...]`, run by deploy.yml daily, rewrites the price-linked parts in place from Yahoo's chart API (~15 min): quote, market value, P/E, price to book, yield, 52-week range, chart, returns vs sector and benchmark, risk, peers' P/E and yield. Multiples move with the price from `collector/companies/base.json` (the pages as copied, 4 Dec 2026), so they do not drift. Report figures (revenue, EPS, dividends a share, balance sheet) are not refreshed: they need Yahoo's signed-in endpoints. Yahoo has only one CSI 300 point, so the 211 China A-share pages show n/a for their benchmark (as before). JPL.NS has too little history and keeps its page.
 
-Calendar: the index (key `calendar`, hourly, `collector/calendar/calendar-index.ts`) rolls to the five weeks from the current New York week, taking the rows from the week pages (`calendar/week/<monday>/`). Not done yet: fetching the schedules themselves (about 20 official sources + earnings for ~3,000 companies), and the week pages' actuals. The week pages end with 28 Dec 2026, so from January the index shows fewer weeks until a schedule pipeline exists.
+Calendar: the index (key `calendar`, hourly, `collector/calendar/calendar-index.ts`) rolls to the five weeks from the current New York week, taking the rows from the week pages (`calendar/week/<monday>/`). The week pages are refreshed daily by `.github/workflows/calendar.yml` (`collector/calendar/build.ts`, sources in `sources.ts`): FRED release dates (BLS, Census, BEA, G.17, DOL, UMich) with previous figures, TreasuryDirect, the Fed calendar and FOMC, ECB/BoE/BoJ (`cb-meta.json`), Eurostat, ONS, market-structure rules, Yahoo earnings for the 2,084 company pages. Kept as they were (no fetcher yet): S&P Global PMIs, ISM, China's statistics bureau, ECB speeches, one-off events. Actuals: filled for FRED-covered US releases; earnings EPS actuals and first-session moves are not filled.
+
+Close notes and FX analyses: written after every US session by `.github/workflows/reports.yml` (`collector/reports/build.ts`), rule-based (no language model).
+
+Accounts and Leagues: our own Supabase backend in `supabase/` (schema + `league` edge function, see `supabase/README.md`). The pages still point at the old project until the new one is created and `bun collector/supabase-config.ts <url> <publishable key>` is run.
 
 ### Phase 5: decide later
 - account/ (sign in) and anything that needs a server or logins: not cloned so far
@@ -155,7 +159,7 @@ Calendar: the index (key `calendar`, hourly, `collector/calendar/calendar-index.
 ## Notes
 
 - crypto-globe.js loads `/assets/crypto/earth-{day,night,clouds}.jpg` at runtime (downloaded by hand)
-- connections.js (live-markets) loads `/hedge-fund-data/cx.js` at runtime: a DAILY data snapshot, saved in public/hedge-fund-data/cx.js as of 2026-12-05. It goes stale; it also points news lookups at the live site's API (andra-profile-api ... workers.dev)
+- connections.js (live-markets) loads `/hedge-fund-data/cx.js` at runtime: rebuilt every 3 hours (see above); it still points news lookups at the live site's API (andra-profile-api ... workers.dev)
 - hedge-fund-data/ headline numbers are baked into the HTML on the day it was imported
 - companies/go/ forwards to companies/ (Phase 4)
 - site.js patched: search index path `assets/search-index.js` -> `assets/js/search-index.js`; search-index.js in public/assets/js
