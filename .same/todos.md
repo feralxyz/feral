@@ -139,7 +139,7 @@ Each builder returns the changing parts of one page (`collector/page-builders.ts
 | fed-rates | FRED, Fed FOMC calendar, CME fed funds futures (Yahoo ZQ) | 25 min | |
 | recession-watch | FRED | 6 h | |
 | central-banks | BIS, FRED, ECB, Bank of England, Fed | 6 h | ECB/BoE/BoJ meeting dates fixed in `collector/fed/cb-meta.json`: add 2027 dates when published |
-| dashboards (8 of 9) | Yahoo, FRED | 2–12 h | watchlist-breadth not rebuilt (counts from the written close notes); dashboards/index.html tiles (sparklines, summaries) not rebuilt yet |
+| dashboards (8 of 9) | Yahoo, FRED | 2–12 h | watchlist-breadth not rebuilt (counts from the written close notes); the index tiles are drawn from the other eight's saved data (`collector/dash/index-tiles.ts`) |
 | market-history (index + since-2024 episode) | Yahoo ^GSPC | 6 h | the 35 past episodes are fixed |
 | world | Yahoo (50 indices + currencies) | 2 h | bond yields, GDP, inflation, unemployment held in `collector/world/meta.json` (not refreshed yet: OECD/World Bank/IMF); Yahoo stopped updating ^MERV on 16 Oct 2026, so Argentina keeps its last figures |
 
