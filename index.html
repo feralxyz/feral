@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feral: markets research platform</title>
 <meta name="description" content="Feral is a markets research platform: dashboards, quant tools, an economic calendar, a daily close note, research and a guide to breaking into Wall Street.">
 <meta name="theme-color" content="#000000">
@@ -11,6 +11,8 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="canonical" href="https://feralmarkets.com/">
+<meta property="og:url" content="https://feralmarkets.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Feral">
 <meta property="og:title" content="Feral: markets research platform">
@@ -22,36 +24,125 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/src/styles/home.css">
-<link rel="stylesheet" href="/src/styles/markets.css">
+<link rel="stylesheet" href="/assets/css/redesign.css">
+<link rel="stylesheet" href="/src/styles/home-redesign.css">
 <link rel="preload" href="/assets/horse-particles.webp" as="image" type="image/webp">
 <script>(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("opening");try{if(sessionStorage.getItem("feral-opened"))d.classList.add("opening--quick")}catch(e){}setTimeout(function(){d.classList.add("is-live")},4000)})();</script>
-<noscript><style>.statement .w{color:var(--ink)}</style></noscript>
+<noscript><style>.statement .w{color:var(--ink)}[data-r]{opacity:1!important;transform:none!important;filter:none!important}.split-w>span{transform:none!important}</style></noscript>
 </head>
 <body data-base="" data-ga="local">
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="scene" aria-hidden="true"></canvas>
-<header class="bar"><a class="brand" href="#top" aria-label="Feral, home"><img src="/assets/feral-mark-dark.png" alt="" width="140" height="160"><span>Feral</span></a>
-<nav class="nav" aria-label="Sections"><a href="#markets">Markets</a><a href="#research">Research</a><a href="#hedge-fund-data">Hedge Fund Data</a><a href="#tools">Tools</a><a href="#crypto">Crypto</a><a href="#careers">Careers</a><a href="contact/">Contact</a><a href="account/"><span class="acct-out">Sign in</span><span class="acct-in">Account</span></a></nav><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
-<nav class="sheet" id="sheet" aria-label="Menu"><a href="#markets">Markets</a><a href="#research">Research</a><a href="#hedge-fund-data">Hedge Fund Data</a><a href="#tools">Tools</a><a href="#crypto">Crypto</a><a href="#careers">Careers</a><a href="contact/">Contact us</a><a href="account/"><span class="acct-out">Sign in</span><span class="acct-in">Account</span></a></nav>
-<nav class="rail" aria-label="Page sections"><a href="#top" aria-label="Top"></a><a href="#record" aria-label="The record"></a><a href="#markets" aria-label="Markets"></a><a href="#research" aria-label="Research"></a><a href="#hedge-fund-data" aria-label="Hedge Fund Data"></a><a href="#tools" aria-label="Tools"></a><a href="#crypto" aria-label="Crypto"></a><a href="#careers" aria-label="Careers"></a><a href="#contact" aria-label="Contact"></a></nav>
+<div class="vig" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<header class="bar" id="bar"><a class="brand" href="#top" aria-label="Feral, home"><img src="/assets/feral-mark-dark.png" alt="" width="140" height="160"><span>Feral</span></a>
+<div class="clock num" aria-hidden="true"><i class="pulse red" id="clockdot"></i><span>New York <b id="nyt">--:--:--</b></span><span id="mkt"></span></div>
+<nav class="nav" aria-label="Sections"><a href="markets/">Markets</a><a href="research-map/">Research</a><a href="hedge-fund-data/">Hedge Fund Data</a><a href="tools-map/">Tools</a><a href="crypto/">Crypto</a><a href="careers/">Careers</a><a href="account/"><span class="acct-out">Sign in</span><span class="acct-in">Account</span></a><a class="cta" href="leagues/">Play Leagues</a></nav><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
+<nav class="sheet" id="sheet" aria-label="Menu"><a href="markets/">Markets</a><a href="research-map/">Research</a><a href="hedge-fund-data/">Hedge Fund Data</a><a href="tools-map/">Tools</a><a href="crypto/">Crypto</a><a href="careers/">Careers</a><a href="leagues/">Leagues</a><a href="contact/">Contact us</a><a href="account/"><span class="acct-out">Sign in</span><span class="acct-in">Account</span></a></nav>
+<nav class="rail" aria-label="Page sections"><a href="#top" aria-label="Top"></a><a href="#record" aria-label="The record"></a><a href="#markets" aria-label="Markets"></a><a href="#data" aria-label="Hedge Fund Data"></a><a href="#calendar" aria-label="Calendar"></a><a href="#crypto" aria-label="Crypto"></a><a href="#play" aria-label="Leagues"></a><a href="#more" aria-label="Research, tools and careers"></a><a href="#contact" aria-label="Contact"></a></nav>
+
 <main id="main">
-<section class="sec sec--hero" id="top" data-shape="0"><div class="sec__in"><h1>Markets, on the record.</h1></div>
-<div class="home-tape"><a class="home-tape__go" href="live-markets/">Live Markets<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
-<div class="tv tv--tape" data-tv="tape" data-tv-defer><div class="tv__frame" role="group" aria-label="Live quotes, from TradingView"></div></div>
-<a class="home-tape__hit" href="live-markets/" tabindex="-1" aria-hidden="true"></a></div></section>
+<section class="sec sec--hero" id="top" data-shape="0">
+  <div class="sec__in">
+    <a class="kick" href="reports/" id="kick"><i class="pulse red"></i><span class="lbl" data-scr id="kickT">Daily close note · every trading day</span></a>
+    <h1>Markets,<br>on the record.</h1>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span class="lbl">Scroll</span><i></i></div>
+  <div class="tape" aria-label="Moves at the last close"><div class="tape__t" id="tape"></div></div>
+</section>
+
 <section class="sec statement" id="record" data-shape="0"><p class="state"><span class="w">What</span> <span class="w">moved,</span> <span class="w">and</span> <span class="w">why.</span> <span class="w">Every</span> <span class="w">trading</span> <span class="w">day,</span> <span class="w">after</span> <span class="w">the</span> <span class="w">New</span> <span class="w">York</span> <span class="w">close.</span></p></section>
-<section class="sec sec--l" id="markets" data-shape="1"><div class="sec__in"><h2>Markets</h2><ul class="links"><li><a href="markets/">All markets, on one map</a></li></ul></div></section>
-<section class="sec sec--l" id="research" data-shape="2"><div class="sec__in"><h2>Research</h2><ul class="links"><li><a href="research-map/">All research, on one map</a></li></ul></div></section>
-<section class="sec sec--l" id="hedge-fund-data" data-shape="3"><div class="sec__in"><h2>Hedge Fund Data</h2><ul class="links"><li><a href="hedge-fund-data/">Eight kinds of alternative data, on one map of the world</a></li></ul></div></section>
-<section class="sec sec--l" id="tools" data-shape="4"><div class="sec__in"><h2>Tools</h2><ul class="links"><li><a href="tools-map/">All tools, on one map</a></li></ul></div></section>
-<section class="sec sec--l" id="crypto" data-shape="5"><div class="sec__in"><h2>Crypto</h2><ul class="links"><li><a href="crypto/">All of Crypto, around the Earth</a></li></ul></div></section>
-<section class="sec sec--l" id="careers" data-shape="6"><div class="sec__in"><h2>Careers</h2><ul class="links"><li><a href="careers/">Everything for a career in markets, on one map</a></li></ul></div></section>
-<section class="sec sec--end" id="contact" data-shape="7"><div class="sec__in"><h2>On the record, every trading day.</h2>
-<a class="go" href="contact/">Contact us<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+
+<div class="band" aria-hidden="true"><div class="band__t" data-band="1"><span><em>Markets</em> on the record — Markets <em>on the record</em> — </span><span><em>Markets</em> on the record — Markets <em>on the record</em> — </span></div></div>
+
+<section class="sec sec--l" id="markets" data-shape="1"><div class="sec__in">
+  <div class="idx lbl" data-r data-scr>01 — Markets</div>
+  <h2 data-split>The close, in one read.</h2>
+  <article class="card note mt" data-r style="--i:2">
+    <div class="note__top lbl"><span><i class="pulse red" id="noteDot"></i><span data-scr id="noteDate">Close note</span></span><span class="num">16:00 ET</span></div>
+    <h3><a href="reports/" id="noteLink" data-cur="Read">The latest close note</a></h3>
+    <p id="noteLede">What moved, and why, after every New York close.</p>
+    <div class="meter">
+      <div><span class="lbl">Risk score</span><b class="num" id="risk">–</b><div class="gauge"><i id="gaugeI"></i></div><span class="lbl" id="riskL" style="display:block;margin-top:10px"></span></div>
+      <div><span class="lbl">Breadth</span><b class="num" id="breadth">–</b></div>
+      <div><span class="lbl">US 10Y</span><b class="num" id="ust">–</b></div>
+    </div>
+    <div class="note__px"><div><span class="lbl">S&amp;P 500 · hover the chart</span><div class="big num" id="spxLast">–</div></div><span class="chg num" id="spxChg"></span></div>
+    <div class="chart rd-native" id="spxchart"><div id="spxSpark" data-area data-end style="height:100%"></div><i class="xh"></i><i class="pt"></i><div class="tip num"></div></div>
+  </article>
+  <div class="rows" data-r style="--i:3" id="rows"></div>
+  <a class="go" href="reports/" data-r style="--i:4">All close notes<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
+</div></section>
+
+<div class="band" aria-hidden="true"><div class="band__t" data-band="-1"><span>Ships — <em>Satellites</em> — Jets — <em>Power</em> — Insiders — <em>Attention</em> — </span><span>Ships — <em>Satellites</em> — Jets — <em>Power</em> — Insiders — <em>Attention</em> — </span></div></div>
+
+<section class="sec sec--l sec--wide" id="data" data-shape="3"><div class="sec__in">
+  <div class="idx lbl" data-r data-scr>02 — Hedge Fund Data</div>
+  <h2 data-split>Watch the world, not the screen.</h2>
+  <p class="sub" data-r style="--i:2">Ships, satellites, private jets, power grids and insiders: eight live signals, refreshed every 30 minutes.</p>
+  <div class="tiles mt" id="tiles"></div>
+</div></section>
+
+<section class="sec sec--l" id="calendar" data-shape="2"><div class="sec__in">
+  <div class="idx lbl" data-r data-scr>03 — Calendar</div>
+  <h2 data-split>The events that move markets.</h2>
+  <div class="tl" id="tl"></div>
+  <a class="go" href="calendar/" data-r style="--i:8">Full calendar<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
+</div></section>
+
+<section class="sec sec--l" id="crypto" data-shape="5"><div class="sec__in">
+  <div class="idx lbl" data-r data-scr>04 — Crypto</div>
+  <h2 data-split>Every coin, around the Earth.</h2>
+  <a class="card coin mt" href="crypto/bitcoin/" data-r data-cur="Open" style="--i:2">
+    <div><span class="lbl">Bitcoin · BTC</span><div class="big num" id="btcPx">–</div></div>
+    <div style="align-self:end;text-align:right"><span class="lbl">24 hours</span><div style="margin-top:8px"><span class="chg num" id="btcChg"></span></div></div>
+    <div class="foot2"><span>Prices, exchanges, derivatives, the network and stablecoins.</span><span class="lbl" style="color:var(--ink)">Open →</span></div>
+  </a>
+  <a class="go" href="crypto/" data-r style="--i:3">All of Crypto<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
+</div></section>
+
+<div class="band" aria-hidden="true"><div class="band__t" data-band="1"><span><em>Beat the market</em> — every day — <em>Beat the market</em> — every day — </span><span><em>Beat the market</em> — every day — <em>Beat the market</em> — every day — </span></div></div>
+
+<section class="sec sec--l" id="play" data-shape="4"><div class="sec__in">
+  <div class="idx lbl" data-r data-scr>05 — Leagues</div>
+  <h2 data-split>One session. Eight minutes. Every day.</h2>
+  <div class="card play mt" data-r style="--i:2">
+    <div class="play__top">
+      <span class="lbl">A full market day, scored against the S&amp;P 500</span>
+      <h3>Trade it before your coffee cools.</h3>
+      <p>One session each weekday. Climb the divisions, or start a private league with friends. Free.</p>
+    </div>
+    <div class="sim" aria-hidden="true"><canvas id="sim"></canvas>
+      <div class="hud num"><div><span class="lbl">You</span><br><b id="simYou">+0.00%</b></div><div style="text-align:center"><span class="lbl">Clock</span><br><b id="simClk">9:30</b></div><div style="text-align:right"><span class="lbl">S&amp;P 500</span><br><b id="simIdx">+0.00%</b></div></div>
+      <span class="lbl demo">Demo replay</span>
+    </div>
+    <div class="play__bot">
+      <a class="btn" href="leagues/" data-cur="Play">Play today's session<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      <div class="stats3"><div><span class="lbl">Session</span><b>8 min</b></div><div><span class="lbl">Start</span><b class="num">$100k</b></div><div><span class="lbl">Leverage</span><b class="num">2×</b></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec sec--l sec--wide" id="more" data-shape="6"><div class="sec__in">
+  <div class="idx lbl" data-r data-scr>06 — Research, tools, careers</div>
+  <h2 data-split>Go deeper.</h2>
+  <div class="learn mt">
+    <a class="card" href="research-map/" data-r data-cur="Open" style="--i:2"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg></span><b>Research</b><span>Close notes, weekly reviews, chart of the day and the library.</span></a>
+    <a class="card" href="tools-map/" data-r data-cur="Open" style="--i:3"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-3 3 2 4-5"/></svg></span><b>Tools</b><span>Simulators, dashboards, screeners and calculators.</span></a>
+    <a class="card" href="careers/" data-r data-cur="Open" style="--i:4"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-6 10 6"/></svg></span><b>Careers</b><span>Everything for breaking into Wall Street, on one map.</span></a>
+  </div>
+</div></section>
+
+<section class="sec sec--end" id="contact" data-shape="7"><div class="word" id="word" aria-hidden="true">FERAL</div><div class="sec__in"><h2>On the record, every trading day.</h2>
+<a class="go" href="contact/" data-cur="Say hi">Contact us<svg class="arr" viewBox="0 0 64 10" aria-hidden="true"><path d="M0 5h62M57 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
 <footer class="foot"><span>&copy; 2026 Feral</span><span><a href="legal/">For information only. Not investment advice.</a> &middot; <a href="privacy/">Privacy and cookies</a> &middot; <a href="privacy/#storage" data-ck-open>Cookie settings</a></span></footer></section>
 </main>
+
 <script type="application/json" id="home-data">{"spx":[7641.16,7674.37,7652.86,7677.28,7675.7,7730.99,7711.76,7631.47,7747.71,7673.52,7636.36,7591.7,7619.98,7585.73,7551.81,7637.76,7650.5,7764.7,7764.64,7706.03,7704.13,7743.41,7683.69,7670.84,7651.54,7666.45,7722.72,7773.95,7818.93,7765.36,7811.54,7807.24,7718.94,7744.06,7659.44,7712.57,7757.17,7663.43,7623.68,7676.77,7722.6,7743.98,7720.39,7580.07,7541.4,7568.92,7688.62,7353.73,7376.86,7549.94,7520.93,7619.38,7592.4,7561.67,7416.59,7340.53,7323.63,7175.83,6910.39,7237.17,7201.09,7182.78,7297.49,7344.73,7404.2,7401.26,7405.98,7297.07],"horse":"/assets/horse-particles.webp","sign":"/assets/crypto-sign.webp","saturn":"/assets/saturn.jpg","ring":"/assets/saturn-ring.png"}</script>
 <script crossorigin="anonymous" src="//unpkg.com/same-runtime/dist/index.global.js"></script>
-<script src="/assets/js/consent.js" defer></script><script src="/assets/js/space.js" defer></script><script src="/assets/js/home.js" defer></script><script src="/assets/js/markets-config.js" defer></script><script src="/assets/js/markets.js" defer></script>
+<script src="/assets/js/consent.js" defer></script><script src="/assets/js/space.js" defer></script><script src="/assets/js/home.js" defer></script><script src="/assets/js/home-live.js" defer></script><script src="/assets/js/motion.js" defer></script>
 </body>
 </html>

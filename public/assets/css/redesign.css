@@ -1,0 +1,95 @@
+/* Feral redesign (Dec 2026): black glass and motion, layered over site.css and theme.css on every page.
+   The elements it styles that start with .rd- are added by /assets/js/motion.js.
+   To go back to the original look, remove this file's <link> (or check out the original-design tag). */
+
+:root{--rd-ease:cubic-bezier(.16,1,.3,1);--rd-ease-io:cubic-bezier(.65,0,.35,1);--rd-glass:rgba(8,9,11,.55);--rd-edge:rgba(255,255,255,.08);--rd-edge-2:rgba(255,255,255,.2)}
+html{scroll-behavior:auto}
+::selection{background:#fff;color:#000}
+
+/* ---------- atmosphere: grain, vignette, scroll progress ---------- */
+.rd-grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:rd-grain 1.2s steps(6) infinite}
+@keyframes rd-grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}}
+.rd-vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.5))}
+.rd-prog{position:fixed;top:0;left:0;right:0;height:1px;z-index:31;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,rgba(255,255,255,.15),#fff);pointer-events:none}
+
+/* ---------- custom cursor (mouse only) ---------- */
+.rd-cur,.rd-dot{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;border-radius:50%;mix-blend-mode:difference;display:none}
+.rd-cur{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid #fff;transition:width .45s var(--rd-ease),height .45s var(--rd-ease),margin .45s var(--rd-ease),background .45s,opacity .3s}
+.rd-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff;transition:opacity .3s}
+.rd-cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
+.rd-cur span{position:absolute;inset:0;display:grid;place-items:center;font-size:.625rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .3s}
+.rd-cur.big span{opacity:1}
+.rd-cur.off,.rd-dot.off{opacity:0}
+@media (hover:hover) and (pointer:fine){
+  html.rd-has-cur body,html.rd-has-cur a,html.rd-has-cur button,html.rd-has-cur summary,html.rd-has-cur label{cursor:none}
+  html.rd-has-cur canvas,html.rd-has-cur .maplibregl-map,html.rd-has-cur input,html.rd-has-cur textarea,html.rd-has-cur select,html.rd-has-cur [contenteditable],html.rd-has-cur .rd-native{cursor:auto}
+  html.rd-has-cur .rd-cur,html.rd-has-cur .rd-dot{display:block}
+}
+
+/* ---------- header: frosted glass, rolling links, New York clock ---------- */
+.site-header{transition:background-color .5s,border-color .5s,transform .6s var(--rd-ease),-webkit-backdrop-filter .5s,backdrop-filter .5s}
+.site-header.is-solid:not(.is-open){background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border-bottom-color:var(--rd-edge)}
+.site-header.is-solid:not(.is-open):before{opacity:0}
+.site-header.rd-hide:not(.is-open){transform:translateY(-100%)}
+.rd-t{position:relative;display:inline-block;overflow:hidden;vertical-align:top}
+.rd-t>span{display:inline-block;transition:transform .55s var(--rd-ease)}
+.rd-t>span:after{content:attr(data-t);position:absolute;left:0;top:100%}
+a:hover>.rd-t>span{transform:translateY(-100%)}
+.rd-clock{display:none;align-items:center;gap:8px;margin-left:18px;font-size:.75rem;letter-spacing:.03em;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd-clock b{font-weight:500;color:var(--ink-2)}
+@media (min-width:1280px){.rd-clock{display:inline-flex}}
+.rd-pulse{width:7px;height:7px;border-radius:50%;background:#5be49b;flex:none;animation:rd-pulse 2.4s infinite}
+.rd-pulse.red{background:#ff6b5e;animation-name:rd-pulse-r}
+@keyframes rd-pulse{0%{box-shadow:0 0 0 0 rgba(91,228,155,.6)}70%{box-shadow:0 0 0 10px rgba(91,228,155,0)}100%{box-shadow:0 0 0 0 rgba(91,228,155,0)}}
+@keyframes rd-pulse-r{0%{box-shadow:0 0 0 0 rgba(255,107,94,.6)}70%{box-shadow:0 0 0 10px rgba(255,107,94,0)}100%{box-shadow:0 0 0 0 rgba(255,107,94,0)}}
+.site-header .contact-btn[href$="account/"]{background:var(--ink)!important;color:#000!important;border-radius:999px!important;padding:8px 16px!important;margin-left:6px;border:0!important}
+.site-header .contact-btn[href$="account/"]:hover{background:#fff;box-shadow:0 10px 36px -10px rgba(255,255,255,.5)}
+
+/* ---------- page heads: big gradient titles that rise in ---------- */
+.page__title{font-size:clamp(2.75rem,6.6vw,6rem)!important;line-height:.95!important;letter-spacing:-.052em!important;background:linear-gradient(180deg,#fff 30%,#8d9296);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.06em}
+.dd__head .page__title{font-size:clamp(2.5rem,5.4vw,5rem)!important}
+.report__title{font-size:clamp(2.25rem,4.2vw,3.75rem)!important;line-height:1.02!important}
+.lede{color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){
+  .page__head>*,.lg-hero>*,.ls__head>*{animation:rd-rise 1.2s var(--rd-ease) backwards}
+  .page__head>:nth-child(2),.lg-hero>:nth-child(2),.ls__head>:nth-child(2){animation-delay:.08s}
+  .page__head>:nth-child(3),.lg-hero>:nth-child(3),.ls__head>:nth-child(3){animation-delay:.16s}
+  .page__head>:nth-child(4),.lg-hero>:nth-child(4),.ls__head>:nth-child(4){animation-delay:.24s}
+  .page__head>:nth-child(n+5),.lg-hero>:nth-child(n+5),.ls__head>:nth-child(n+5){animation-delay:.32s}
+}
+@keyframes rd-rise{0%{opacity:0;transform:translateY(26px);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+
+/* ---------- glass panels ---------- */
+.report__side,.co-pane>section,.co-split>section,.co-two>section,.fr__panel,.cl-wrap,.fx-latest,.fx-market,.fx-charts,.cotd__fig,.dash-grid>li,.archive__month,.cl__sources,.rd-glass{position:relative;background:var(--rd-glass);border:1px solid var(--rd-edge);border-radius:22px;-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);transition:border-color .5s,box-shadow .8s var(--rd-ease),transform .8s var(--rd-ease)}
+.report__side,.co-pane>section,.co-split>section,.co-two>section,.fr__panel,.fx-latest,.fx-market,.fx-charts,.cotd__fig,.archive__month,.cl__sources{padding:clamp(18px,2.4vw,30px)}
+.co-pane>section,.co-split>section,.co-two>section{margin-bottom:14px}
+.co-pane>section,.co-split>section,.co-two>section+section{margin-top:0}
+.cl-wrap{padding:6px 12px;overflow:auto}
+.report__side:hover,.co-pane>section,.co-split>section,.co-two>section:hover,.fr__panel:hover,.cl-wrap:hover,.fx-latest:hover,.fx-market:hover,.fx-charts:hover,.cotd__fig:hover,.dash-grid>li:hover,.archive__month:hover,.cl__sources:hover,.rd-glass:hover{border-color:var(--rd-edge-2);box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+/* the light that follows the cursor across a panel (positions set by motion.js) */
+.rd-lit:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.06),transparent 42%);opacity:0;transition:opacity .5s;z-index:0}
+.rd-lit:hover:before{opacity:1}
+.rd-lit>*{position:relative;z-index:1}
+
+/* ---------- reveal on scroll (only for things below the fold when the page opens) ---------- */
+.rd-r{opacity:0;transform:translateY(36px) scale(.985);filter:blur(8px);transition:opacity 1.1s var(--rd-ease),transform 1.3s var(--rd-ease),filter 1.1s var(--rd-ease);transition-delay:var(--rd-d,0s)}
+.rd-r.rd-in{opacity:1;transform:none;filter:none}
+
+/* ---------- buttons ---------- */
+.btn{transition:background-color .3s,color .3s,box-shadow .6s var(--rd-ease),transform .6s var(--rd-ease)}
+.btn:not(.btn--ghost):hover{box-shadow:0 14px 50px -12px rgba(255,255,255,.45)}
+
+/* ---------- rows: a soft slide on hover ---------- */
+.cl__table tbody tr,.kpi__item{transition:background-color .35s}
+.cl__table tbody tr:hover{background:rgba(255,255,255,.035)}
+
+/* ---------- footer: giant wordmark that fills as you arrive ---------- */
+.site-footer{position:relative;overflow:hidden}
+.rd-word{display:block;width:100%;margin:clamp(24px,4vw,60px) 0 -0.04em;text-align:center;font-size:clamp(5rem,24vw,23rem);font-weight:800;letter-spacing:-.07em;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);user-select:none;pointer-events:none;background-image:linear-gradient(180deg,rgba(255,255,255,.92) 0 50%,transparent 50%);background-size:100% 200%;background-repeat:no-repeat;background-position:0 calc(100% - var(--fill,0)*100%);-webkit-background-clip:text;background-clip:text;transform:translate3d(0,calc((1 - var(--fill,0))*60px),0)}
+
+@media (prefers-reduced-motion:reduce){
+  .rd-grain{animation:none}
+  .rd-r{opacity:1;transform:none;filter:none;transition:none}
+  .rd-word{--fill:1!important;transform:none}
+}
+@media print{.rd-grain,.rd-vig,.rd-prog,.rd-cur,.rd-dot,.rd-word{display:none!important}}
