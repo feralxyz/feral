@@ -404,8 +404,7 @@
   if (atoms) tools(atoms);
 
   function tools(root) {
-    /* Guess the Fed's page carries Panic Test's description, so its own opening line is used instead */
-    var desc = { "../simulators/guess-the-fed/": Promise.resolve("Ten hidden months from the Fed's history since 1983. You see what the Fed saw. Will it cut, hold or hike?") };
+    var desc = {};
     function about(a) {
       var href = a.getAttribute("href");
       if (desc[href]) return desc[href];
