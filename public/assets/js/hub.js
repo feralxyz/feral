@@ -3,9 +3,8 @@
    read, its chapter keeps the short description written into the hub's HTML. Nothing here is made up. */
 (function () {
   "use strict";
+  if (window.FeralLive) return;
   var main = document.querySelector("main.hub, .hub");
-  if (!main || window.__hub) return;
-  window.__hub = 1;
   var d = document, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
@@ -79,7 +78,7 @@
         if (cn) stat(el.dataset.count, cn.toLocaleString("en-US"));
       }
       return rows(tr.slice(0, +el.dataset.n || 6).map(function (r) {
-        var name = $(".cl__ev", r) || $("th a", r) || $("td a", r) || $("th", r);
+        var name = $(".cl__ev", r) || $(".cb-bank", r) || $("th a", r) || $("td a", r) || $("th", r);
         var fig = $(".cb-fig", r) || $(".cs-price", r) || $("td.num", r) || $("td", r);
         var mv = $(".mv", r) || $(".cs-day span", r), chg = "";
         if (mv) {
@@ -182,6 +181,10 @@
       return s ? esc(s.length > 150 ? s.slice(0, 147).replace(/\s+\S*$/, "") + "…" : s) : "";
     }
   };
+
+  /* the same readers, for other pages (the Research map's lens) */
+  window.FeralLive = { page: page, kinds: KIND, txt: txt, esc: esc };
+  if (!main) return;
 
   function fill(el) {
     var kind = KIND[el.dataset.live];

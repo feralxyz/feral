@@ -1,0 +1,69 @@
+/* Research map and Tools atoms (Dec 2026): the lens, the live figures under the stars and the tool card
+   (/assets/js/map-x.js). The drawings themselves are tools-map.js and tools-atoms.js, unchanged in style. */
+
+/* ---------- Research: the figure under each star ---------- */
+.tools-map .rx-tag{display:block;margin-top:5px;font-size:.6875rem;font-weight:500;letter-spacing:.04em;color:rgba(255,214,150,.85);font-variant-numeric:tabular-nums;white-space:nowrap;
+  opacity:0;transform:translateY(4px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.tools-map .rx-tag.on{opacity:1;transform:none}
+.tools-map .rx-tag.up{color:#7debb0}.tools-map .rx-tag.dn{color:#ff8a7e}
+.tools-map .rx-tag small{display:block;margin-top:2px;font-size:.625rem;font-weight:400;letter-spacing:.02em;color:var(--ink-3)}
+
+/* ---------- Research: the lens in the middle ---------- */
+.rx-lens{position:absolute;z-index:1;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(8,7,4,.82),rgba(8,7,4,.62) 70%,rgba(255,214,150,.06) 92%,transparent);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;scale:.9;transition:opacity 1.2s cubic-bezier(.16,1,.3,1),scale 1.4s cubic-bezier(.16,1,.3,1),width .6s,height .6s}
+.rx-lens.on{opacity:1;scale:1}
+.rx-dial{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rx-dial circle{fill:none}
+.rx-r1{stroke:rgba(255,214,150,.35);stroke-width:.5}
+.rx-r2{stroke:rgba(255,214,150,.14);stroke-width:.4}
+.rx-r3{stroke:rgba(255,214,150,.1);stroke-width:.4;stroke-dasharray:1 3}
+.rx-ticks line{stroke:rgba(255,214,150,.28);stroke-width:.35}
+.rx-ticks line.l{stroke:rgba(255,214,150,.7);stroke-width:.6}
+.rx-ticks{transform-origin:100px 100px;animation:rx-turn 120s linear infinite}
+.rx-r3{transform-origin:100px 100px;animation:rx-turn 60s linear infinite reverse}
+@keyframes rx-turn{to{transform:rotate(360deg)}}
+.rx-lens:before{content:"";position:absolute;inset:-6%;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 80%,rgba(255,214,150,.35) 92%,transparent);
+  -webkit-mask:radial-gradient(closest-side,transparent 93%,#000 94%,#000 96%,transparent 97%);mask:radial-gradient(closest-side,transparent 93%,#000 94%,#000 96%,transparent 97%);animation:rx-turn 9s linear infinite}
+.rx-in{position:relative;width:74%;max-height:70%;display:grid;justify-items:center;text-align:center;pointer-events:auto;transition:opacity .35s,filter .35s,transform .5s cubic-bezier(.16,1,.3,1)}
+.rx-lens.swap .rx-in{opacity:0;filter:blur(6px);transform:scale(.97)}
+.rx-kick{margin:0 0 10px;font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,214,150,.9)}
+.rx-body{width:100%;overflow:hidden}
+.rx-go{margin-top:12px;font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,214,150,.6);padding-bottom:2px}
+.rx-go:hover{border-bottom-color:#fff}
+/* hub.js's rows, made compact for the lens */
+.rx-body .hc-rows li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;text-align:left}
+.rx-body .hc-name{font-size:.8125rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rx-body .hc-name small{font-size:.625rem}
+.rx-body .hc-fig{grid-column:1;grid-row:2;text-align:left;font-size:.6875rem}
+.rx-body .hc-chg{grid-column:2;grid-row:1/span 2;align-self:center;font-size:.75rem;min-width:0}
+.rx-body .hc-rows li:nth-child(n+4){display:none}
+.rx-body.k-table .hc-rows li:nth-child(n+4),.rx-body.k-history .hc-bars li:nth-child(n+5){display:none}
+.rx-body.k-table .hc-rows li:nth-child(4){display:grid}
+.rx-body .hc-bars{gap:8px}
+.rx-body .hc-bars li{grid-template-columns:minmax(0,1fr) 60px auto;gap:8px;text-align:left}
+.rx-body .hc-bars .hc-name{font-size:.75rem;-webkit-line-clamp:1}
+.rx-body .hc-bars .hc-name small{display:none}
+.rx-body .hc-bars .hc-chg{grid-column:auto;grid-row:auto;font-size:.6875rem}
+.rx-body .hc-bar i{background:linear-gradient(90deg,rgba(255,214,150,.25),rgb(255,214,150))}
+.rx-body .hc-quote{font-size:.875rem;line-height:1.35;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rx-body .hc-kick{font-size:.5625rem;margin-bottom:4px;color:rgba(255,214,150,.8)}
+.rx-body.k-library .hc-rows{display:none}
+.rx-body .hc-chart svg{max-height:120px}
+.rx-body .hc-chart figcaption{margin-top:6px;font-size:.6875rem}
+.rx-lens.small .rx-in{width:78%}
+.rx-lens.small .rx-body .hc-rows li:nth-child(n+3),.rx-lens.small .rx-body.k-table .hc-rows li:nth-child(4){display:none}
+@media (max-width:899px){.rx-lens{display:none}}
+
+/* ---------- Tools: what the tool you point at does ---------- */
+.ax-card{max-width:34ch;margin:14px auto 0;min-height:4.6em;text-align:center;opacity:0;transform:translateY(8px);filter:blur(4px);
+  transition:opacity .45s,transform .6s cubic-bezier(.16,1,.3,1),filter .45s;pointer-events:none}
+.ax-card.on{opacity:1;transform:none;filter:none}
+.ax-card b{display:block;font-size:.9375rem;font-weight:600;color:#fff;letter-spacing:-.01em}
+.ax-card p{margin:6px 0 0;font-size:.8125rem;line-height:1.5;color:var(--ink-3)}
+
+@media (prefers-reduced-motion:reduce){
+  .rx-ticks,.rx-r3,.rx-lens:before{animation:none}
+  .rx-lens,.rx-in,.ax-card,.tools-map .rx-tag{transition:none}
+}
+main:has(.tools-map){overflow-x:clip}
