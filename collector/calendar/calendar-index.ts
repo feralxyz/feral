@@ -1,6 +1,6 @@
 // calendar/index.html: five weeks from the current one (New York time), taken from the week pages
-// (calendar/week/<monday>/). The schedules themselves are not fetched yet: when the week pages run out,
-// the index shows the weeks that are left.
+// (calendar/week/<monday>/), which collector/calendar/build.ts refreshes daily. When the week pages
+// run out, the index shows the weeks that are left.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -29,12 +29,14 @@ export const calendarIndex: PageBuilder = {
     const today = process.env.CAL_TODAY ?? nyToday(); // CAL_TODAY=2026-12-09 to try another week
     const monday = iso(T(today) - ((new Date(T(today)).getUTCDay() + 6) % 7) * DAY);
     const weeks: { mon: string; body: string }[] = [];
+    let stamp = "";
     for (let k = 0; k < 5; k++) {
       const mon = iso(T(monday) + 7 * k * DAY), f = join(ROOT, "week", mon, "index.html");
       if (!existsSync(f)) continue;
       const h = readFileSync(f, "utf8");
       const body = h.match(/<table class="cl__table"[^>]*><thead>[\s\S]*?<\/thead>([\s\S]*?)<\/table>/)?.[1];
       if (body) weeks.push({ mon, body });
+      stamp ||= h.match(/<p class="note__meta">(Official schedules\. Updated [^<]*)<\/p>/)?.[1] ?? "";
     }
     if (!weeks.length) throw new Error(`no week pages from ${monday}`);
     const chips = weeks
@@ -47,6 +49,7 @@ export const calendarIndex: PageBuilder = {
     return {
       t,
       parts: [
+        ...(stamp ? [{ from: '<p class="note__meta">Official schedules.', to: "</p>", html: `<p class="note__meta">${stamp}</p>` }] : []),
         { from: '<div class="filters cl__weeks" role="group" aria-label="Week">', to: "</div>", html: `<div class="filters cl__weeks" role="group" aria-label="Week">${chips}</div>` },
         { from: '<table class="cl__table" aria-label="Calendar"><thead>', to: "</table>", html: `<table class="cl__table" aria-label="Calendar"><thead>${readFileSync(join(ROOT, "index.html"), "utf8").match(/<table class="cl__table" aria-label="Calendar"><thead>([\s\S]*?<\/thead>)/)![1]}${weeks.map((w) => w.body).join("")}</table>` },
       ],

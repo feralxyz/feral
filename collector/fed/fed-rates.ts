@@ -64,14 +64,14 @@ const bpPlain = (v: number) => {
 };
 const stepName = (k: number) => (k === 0 ? "Hold" : k > 0 ? `Hike ${25 * k} bp` : `Cut ${25 * -k} bp`);
 
-interface Meeting {
+export interface Meeting {
   start: string;
   end: string; // the decision day
   sep: boolean; // with projections
 }
 
 /** FOMC meetings from the Fed's calendar page. */
-async function fomcCalendar(): Promise<Meeting[]> {
+export async function fomcCalendar(): Promise<Meeting[]> {
   const res = await fetch("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(60_000) });
   if (!res.ok) throw new Error(`Fed calendar ${res.status}`);
   const html = await res.text();
