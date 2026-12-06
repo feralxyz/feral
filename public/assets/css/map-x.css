@@ -1,8 +1,10 @@
-/* Research map and Tools atoms (Dec 2026): the lens, the live figures under the stars and the tool card
-   (/assets/js/map-x.js). The drawings themselves are tools-map.js and tools-atoms.js, unchanged in style. */
+/* Research and Careers maps and Tools atoms (Dec 2026): the lens, the live figures under the stars and the tool
+   card (/assets/js/map-x.js). The drawings themselves are tools-map.js and tools-atoms.js, unchanged in style. */
+.tools-map{--rx:255,214,150}
+.tools-map--blue{--rx:150,200,255}
 
-/* ---------- Research: the figure under each star ---------- */
-.tools-map .rx-tag{display:block;margin-top:5px;font-size:.6875rem;font-weight:500;letter-spacing:.04em;color:rgba(255,214,150,.85);font-variant-numeric:tabular-nums;white-space:nowrap;
+/* ---------- the figure under each star ---------- */
+.tools-map .rx-tag{display:block;margin-top:5px;font-size:.6875rem;font-weight:500;letter-spacing:.04em;color:rgba(var(--rx),.85);font-variant-numeric:tabular-nums;white-space:nowrap;
   opacity:0;transform:translateY(4px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 .tools-map .rx-tag.on{opacity:1;transform:none}
 .tools-map .rx-tag.up{color:#7debb0}.tools-map .rx-tag.dn{color:#ff8a7e}
@@ -10,26 +12,26 @@
 
 /* ---------- Research: the lens in the middle ---------- */
 .rx-lens{position:absolute;z-index:1;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(8,7,4,.82),rgba(8,7,4,.62) 70%,rgba(255,214,150,.06) 92%,transparent);
+  background:radial-gradient(closest-side,rgba(8,7,4,.82),rgba(8,7,4,.62) 70%,rgba(var(--rx),.06) 92%,transparent);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;scale:.9;transition:opacity 1.2s cubic-bezier(.16,1,.3,1),scale 1.4s cubic-bezier(.16,1,.3,1),width .6s,height .6s}
 .rx-lens.on{opacity:1;scale:1}
 .rx-dial{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .rx-dial circle{fill:none}
-.rx-r1{stroke:rgba(255,214,150,.35);stroke-width:.5}
-.rx-r2{stroke:rgba(255,214,150,.14);stroke-width:.4}
-.rx-r3{stroke:rgba(255,214,150,.1);stroke-width:.4;stroke-dasharray:1 3}
-.rx-ticks line{stroke:rgba(255,214,150,.28);stroke-width:.35}
-.rx-ticks line.l{stroke:rgba(255,214,150,.7);stroke-width:.6}
+.rx-r1{stroke:rgba(var(--rx),.35);stroke-width:.5}
+.rx-r2{stroke:rgba(var(--rx),.14);stroke-width:.4}
+.rx-r3{stroke:rgba(var(--rx),.1);stroke-width:.4;stroke-dasharray:1 3}
+.rx-ticks line{stroke:rgba(var(--rx),.28);stroke-width:.35}
+.rx-ticks line.l{stroke:rgba(var(--rx),.7);stroke-width:.6}
 .rx-ticks{transform-origin:100px 100px;animation:rx-turn 120s linear infinite}
 .rx-r3{transform-origin:100px 100px;animation:rx-turn 60s linear infinite reverse}
 @keyframes rx-turn{to{transform:rotate(360deg)}}
-.rx-lens:before{content:"";position:absolute;inset:-6%;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 80%,rgba(255,214,150,.35) 92%,transparent);
+.rx-lens:before{content:"";position:absolute;inset:-6%;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 80%,rgba(var(--rx),.35) 92%,transparent);
   -webkit-mask:radial-gradient(closest-side,transparent 93%,#000 94%,#000 96%,transparent 97%);mask:radial-gradient(closest-side,transparent 93%,#000 94%,#000 96%,transparent 97%);animation:rx-turn 9s linear infinite}
 .rx-in{position:relative;width:74%;max-height:70%;display:grid;justify-items:center;text-align:center;pointer-events:auto;transition:opacity .35s,filter .35s,transform .5s cubic-bezier(.16,1,.3,1)}
 .rx-lens.swap .rx-in{opacity:0;filter:blur(6px);transform:scale(.97)}
-.rx-kick{margin:0 0 10px;font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,214,150,.9)}
+.rx-kick{margin:0 0 10px;font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--rx),.9)}
 .rx-body{width:100%;overflow:hidden}
-.rx-go{margin-top:12px;font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,214,150,.6);padding-bottom:2px}
+.rx-go{margin-top:12px;font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:1px solid rgba(var(--rx),.6);padding-bottom:2px}
 .rx-go:hover{border-bottom-color:#fff}
 /* hub.js's rows, made compact for the lens */
 .rx-body .hc-rows li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;text-align:left}
@@ -45,15 +47,62 @@
 .rx-body .hc-bars .hc-name{font-size:.75rem;-webkit-line-clamp:1}
 .rx-body .hc-bars .hc-name small{display:none}
 .rx-body .hc-bars .hc-chg{grid-column:auto;grid-row:auto;font-size:.6875rem}
-.rx-body .hc-bar i{background:linear-gradient(90deg,rgba(255,214,150,.25),rgb(255,214,150))}
+.rx-body .hc-bar i{background:linear-gradient(90deg,rgba(var(--rx),.25),rgb(var(--rx)))}
 .rx-body .hc-quote{font-size:.875rem;line-height:1.35;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.rx-body .hc-kick{font-size:.5625rem;margin-bottom:4px;color:rgba(255,214,150,.8)}
+.rx-body .hc-kick{font-size:.5625rem;margin-bottom:4px;color:rgba(var(--rx),.8)}
 .rx-body.k-library .hc-rows{display:none}
 .rx-body .hc-chart svg{max-height:120px}
 .rx-body .hc-chart figcaption{margin-top:6px;font-size:.6875rem}
 .rx-lens.small .rx-in{width:78%}
 .rx-lens.small .rx-body .hc-rows li:nth-child(n+3),.rx-lens.small .rx-body.k-table .hc-rows li:nth-child(4){display:none}
-@media (max-width:899px){.rx-lens{display:none}}
+.rx-lens.flat{position:relative;translate:none;width:min(330px,86vw);height:min(330px,86vw);margin:28px auto 8px}
+.tools-map[data-page='research']~.rx-lens.flat{--rx:255,214,150}
+.tools-map--blue~.rx-lens.flat{--rx:150,200,255}
+
+.rx-body .hc-toc{font-size:.75rem;text-align:left;margin:0}
+.rx-body .hc-toc li:nth-child(n+5){display:none}
+
+/* ---------- Careers: the recruiting year as a dial ---------- */
+.rx-lens--season{background:radial-gradient(closest-side,rgba(2,5,12,.86),rgba(2,5,12,.66) 70%,rgba(var(--rx),.07) 92%,transparent)}
+.cr-seg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:4.5;stroke-dasharray:1;stroke-dashoffset:1}
+.cr-seg.lit{stroke:rgba(var(--rx),calc(.22 + var(--k) * .7))}
+.drawn .cr-seg{animation:cr-draw 1.1s cubic-bezier(.16,1,.3,1) calc(var(--i) * .07s) forwards}
+@keyframes cr-draw{to{stroke-dashoffset:0}}
+.cr-mon{font-size:5.4px;fill:rgba(255,255,255,.38);text-anchor:middle;dominant-baseline:middle;letter-spacing:.04em;opacity:0}
+.cr-mon.now{fill:rgb(var(--rx));font-weight:600}
+.drawn .cr-mon{animation:cr-in .8s ease calc(.3s + var(--i) * .07s) forwards}
+.cr-marks circle{opacity:0}
+.drawn .cr-marks circle{animation:cr-in .6s ease calc(1s + var(--i) * .03s) forwards}
+.cr-marks .cl{fill:rgb(var(--rx))}
+.cr-marks .op{fill:rgba(2,5,12,.9);stroke:rgb(var(--rx));stroke-width:.6}
+.cr-marks .past{--o:.28}
+.cr-marks .me{fill:#fff;filter:drop-shadow(0 0 2.5px rgba(255,255,255,.9))}
+@keyframes cr-in{to{opacity:var(--o,1)}}
+.cr-hand{opacity:0}
+.drawn .cr-hand{animation:cr-in .8s ease 1.2s forwards}
+.cr-hand line{stroke:rgba(255,255,255,.5);stroke-width:.45}
+.cr-hand circle{fill:#fff}
+.cr-ping{transform-box:fill-box;transform-origin:center;animation:cr-ping 2.4s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes cr-ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(4.5);opacity:0}}
+.cr-big{margin:0;display:grid;justify-items:center;line-height:1}
+.cr-big b{font-size:3.25rem;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 35%,rgb(var(--rx)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.04em}
+.cr-big span{margin-top:4px;font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.cr-next{margin:14px 0 4px;font-size:.75rem;color:var(--ink-2)}
+.cr-clock{display:flex;justify-content:center;gap:7px;margin:0;font-size:.5625rem;color:rgba(var(--rx),.8);font-variant-numeric:tabular-nums;min-height:1.6em}
+.cr-clock b{font-size:1.1875rem;font-weight:600;color:#fff;letter-spacing:-.02em;margin-right:1px}
+.cr-mine{margin:10px 0 0;font-size:.6875rem;color:#fff;opacity:.85}
+.cr-key{display:flex;justify-content:center;align-items:center;gap:5px;margin:10px 0 0;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.cr-key i{width:6px;height:6px;border-radius:50%;margin-left:6px;background:rgb(var(--rx))}
+.cr-key i:first-child{margin-left:0}
+.cr-key i.op{background:none;box-shadow:inset 0 0 0 1px rgb(var(--rx))}
+.cr-key i.me{background:#fff;box-shadow:0 0 5px #fff}
+.rx-lens.small .cr-big b{font-size:2rem}
+.rx-lens.small .cr-key{display:none}
+.rx-lens.small .cr-next{margin-top:8px}
+.rx-lens.small .cr-mine{margin-top:6px;font-size:.625rem;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rx-lens.small .cr-clock b{font-size:.9375rem}
+.rx-lens--season.small .rx-kick{margin-bottom:6px}
+.rx-lens--season.small .rx-go{margin-top:8px}
 
 /* ---------- Tools: what the tool you point at does ---------- */
 .ax-card{max-width:34ch;margin:14px auto 0;min-height:4.6em;text-align:center;opacity:0;transform:translateY(8px);filter:blur(4px);
@@ -63,7 +112,8 @@
 .ax-card p{margin:6px 0 0;font-size:.8125rem;line-height:1.5;color:var(--ink-3)}
 
 @media (prefers-reduced-motion:reduce){
-  .rx-ticks,.rx-r3,.rx-lens:before{animation:none}
+  .rx-ticks,.rx-r3,.rx-lens:before,.cr-ping{animation:none}
+  .drawn .cr-seg,.drawn .cr-mon,.drawn .cr-marks circle,.drawn .cr-hand{animation:none;stroke-dashoffset:0;opacity:var(--o,1)}
   .rx-lens,.rx-in,.ax-card,.tools-map .rx-tag{transition:none}
 }
 main:has(.tools-map){overflow-x:clip}
